@@ -7,50 +7,53 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: '2026-12-06T16:48:00Z'
+  updated_at: '2026-12-06T17:50:02Z'
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
   superseded_by: null
 scope:
-  purpose: Compose and dogfood a concise typed repository orientation card with safe offline verification
-    and the existing guarded materialization lifecycle.
+  purpose: Connect exact portable Hygiene declarations and caller-owned native intents through deterministic
+    read-only organization source plans, preserving all artifact/adoption gates.
   includes:
-  - A versioned source schema and six repository profiles compose machine and concise human projections
-    from individually pinned canonical references; uncertainty states and semantic ownership remain explicit.
-  - Offline bootstrap checks validate declarations, local source hashes/fragments, excerpts, argv/tool
-    presence, revision, freshness, visibility, generated markers and exact projection provenance without
-    executing commands or using the network.
-  - An orientation-only projection resolves unchanged full foundation intent and labels every omitted
-    capability unqualified, reusing generic plan/render/state/recovery while preserving authored content
-    and existing continuity state.
-  - The frozen public Holon pilot measures selected clean stdlib tasks and context costs, controlled maintenance,
-    conflict/no-op/drift and exact recovery; committed root dogfooding uses the same explicit scope.
+  - The proposed organization intent/runtime/plan schemas bind profile, distribution, exact generated
+    overview, explicit assessment clock, native references and dependency order; runtime paths stay outside
+    portable output.
+  - The exact four-file Hygiene owner pin is verified before compile/exec of retained source bytes in
+    an isolated exact schema tree; unverified pyc and post-check source/schema swaps cannot bypass source
+    pinning.
+  - Native manifests/catalogs are byte-bound and parsed from the same retained verified bytes. Existing
+    native resolution is reused; producer/native/pin/context mismatches, unknown mappings and artifact-to-tree
+    gaps remain gates.
+  - Seven actual pinned-owner source shapes pass output-schema/read-only/path-independent/private-output
+    checks. Existing native fixture and actual orientation-only golden independently prove preserved ownership/conflict/no-op/update/recovery
+    without claiming organization artifact admission.
   excludes: &id001
-  - This source preview neither activates unreleased owner profiles nor acquires/adopts complete-foundation
-    or released artifacts. The legacy intent fixture is not a qualified compatibility/distribution lock.
-  - The deterministic pilot is one selected stdlib task with two optional schema-test skips per arm; no
-    full pip setup, general speedup, human onboarding, tokenizer count, private consumer, cross-platform
-    or fleet claim follows.
-  - Declared visibility is not content classification or secret detection. External link existence/access
-    remains unverified without network requests. Native released continuity conformance remains separate
-    from local source checks.
+  - This is the first source checkpoint for41; the broad parent remains open. Concrete producer catalog
+    neutrality, actual released artifact-to-tree admission, complete candidates/application, native profile/override
+    mapping, Pace sufficiency and real consumer pilots remain incomplete.
+  - The tool has no apply/provider/clone/workflow/release/fleet path. Source/unavailable declarations
+    and unqualified rendered/Aether trees produce no native candidate; all authority flags remain false.
+  - The exact bundled native catalog preserves existing required capabilities/security floors. Opaque
+    account inventories and unknown catalogs are not executable native context.
+  - Private cases use synthetic data only. Actual public source qualification is declaration/native-resolution
+    against explicitly illustrative native intents, not consumer adoption. The separate orientation-only
+    golden does not qualify an organization/full foundation.
   canonical_sources:
   - AGENTS.md
+  - DECISIONS.md
   - ROADMAP.md
-  - catalog/repository-card.v1.json
-  - schemas/repository-card-source.v1.schema.json
-  - schemas/repository-card.v1.schema.json
-  - examples/holon-repository-card.v1.json
-  - examples/holon-repository-card.manifest.json
-  - tools/repository_card.py
-  - tools/materialization/repository_card.py
-  - docs/repository-card.md
-  - docs/evidence/2026-12-06-repository-card-pilot-method.md
-  - docs/evidence/2026-12-06-repository-card-pilot.json
-  - https://github.com/egohygiene/holon/issues/32
-  - docs/evidence/2026-12-06-repository-card-agent-pilot.md
-  - docs/evidence/2026-12-06-repository-card-agent-pilot.json
+  - catalog/portable-foundation-owner.v1alpha1.json
+  - schemas/organization-intents.v1alpha1.schema.json
+  - schemas/organization-runtime.v1alpha1.schema.json
+  - schemas/organization-plan.v1alpha1.schema.json
+  - tools/organization_plan.py
+  - tools/check_organization_plan_fixtures.py
+  - tests/test_organization_plan.py
+  - docs/organization-plan.md
+  - docs/evidence/2026-12-06-organization-plan.json
+  - https://github.com/egohygiene/holon/issues/41
+  - https://github.com/egohygiene/hygiene/issues/42
   precedence:
   - user-and-runtime-instructions
   - scoped-repository-instructions
@@ -58,86 +61,83 @@ scope:
   - canonical-repository-sources
   - continuity-checkpoint
 work:
-  objective: Compose and dogfood a concise typed repository orientation card with safe offline verification
-    and the existing guarded materialization lifecycle.
+  objective: Connect exact portable Hygiene declarations and caller-owned native intents through deterministic
+    read-only organization source plans, preserving all artifact/adoption gates.
   success_conditions:
-  - Both projections share typed canonical inputs and type-aware required slots/commands, preserving explicit
-    unknown/not-applicable/stale/inferred/blocked states.
-  - The bootstrap verifier reports precise safe diagnostics and executes no declared command or network
-    request.
-  - Initialization, deterministic preview, no-op, conflict/drift refusal, bounded update and exact rollback
-    preserve repository-authored content.
-  - A frozen Holon pilot records actual selected-task/context/maintenance outcomes and limitations without
-    duplicating rich architecture documents.
+  - Consume the exact owner validator/profile-lock-overview seam without copied policy or invented adoption
+    state.
+  - Produce deterministic dependency-ordered source plans with exact bindings/assessment clock, distinct
+    greenfield/adopt preconditions and no local-root disclosure.
+  - Preserve native requirements/ownership; reject unknown catalog/context and block source/unavailable/unqualified
+    artifact trees before candidate content.
+  - Qualify source shapes and security regressions, preserve existing golden behavior, and hand off a
+    draft checkpoint with exact remaining41 acceptance.
   active_issue:
     provider: github
-    id: egohygiene/holon#32
-    url: https://github.com/egohygiene/holon/issues/32
+    id: egohygiene/holon#41
+    url: https://github.com/egohygiene/holon/issues/41
   next:
     kind: action
-    id: review-orientation-card-and-select-next
-    description: Review this bounded source candidate, then select the next dependency-ready item from
-      the execution ledger; keep upstream activation and release gates distinct.
+    id: review-portable-organization-source-checkpoint
+    description: Review this draft source checkpoint and select the next owner-format artifact admission/native-context
+      mapping slice; keep broad41 and actual release/consumer gates open.
     readiness: ready
     references:
-    - https://github.com/egohygiene/holon/issues/32
-    - https://github.com/egohygiene/holon/issues/66
+    - https://github.com/egohygiene/holon/issues/41
+    - https://github.com/egohygiene/hygiene/issues/42
     depends_on: []
 state:
   base:
-    revision: 569262f64373e73a4caca766a244e0922d95fc0c
+    revision: cd32e7f2c1e0aef50abf8cbe05e29e8f86901b42
     ref: refs/heads/main
-    verified_at: '2026-12-06T16:48:00Z'
+    verified_at: '2026-12-06T17:50:02Z'
   candidate:
-    branch: feat/repository-orientation-card
+    branch: feat/portable-organization-plan
     revision: null
     pull_request: null
     handoff_state: ready-for-review
   live:
     status: verified
-    observed_at: '2026-12-06T16:48:00Z'
-    default_branch_revision: 569262f64373e73a4caca766a244e0922d95fc0c
+    observed_at: '2026-12-06T17:50:02Z'
+    default_branch_revision: cd32e7f2c1e0aef50abf8cbe05e29e8f86901b42
     issue_state: open
     pull_request_state: not-applicable
-    notes: Main569262f and open issue32 were observed; no open Holon PR existed when checked. This candidate
-      has not yet opened or merged a PR.
+    notes: Maincd32e7f and open41 were observed; no open Holon PR existed at this pre-PR checkpoint. The
+      prior orientation111/32 are merged/completed; this new candidate is draft-only and has not opened
+      a PR yet.
   parallel_changes: []
 review:
   status: partial
-  reviewed_at: '2026-12-06T16:48:00Z'
+  reviewed_at: '2026-12-06T17:50:02Z'
   reviewed_by: Codex
   evidence:
-  - command: python3 -m unittest discover --start-directory tests --pattern test_*.py --verbose
+  - command: python3 -B -m unittest discover --start-directory tests --pattern test_*.py --verbose
     outcome: passed
-    notes: 288 tests passed in20.968s, zero skips/failures; the new card suite has16 tests. Subsequent
-      focused controls include private missing-tool diagnostics and whole-scope rollback drift refusal.
-    observed_at: '2026-12-06T16:43:05Z'
-  - command: python3 tools/check_repository_card_pilot.py --now 2026-12-06T16:42:00Z --output retained-local-receipt
+    notes: 313 tests pass in21.460s, zero failures/errors/skips.25 focused organization controls include
+      source-pin/cache/race, private runtime-tree non-admission, exact bindings/clock, native floor/ownership
+      and independent existing-engine recovery.
+    observed_at: '2026-12-06T17:50:02Z'
+  - command: check_organization_plan_fixtures.qualify with exact local Hygiene567ec677 and explicit2026-12-06T17:49:16Z
+      clock
     outcome: passed
-    notes: Frozen method v2/source/runner receipts:287 authored files preserved; both clean stdlib arms
-      run17 tests with2 explicit optional-schema skips and zero failures; context49,878 before versus31,559
-      after including followed sources. No speedup or human study inferred.
-    observed_at: '2026-12-06T16:43:05Z'
-  - command: python3 tools/repository_card.py verify with --check-generated; verify-owned; python3 tools/holon_materialize.py
-      continuity verify --target .
+    notes: Seven real owner-validator source cases remain correctly blocked with no native candidates,
+      preserve target bytes, satisfy output schema/0600/no-overwrite, and are path-independent. Exact
+      adapter/runner/owner hashes are retained. Separate orientation-only actual Holon golden preserves287
+      authored files with conflict/no-op/update/exact recovery; each selected arm runs17 tests with2 optional
+      schema skips.
+    observed_at: '2026-12-06T17:49:18Z'
+  - command: python3 -m compileall -q tools tests; Draft202012Validator.check_schema for all organization
+      schemas; native external example validation; git diff --check
     outcome: passed
-    notes: Exact generated/source provenance and generic scope verify; existing continuity state verifies.
-      The one expected historical evidence-revision warning remains explicit.
-    observed_at: '2026-12-06T16:43:05Z'
-  - command: python3 -m compileall -q tools tests; python3 tools/holon_contract.py validate-catalog; python3
-      tools/repository_presentation_blueprint.py validate-fixtures; git diff --check
+    notes: Compilation, schema metaschemas, native example and whitespace pass. New source interface is
+      not added to the finite stdlib-only distribution qualification.
+    observed_at: '2026-12-06T17:50:02Z'
+  - command: Root card verify --check-generated, card verify-owned and holon_materialize.py continuity
+      verify --target .
     outcome: passed
-    notes: Compilation, catalog, existing presentation fixtures and whitespace checks pass. No hosted
-      workflow, publication or consumer-fleet operation was requested.
-    observed_at: '2026-12-06T16:43:05Z'
-  - command: Two fresh no-history bounded coding-agent orientation tasks on frozen before/after Holon
-      exports
-    outcome: passed
-    notes: Both actual participants create fresh stdlib venvs, validate4-class/15-capability catalog and
-      run17 baseline tests with15 passes/2 optional schema skips; zero failures/questions. Before62,714
-      versus after84,044 unique source bytes loaded; descriptive timing only, no productivity inference.
-      Public projected receipts exclude raw logs and machine paths.
-    observed_at: '2026-12-06T16:48:00Z'
+    notes: Existing committed card and continuity state remain valid. Card retains the expected historical
+      evidence-revision warning; no historical represented revision/proof clock is rewritten.
+    observed_at: '2026-12-06T17:50:02Z'
   environment_limitations: *id001
 privacy:
   classification: public-repository
@@ -161,54 +161,58 @@ User/runtime and scoped instructions, live evidence and canonical sources outran
 
 ## Resume protocol
 
-Read AGENTS, this checkpoint, the canonical card guide/profile and live issue/PR state before selecting work. The previous November handoff described an already merged cache fix; this snapshot replaces that stale objective.
+Read AGENTS, this checkpoint and the organization-plan guide/profile; verify main, issue #41 and draft PR state before selecting work. The preceding orientation checkpoint is completed through PR #111; its historical proof clocks remain unchanged.
 
 ## Current objective and success conditions
 
-Compose and dogfood a concise typed repository orientation card with safe offline verification and the existing guarded materialization lifecycle. Both projections share canonical references; profile applicability, uncertainty, exact commands, provenance, safe diagnostics and bounded ownership/recovery remain explicit.
+Connect exact Hygiene portable declarations to caller-owned native intents through deterministic read-only organization source plans. Preserve native requirements, explicit assessment provenance, privacy and all artifact/adoption gates. Deliver this checkpoint as a draft; broad #41 remains open.
 
 ## State snapshot
 
-Observed main `569262f64373e73a4caca766a244e0922d95fc0c` and issue #32 open at the metadata clock. No open Holon PR was observed. This branch is a candidate, with its containing revision and pre-PR reference intentionally null.
+Observed main `cd32e7f2c1e0aef50abf8cbe05e29e8f86901b42` and issue #41 open at the metadata clock. No open Holon PR was observed before this candidate. Branch `feat/portable-organization-plan` is ready for draft review; its containing revision and pre-PR reference remain intentionally null.
 
 ## Completed and material changes
 
-`catalog/repository-card.v1.json` owns the six source-preview profiles; the source schema and `examples/holon-repository-card.v1.json` bind shared inputs to unchanged canonical Holon reference bytes. Root `ORIENTATION.md` and `repository-card.v1.json` are generated projections, not another facts corpus.
+`tools/organization_plan.py` consumes all three Hygiene declarations through the exact four-file owner pin and emits a proposed versioned source plan. Caller native manifest/catalog references, generated-overview digest and assessment clock are bound explicitly. Local roots/payload locations remain separate. Native resolution and existing ownership contracts retain their owner; no new state/apply/convergence engine exists.
 
-`tools/repository_card.py` owns offline checks and ordinary-pack composition. `tools/materialization/repository_card.py` delegates all consumer mutation/state/recovery to the existing generic engine. Full foundation intent resolves unchanged; all omitted capabilities are explicitly unqualified. Unmanaged matching files, incompatible generic scopes, source/target drift and incomplete reviewed identifiers are refused. A no-op apply preserves recovery state; scoped rollback verifies the current owned set before generic affected-path recovery.
+Owner source executes from retained verified bytes against an isolated exact schema tree, bypassing unverified pyc and post-check source/schema swaps. Native references are hashed and parsed from the same retained bytes. Only exact bundled native catalog bytes are admitted as source context; opaque account inventories and altered catalogs are refused. Required native capability/pin closure and security floors remain intact.
 
-The committed root conversion preserves the existing continuity adapter/state and all canonical input bytes. The source-only legacy intent fixture is not a compatible acquisition lock. `docs/repository-card.md` owns usage, diff, upgrade, opt-out, privacy and recovery details.
+Independent artifact hashes and declared tree hashes do not establish correspondence. Rendered/Aether runtime trees retain explicit unqualified gates and are not projected into candidates. Profile/override/native mappings and unavailable/source artifacts remain explicit blockers. No apply/provider/clone/release/fleet command exists; native conformance remains not-verified and all authority flags are false.
+
+`docs/organization-plan.md` owns usage, schemas, source/golden scope and the12-row remaining parent matrix. Proposed ADR-0012 records this boundary without human ratification or legacy ADR backfill.
 
 ## Validation and review evidence
 
-Full Python validation passes288 tests with zero skips/failures. The card's16 focused checks cover schema/projection parity, all profiles/states, source/command/link/freshness/visibility diagnostics, nonexecution, private diagnostic redaction and lifecycle guards. Compilation, catalog and existing presentation fixtures pass.
+Full313 Python tests pass with zero failures/errors/skips. The25 new controls include timestamp-valid hostile pyc, retained source/schema swaps, same-read native digest parsing, unrelated private rendered/Aether trees, exact assessment/overview bindings, native security/ownership, path/privacy and separate existing-engine recovery.
 
-The frozen public pilot records287 authored files preserved, actual catalog/17-test tasks in two independent stdlib environments,2 explicit optional schema skips per arm and zero command failures. Measured context is49,878 bytes before and31,559 after including followed canonical content. Method/source/runner hashes and actual clocks remain in its receipt; the generic affected-path rollback discovery is recorded transparently.
+Seven exact-owner-validator cases cover reference, external Organization, personal User, adoption, partial unavailable, synthetic private and actual public source declarations. All unqualified cases remain blocked with no candidate; target bytes are unchanged, output schema/0600/no-overwrite and root-name independence pass. The actual public source case uses an explicitly illustrative native intent, not inferred real consumer configuration.
 
-Root card/source/ownership and preexisting continuity verification pass. Two fresh no-history coding agents also complete the narrowed task (17 tests, 15 passes, 2 optional skips each, zero questions). The after agent follows more rich sources (84,044 versus62,714 unique file bytes), so no context-reduction claim follows. The public receipt excludes raw traces/machine paths. Aether front-matter schema/size checks pass; released native conformance remains unavailable. Independent source review is recorded against the eventual exact candidate head. An ADR is not required: this adapter follows the existing explicit projection pattern and changes no ownership engine, policy, publication or semantic owner.
+The separately labeled existing orientation-only golden preserves287 authored files and proves deterministic create/preview/no-op, unmanaged/drift refusal, controlled update and exact rollback. Its selected stdlib arms run17 tests each with2 explicit optional schema skips. It does not qualify an organization/full foundation. Exact source/runner/owner hashes and clocks are in the new receipt.
+
+Compilation, schema metaschemas, native example and whitespace pass. Existing root card/ownership/continuity state verify with the one expected historical evidence warning. Released native continuity conformance and hosted CI are not claimed.
 
 ## Blockers, risks, unknowns, and deferred work
 
-No source blocker is observed for this bounded card composition. Upstream profile activation, actual artifact acquisition, released conformance and complete-foundation/fleet adoption remain separate. Visibility is caller-declared, not secret detection. Remote reference existence is unverified. Historical evidence remains historical; the card does not imply current whole-repository compatibility.
+The source checkpoint is reviewable; full #41 is incomplete. Neutral producer/native catalog admission, actual released artifact-to-tree binding, complete candidate application/recovery, native profiles/overrides, complete external/reference consumer proof, Pace sufficiency and real pilots remain open. Declaration validity cannot remove these gates.
 
-The deterministic pilot is not a human onboarding study, tokenizer measurement, full dependency installation, full-suite clean-room proof, cross-platform qualification or general productivity claim. It preserves exact optional-dependency skips and distinguishes generic affected-path recovery from the stronger scoped precheck.
+Only synthetic private fixtures are used. Runtime paths and raw private facts are absent from portable output. Classification is declared rather than secret detection. Blocked plans do not attest authored target contents or successful native recovery.
 
 ## Next dependency-ready work
 
-Review this bounded source candidate, then select the next dependency-ready item from issue #66. Preserve released-input and maintainer-promotion gates for continuity #42 and other held capabilities.
+Review this draft source checkpoint, then select a bounded owner-format artifact admission/native-context mapping follow-up. Keep full #41, human contract ratification, release and actual consumer gates separate.
 
 ## Parallel changes and reconciliation
 
-No other open Holon PR was observed at the metadata clock. Hygiene #42's portable profile/distribution boundary and #64's documentation profile remain separately owned work; this card references their ownership without inventing unmerged pins or activation.
+No other open Holon PR was observed. The selected parallel batch includes Realm #26 workspace bindings, EgoLint #29 native validation and Relay #15/#102 execution/evidence. Coordinate versioned profile/distribution/state bindings and repository identities without cross-copying engines, private roots or ownership ledgers.
 
 ## Privacy and redaction
 
-Public-safe source facts and synthetic private fixtures only. No credentials, private conversation, personal data or private filesystem topology are retained. Diagnostics avoid free-form source/tool values and private reference names.
+Public source facts and synthetic fixtures only. No real private catalog, credentials, private conversation, personal facts or machine paths are published. Rejected input values stay out of CLI diagnostics; output is local mode0600 and publication authority remains false.
 
 ## Handoff update protocol
 
-Refresh after domain validation and before PR presentation; verify live state and semantically reconcile any concurrent checkpoint. Source integration does not establish artifact publication or policy acceptance.
+After domain validation and before PR presentation, reconcile current source/live state and exact source/evidence hashes. A draft checkpoint or eventual source merge does not establish adoption, release, human policy acceptance or full parent completion.
 
 ## Compaction and supersession
 
-Git and linked work records retain history. Replace current operational prose rather than append chronology; retain exact proof clocks and limitations.
+Git and linked work records retain history. Replace operational prose while preserving canonical source references, exact old proof clocks and explicit remaining gates.

@@ -1,0 +1,454 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/egohygiene/holon/schemas/organization-plan.v1alpha1.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "plan_id",
+    "profile",
+    "distribution",
+    "intents_sha256",
+    "mode",
+    "visibility",
+    "owner_validation",
+    "owner_pin",
+    "readiness",
+    "qualification",
+    "native_engine",
+    "repositories",
+    "diagnostics",
+    "status",
+    "adoption_authorized",
+    "apply_authorized",
+    "publication_authorized",
+    "provider_writes_authorized",
+    "native_conformance",
+    "state_sha256",
+    "assessment_as_of"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "holon.organization-plan/v1alpha1"
+    },
+    "plan_id": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "version",
+        "sha256"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "distribution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "version",
+        "sha256"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "intents_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "mode": {
+      "enum": [
+        "greenfield",
+        "adopt"
+      ]
+    },
+    "visibility": {
+      "enum": [
+        "public",
+        "private",
+        "internal"
+      ]
+    },
+    "owner_validation": {
+      "type": "object"
+    },
+    "owner_pin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "repository",
+        "revision",
+        "profile_sha256",
+        "files"
+      ],
+      "properties": {
+        "repository": {
+          "const": "egohygiene/hygiene"
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "profile_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "files": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "path",
+              "sha256"
+            ],
+            "properties": {
+              "path": {
+                "type": "string"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            }
+          },
+          "maxItems": 256
+        }
+      }
+    },
+    "readiness": {
+      "enum": [
+        "gated",
+        "declared-compatible"
+      ]
+    },
+    "qualification": {
+      "const": "native-source-preview"
+    },
+    "native_engine": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "interface",
+        "source_version",
+        "authority"
+      ],
+      "properties": {
+        "interface": {
+          "const": "holon.materialization-plan/v1"
+        },
+        "source_version": {
+          "const": "1.0.0"
+        },
+        "authority": {
+          "const": "source-local-preview"
+        }
+      }
+    },
+    "repositories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "repository",
+          "mode",
+          "depends_on",
+          "manifest",
+          "catalog",
+          "catalog_admission",
+          "resolved_manifest",
+          "resolved_manifest_sha256",
+          "artifacts",
+          "diagnostics",
+          "render_pack",
+          "status",
+          "native_plan",
+          "ownership_reference",
+          "apply_authorized",
+          "artifact_tree_admission"
+        ],
+        "properties": {
+          "repository": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "provider",
+              "name"
+            ],
+            "properties": {
+              "provider": {
+                "const": "github"
+              },
+              "name": {
+                "type": "string"
+              }
+            }
+          },
+          "mode": {
+            "enum": [
+              "greenfield",
+              "adopt"
+            ]
+          },
+          "depends_on": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 256
+          },
+          "manifest": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "path",
+              "sha256"
+            ],
+            "properties": {
+              "path": {
+                "type": "string"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            }
+          },
+          "catalog": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "path",
+              "sha256"
+            ],
+            "properties": {
+              "path": {
+                "type": "string"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            }
+          },
+          "catalog_admission": {
+            "const": "exact-bundled-source-reference; not distribution artifact admission"
+          },
+          "resolved_manifest": {
+            "type": "object"
+          },
+          "resolved_manifest_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "artifacts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "capability_id",
+                "native_id",
+                "native_capability",
+                "producer",
+                "artifact",
+                "local_bytes_verified"
+              ],
+              "properties": {
+                "capability_id": {
+                  "type": "string"
+                },
+                "native_id": {
+                  "type": "string"
+                },
+                "native_capability": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "producer": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "provider",
+                    "name"
+                  ],
+                  "properties": {
+                    "provider": {
+                      "const": "github"
+                    },
+                    "name": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "artifact": {
+                  "type": "object"
+                },
+                "local_bytes_verified": {
+                  "type": "boolean"
+                }
+              }
+            },
+            "maxItems": 256
+          },
+          "diagnostics": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 256
+          },
+          "render_pack": {
+            "anyOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "artifact_sha256",
+                  "tree_sha256"
+                ],
+                "properties": {
+                  "artifact_sha256": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  },
+                  "tree_sha256": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  }
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "enum": [
+              "blocked",
+              "native-preview"
+            ]
+          },
+          "native_plan": {
+            "anyOf": [
+              {
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "ownership_reference": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "owner",
+              "path",
+              "present"
+            ],
+            "properties": {
+              "owner": {
+                "const": "holon.materialization-state/v1"
+              },
+              "path": {
+                "const": ".holon/materialization-state.v1.json"
+              },
+              "present": {
+                "type": "boolean"
+              }
+            }
+          },
+          "apply_authorized": {
+            "const": false
+          },
+          "artifact_tree_admission": {
+            "const": "not-verified; no native candidate authority"
+          }
+        }
+      },
+      "maxItems": 256
+    },
+    "diagnostics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "location"
+        ],
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "location": {
+            "type": "string"
+          }
+        }
+      },
+      "maxItems": 256
+    },
+    "status": {
+      "enum": [
+        "blocked",
+        "preview"
+      ]
+    },
+    "adoption_authorized": {
+      "const": false
+    },
+    "apply_authorized": {
+      "const": false
+    },
+    "publication_authorized": {
+      "const": false
+    },
+    "provider_writes_authorized": {
+      "const": false
+    },
+    "native_conformance": {
+      "const": "not-verified"
+    },
+    "state_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "assessment_as_of": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

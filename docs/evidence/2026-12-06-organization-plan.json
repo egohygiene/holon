@@ -1,0 +1,307 @@
+{
+  "adapter_sha256": "a15f3e133e5f098458325b2c2e8f50b28f92f0eccb0c16da546b36ebe9e648e9",
+  "apply_authorized": false,
+  "authority": "source-and-fixture-qualification-only",
+  "cases": [
+    {
+      "diagnostics": [
+        "ORG-ARTIFACT-NOT-VERIFIED",
+        "ORG-EXTERNAL-NATIVE-CONTEXT",
+        "ORG-NATIVE-PINS-UNBOUND",
+        "ORG-NATIVE-PROFILE-MAPPING-UNQUALIFIED",
+        "ORG-NATIVE-SELECTION-UNBOUND",
+        "ORG-SOURCE-PREVIEW"
+      ],
+      "distribution": {
+        "id": "example.foundation",
+        "sha256": "0b85bd7ff72cc67458db3001176b3be9ae137bc67df5ed55e34878d834bb9c91",
+        "version": "1.0.0-alpha.1"
+      },
+      "id": "ego-reference",
+      "mode": "greenfield",
+      "native_intent_scope": "explicit illustrative native fixture; not inferred from or adopted by a real repository",
+      "no_runtime_paths_emitted": true,
+      "output_mode": "0600",
+      "output_schema_valid": true,
+      "overwrite_refused": true,
+      "plan_id": "9023c4501e72beece983d61e548ff86b6db1bc8e0ddfadd6eb533d6a24342b04",
+      "profile": {
+        "id": "egohygiene",
+        "sha256": "65da4d5f86c7782e7b5bbdf32e83cc55c144b6252167cab802354dd4cce87e6b",
+        "version": "1.0.0-alpha.1"
+      },
+      "provider_kind": "Organization",
+      "repositories": 1,
+      "source_native_resolution": true,
+      "status": "blocked",
+      "target_bytes_preserved": true
+    },
+    {
+      "diagnostics": [
+        "ORG-ARTIFACT-NOT-VERIFIED",
+        "ORG-EXTERNAL-NATIVE-CONTEXT",
+        "ORG-NATIVE-PINS-UNBOUND",
+        "ORG-NATIVE-PROFILE-MAPPING-UNQUALIFIED",
+        "ORG-NATIVE-SELECTION-UNBOUND",
+        "ORG-SOURCE-PREVIEW"
+      ],
+      "distribution": {
+        "id": "example.foundation",
+        "sha256": "0b85bd7ff72cc67458db3001176b3be9ae137bc67df5ed55e34878d834bb9c91",
+        "version": "1.0.0-alpha.1"
+      },
+      "id": "external-organization",
+      "mode": "greenfield",
+      "native_intent_scope": "explicit illustrative native fixture; not inferred from or adopted by a real repository",
+      "no_runtime_paths_emitted": true,
+      "output_mode": "0600",
+      "output_schema_valid": true,
+      "overwrite_refused": true,
+      "plan_id": "fe57a05715cfb32fcd6d634a18c88dfcc4e3a42ab7562d337ef12954305a3d8c",
+      "profile": {
+        "id": "example.consumer",
+        "sha256": "9bd9f5762c8d26f2b6d3a32e2592d2b208d97164bd15dde5f9ad64be9a02c798",
+        "version": "1.0.0-alpha.1"
+      },
+      "provider_kind": "Organization",
+      "repositories": 1,
+      "source_native_resolution": true,
+      "status": "blocked",
+      "target_bytes_preserved": true
+    },
+    {
+      "diagnostics": [
+        "ORG-ARTIFACT-NOT-VERIFIED",
+        "ORG-EXTERNAL-NATIVE-CONTEXT",
+        "ORG-NATIVE-PINS-UNBOUND",
+        "ORG-NATIVE-PROFILE-MAPPING-UNQUALIFIED",
+        "ORG-NATIVE-SELECTION-UNBOUND",
+        "ORG-SOURCE-PREVIEW"
+      ],
+      "distribution": {
+        "id": "example.foundation",
+        "sha256": "0b85bd7ff72cc67458db3001176b3be9ae137bc67df5ed55e34878d834bb9c91",
+        "version": "1.0.0-alpha.1"
+      },
+      "id": "personal-user",
+      "mode": "greenfield",
+      "native_intent_scope": "explicit illustrative native fixture; not inferred from or adopted by a real repository",
+      "no_runtime_paths_emitted": true,
+      "output_mode": "0600",
+      "output_schema_valid": true,
+      "overwrite_refused": true,
+      "plan_id": "edfa752c023bf2eea6c7825e38a7b3671e957efde9162375298514999f92a1fb",
+      "profile": {
+        "id": "example.personal",
+        "sha256": "b310247d7d18dbab8365c9cbab9bffffe436bd33c5604cf8065d2c40ad5edb8a",
+        "version": "1.0.0-alpha.1"
+      },
+      "provider_kind": "User",
+      "repositories": 1,
+      "source_native_resolution": true,
+      "status": "blocked",
+      "target_bytes_preserved": true
+    },
+    {
+      "diagnostics": [
+        "ORG-ARTIFACT-NOT-VERIFIED",
+        "ORG-EXTERNAL-NATIVE-CONTEXT",
+        "ORG-NATIVE-PINS-UNBOUND",
+        "ORG-NATIVE-PROFILE-MAPPING-UNQUALIFIED",
+        "ORG-NATIVE-SELECTION-UNBOUND",
+        "ORG-SOURCE-PREVIEW"
+      ],
+      "distribution": {
+        "id": "example.foundation",
+        "sha256": "0b85bd7ff72cc67458db3001176b3be9ae137bc67df5ed55e34878d834bb9c91",
+        "version": "1.0.0-alpha.1"
+      },
+      "id": "authored-adoption",
+      "mode": "adopt",
+      "native_intent_scope": "explicit illustrative native fixture; not inferred from or adopted by a real repository",
+      "no_runtime_paths_emitted": true,
+      "output_mode": "0600",
+      "output_schema_valid": true,
+      "overwrite_refused": true,
+      "plan_id": "9e20bd016557b8bc33b64460a9e99006d99da91134e92236dc97bb371959e3c0",
+      "profile": {
+        "id": "example.consumer",
+        "sha256": "9bd9f5762c8d26f2b6d3a32e2592d2b208d97164bd15dde5f9ad64be9a02c798",
+        "version": "1.0.0-alpha.1"
+      },
+      "provider_kind": "Organization",
+      "repositories": 1,
+      "source_native_resolution": true,
+      "status": "blocked",
+      "target_bytes_preserved": true
+    },
+    {
+      "diagnostics": [
+        "ORG-ARTIFACT-NOT-VERIFIED",
+        "ORG-ARTIFACT-UNAVAILABLE",
+        "ORG-EXTERNAL-NATIVE-CONTEXT",
+        "ORG-NATIVE-PINS-UNBOUND",
+        "ORG-NATIVE-PROFILE-MAPPING-UNQUALIFIED",
+        "ORG-NATIVE-SELECTION-UNBOUND",
+        "ORG-SOURCE-PREVIEW"
+      ],
+      "distribution": {
+        "id": "example.foundation",
+        "sha256": "f915a9db6350d19c99b9d635c60e33401746291383cb3469150ef075fb223830",
+        "version": "1.0.0-alpha.1"
+      },
+      "id": "partial-unavailable",
+      "mode": "greenfield",
+      "native_intent_scope": "explicit illustrative native fixture; not inferred from or adopted by a real repository",
+      "no_runtime_paths_emitted": true,
+      "output_mode": "0600",
+      "output_schema_valid": true,
+      "overwrite_refused": true,
+      "plan_id": "f976dd2f94821c0dc28ecf4cb286c12858053aa49ccdcee635b0518ebc4c29df",
+      "profile": {
+        "id": "example.consumer",
+        "sha256": "a6998f0c9887c5a1e0b836c35a0f666a79ca74d0425b6c76a31068865a79ddff",
+        "version": "1.0.0-alpha.1"
+      },
+      "provider_kind": "Organization",
+      "repositories": 1,
+      "source_native_resolution": true,
+      "status": "blocked",
+      "target_bytes_preserved": true
+    },
+    {
+      "diagnostics": [
+        "ORG-ARTIFACT-NOT-VERIFIED",
+        "ORG-EXTERNAL-NATIVE-CONTEXT",
+        "ORG-NATIVE-PINS-UNBOUND",
+        "ORG-NATIVE-PROFILE-MAPPING-UNQUALIFIED",
+        "ORG-NATIVE-SELECTION-UNBOUND",
+        "ORG-SOURCE-PREVIEW"
+      ],
+      "distribution": {
+        "id": "example.foundation",
+        "sha256": "0b85bd7ff72cc67458db3001176b3be9ae137bc67df5ed55e34878d834bb9c91",
+        "version": "1.0.0-alpha.1"
+      },
+      "id": "synthetic-private",
+      "mode": "adopt",
+      "native_intent_scope": "explicit illustrative native fixture; not inferred from or adopted by a real repository",
+      "no_runtime_paths_emitted": true,
+      "output_mode": "0600",
+      "output_schema_valid": true,
+      "overwrite_refused": true,
+      "plan_id": "bc577874291a981788cf5027e9387b1c2a30401ca8e7816361720e0bfd1fb016",
+      "profile": {
+        "id": "example.consumer",
+        "sha256": "1642242b41ddf46046e372861a26f211f1821d3e86647dae6e7dde9cd3a69832",
+        "version": "1.0.0-alpha.1"
+      },
+      "provider_kind": "Organization",
+      "repositories": 1,
+      "source_native_resolution": true,
+      "status": "blocked",
+      "target_bytes_preserved": true
+    },
+    {
+      "diagnostics": [
+        "ORG-ARTIFACT-NOT-VERIFIED",
+        "ORG-ARTIFACT-UNAVAILABLE",
+        "ORG-EXTERNAL-NATIVE-CONTEXT",
+        "ORG-NATIVE-PINS-UNBOUND",
+        "ORG-NATIVE-PROFILE-MAPPING-UNQUALIFIED",
+        "ORG-NATIVE-SELECTION-UNBOUND",
+        "ORG-SOURCE-PREVIEW"
+      ],
+      "distribution": {
+        "id": "egohygiene.foundation-source",
+        "sha256": "ad1dc880eadf1ca14c691d95134174c47805a405514c98d8968c8e370dcc2ae4",
+        "version": "1.0.0-alpha.1"
+      },
+      "id": "actual-public-source",
+      "mode": "adopt",
+      "native_intent_scope": "explicit illustrative native fixture; not inferred from or adopted by a real repository",
+      "no_runtime_paths_emitted": true,
+      "output_mode": "0600",
+      "output_schema_valid": true,
+      "overwrite_refused": true,
+      "plan_id": "2d2ac7bb7b62ec99cb0ff90007827b9b9fae214361b3110af46a21056c99f34e",
+      "profile": {
+        "id": "egohygiene",
+        "sha256": "e1ae6c48155dca303da3db82b08334abc389f6fcdc1c41d7833648dea459e04a",
+        "version": "1.0.0-alpha.1"
+      },
+      "provider_kind": "Organization",
+      "repositories": 1,
+      "source_native_resolution": true,
+      "status": "blocked",
+      "target_bytes_preserved": true
+    }
+  ],
+  "evaluation_clock": "2026-12-06T17:49:16Z",
+  "limits": [
+    "All organization previews remain blocked where native context/artifacts are unavailable or unqualified.",
+    "The actual public source candidate is a declaration/native-resolution check, not materialization/adoption.",
+    "Private fixture uses synthetic public data only; no actual private catalog or consumer is accessed.",
+    "Orientation-only recovery is a separate existing engine proof, not organization/full-foundation qualification.",
+    "Human contract approval, release/distribution artifacts, complete producer admission and real three-namespace adoption remain open."
+  ],
+  "observed_at": "2026-12-06T17:49:18.005389Z",
+  "orientation_only_golden": {
+    "baseline_revision": "569262f64373e73a4caca766a244e0922d95fc0c",
+    "lifecycle": {
+      "affected_path_rollback_drift_refused_without_mutation": true,
+      "authored_files_preserved": 287,
+      "deterministic_render_and_preview": true,
+      "durable_recovery_records_retained": true,
+      "generated_drift_refused_without_mutation": true,
+      "generated_markers_and_machine_provenance_verified": true,
+      "initial_rollback_removed_only_owned_outputs": true,
+      "matching_unmanaged_file_refused": true,
+      "no_op_plan": {
+        "noop": 3
+      },
+      "preview_authored_preservation": true,
+      "rollback_drift_checked_path": "repository-card.v1.json",
+      "update_rollback_exact_generated_bytes_and_state": true
+    },
+    "maintenance": {
+      "after_sha256": {
+        "ORIENTATION.md": "4bed21776a8c78003fcef8039a741a13a8e5a143ec478116bacc14235a873f52",
+        "repository-card.v1.json": "c8e0a3b6607def6481289cdacb64946905a15e02dd5701bb7f2f5d52691392de"
+      },
+      "before_sha256": {
+        "ORIENTATION.md": "4bed21776a8c78003fcef8039a741a13a8e5a143ec478116bacc14235a873f52",
+        "repository-card.v1.json": "b069a232fd845886f06868580c811cca6136cd6013333dd2431a4abe2cefc839"
+      },
+      "canonical_reference_changed": "README.md",
+      "elapsed_seconds": 0.0266,
+      "generated_paths_changed": [
+        "repository-card.v1.json"
+      ],
+      "input_references_refreshed": 1,
+      "repository_authored_change_preserved_by_recovery": true,
+      "stale_diagnostics": [
+        {
+          "code": "CARD-REFERENCE-STALE",
+          "location": "/references/0",
+          "message": "canonical bytes differ from the reviewed reference digest",
+          "severity": "error"
+        },
+        {
+          "code": "CARD-EVIDENCE-REVISION",
+          "location": "/evidence/0",
+          "message": "historical evidence does not evaluate the represented revision",
+          "severity": "warning"
+        }
+      ]
+    },
+    "method_sha256": "daa84e5cdad67c40c0dca53fa12b2089e90564c348ca6a285d57ad48ff17fd73",
+    "optional_schema_skips_per_arm": 2,
+    "scope": "existing orientation-only adapter on actual frozen public Holon exports; not organization/full-foundation adoption",
+    "selected_tests_per_arm": 17
+  },
+  "owner_profile_sha256": "c4146aa22b821ad2bcd2ec9b10fb065f8b56d376c42daf5426e6370894578e65",
+  "path_independent": true,
+  "runner_sha256": "e7e5557731dba1a35e5bff5cc4c4b8673a7b58ff7906cae71131be2bf8e017f3",
+  "schema_version": "holon.organization-plan-qualification/v1alpha1"
+}

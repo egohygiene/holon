@@ -1,0 +1,15 @@
+{
+  "schema_version": "holon.organization-runtime/v1alpha1",
+  "repositories": [
+    {
+      "repository": {
+        "provider": "github",
+        "name": "example-consumer/.github"
+      },
+      "root": "/replace-with-a-reviewed-new-local-root/example-control",
+      "render_source": null,
+      "aether_source": null
+    }
+  ],
+  "artifacts": []
+}

@@ -3,12 +3,12 @@ schema: aether.architecture-document/v1
 id: holon-decisions
 title: Holon Decisions
 kind: architecture-document
-version: 0.9.0
+version: 0.9.1
 status: provisional
 owners:
   - egohygiene
 created: 2026-08-19
-updated: 2026-09-18
+updated: 2026-12-06
 governed_by:
   - architecture-decisions
 depends_on:
@@ -48,6 +48,7 @@ Do not rewrite historical context to fit current understanding. Amend a record f
 - ADR-0009: Compose public site surfaces as one artifact without merging source ownership
 - ADR-0010: Reconcile continuity through block-scoped ownership and reviewed migration
 - ADR-0011: Adopt layered ignore compositions through explicit local ownership evidence
+- ADR-0012: Compose portable organization declarations into read-only native source plans (proposed)
 
 ## ADR-0001: Model repository classes as manifests
 
@@ -152,6 +153,18 @@ Do not rewrite historical context to fit current understanding. Amend a record f
 - **Alternatives considered:** Generic silent adoption would blur authority. Parsing unknown ignore text or fuzzy merging could alter rule order and exceptions. Routing through generic whole-file deletion would erase deselected repository-owned files. Copying a production rule baseline would duplicate Empathy's ownership.
 - **Consequences:** Filament and scoped consumers share a reviewable create/adopt/update/no-op/verify/rollback lifecycle. Baseline upgrades retain explicitly selected local rules. Plans from the planning-only v1 format must be regenerated as v2. Whole-file byte/mode comparisons deliberately reject manual drift. Cooperating operations serialize, but multi-file application is not power-loss atomic; retained evidence is the manual recovery anchor and other filesystem writers must be quiescent.
 - **Reconsider when:** Consumers require automatic crash replay, atomic multi-file commits, authenticated external state, block-level ignore ownership, deliberate removal of released files, or a new provider composition format with equivalent preservation guarantees.
+
+## ADR-0012: Compose portable organization declarations into read-only native source plans
+
+- **Status:** Proposed source checkpoint; human ratification is not recorded.
+- **Date:** 2026-12-06
+- **Extends:** ADR-0003 and ADR-0005 without changing their native ownership or recovery contracts.
+- **Context:** Hygiene #42 now defines portable consumer, distribution and overview declarations. They deliberately grant no execution authority and do not contain every native repository fact. Treating a valid envelope or an opaque inventory artifact as an executable organization distribution would invent capability mappings, weaken native requirements or confuse local roots with portable identity.
+- **Proposal:** Consume exact checksum-pinned owner validation and explicit consumer-authored native manifest references. Keep runtime roots/payload locations separate; resolve through the existing native contract; emit a versioned deterministic read-only organization source plan with represented digests, repository dependency order, explicit blockers and native owner references. Admit only recognized exact native catalog bytes in this checkpoint. Source/unavailable artifacts, unknown contexts/profile mappings and unqualified artifact-to-tree relationships block candidate materialization. No organization apply/provider/convergence command or second ownership ledger is added.
+- **Alternatives considered:** Copying Hygiene validation creates policy drift. Inferring native manifests from provider kind or contract IDs invents facts. Accepting independent artifact/tree hashes does not prove correspondence. Creating another organization state/apply engine duplicates native safety and Pace's responsibility.
+- **Consequences:** External Organization and personal User declarations can be reviewed through one source interface while native requirements remain intact. The first source checkpoint stays useful and explicitly gated; actual released artifact admission, complete producer mappings, qualified consumer application/recovery and Pace integration remain parent #41 acceptance.
+- **Evidence:** [Source/native contract](docs/organization-plan.md), [qualification receipt](docs/evidence/2026-12-06-organization-plan.json), and [issue #41](https://github.com/egohygiene/holon/issues/41). Mechanical implementation is independent of human disposition.
+- **Reconsider when:** Owner-format artifact admission and accepted native contexts are available, a real consumer requires wider catalog compatibility, or explicit runtime/root authority needs an additional consumer-owned boundary.
 
 ## Open decisions
 

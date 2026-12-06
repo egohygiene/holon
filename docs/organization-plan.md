@@ -1,0 +1,232 @@
+# Portable organization source plans
+
+This first checkpoint for [Holon #41](https://github.com/egohygiene/holon/issues/41)
+connects Hygiene's portable declarations to explicit native Holon intents. It
+produces a deterministic, reviewable **read-only source plan**. It does not
+complete the broader organization bootstrap, artifact admission or adoption
+outcome. The parent remains open.
+
+```text
+Hygiene consumer profile + distribution lock + generated overview
+                           +
+consumer-authored native manifest/catalog references and repository edges
+                           +
+separate local root/payload bindings
+                           ↓
+exact pinned Hygiene validation → existing Holon native resolution
+                           ↓
+organization source plan: represented inputs, native scope, blockers and refs
+```
+
+## Canonical ownership
+
+Hygiene owns the three portable declarations and their compatibility checks.
+The [owner pin](../catalog/portable-foundation-owner.v1alpha1.json) selects
+Hygiene commit `567ec67757feb259a932a8967af75efc7c6ac681` and four exact file
+digests: its validator and three standalone schemas. Supply that owner source
+separately; this repository does not copy the validator or policy engine.
+The adapter retains the verified bytes and executes the pinned source against
+an isolated exact-byte schema tree. It never executes a caller's unverified
+`__pycache__`, reopens changed source for execution or writes bytecode to the
+owner checkout.
+
+Holon owns native manifests, resolution and existing per-repository generated
+ownership/recovery. Realm owns local clone/discovery/workspace operations and
+its native intents. Pace owns later reviewed convergence, Observatory owns
+privacy-safe observations, and the consumer owns identity, catalog, policy
+choices, native facts, private state, runtime roots and authority. This adapter
+adds no alternative state ledger, approval service, downloader, provider or
+materialization engine.
+
+The exchange schemas are proposed `v1alpha1` source interfaces. Existing native
+manifest version `1.0.0`, class requirements/security floors, generic ownership
+and recovery contracts remain unchanged. Implementation and a draft PR do not
+ratify the proposed Hygiene contracts or authorize adoption.
+
+## Inputs and binding
+
+The [intent schema](../schemas/organization-intents.v1alpha1.schema.json) binds
+the profile and distribution by their exact ID/version/canonical-JSON SHA-256.
+The output also binds the exact generated overview digest and caller-supplied
+`assessment_as_of` clock, so time-sensitive exception assessment remains part
+of durable plan identity. The adapter never chooses a wall clock. Canonical exchange
+hashing uses UTF-8 JSON with sorted keys, compact separators and unescaped
+Unicode; artifact/manifest/catalog hashes cover actual file bytes.
+
+Each repository names its exact provider/repository identity, native manifest
+and native catalog references with byte hashes, declared repository dependencies,
+and explicit semantic-to-native context bindings. The repository set must match
+Hygiene's overview and selections. Profile defaults, includes/excludes, allowed
+profiles/overrides, exceptions and owner subject bindings are checked by Hygiene;
+Holon does not reconstruct that policy. Class, security level, preserve paths,
+parameters and native pins come from the caller's complete native manifest.
+Provider `Organization`/`User` kind does not infer those facts.
+
+`profile.repository_catalog` is an opaque consumer inventory artifact. It is
+never treated as a universal native Holon catalog or executable payload. This
+checkpoint admits **only exact bundled `catalog/foundation.json` bytes** as a
+native source reference, preserving every existing required capability and
+floor. Unknown or altered native catalogs are rejected before resolution.
+This is source context admission, not distribution/runtime artifact admission.
+Generalizing the concrete producer reference catalog remains later #41 work.
+
+Distribution `native_id` values are owner contract identities, not necessarily
+Holon capability keys. Explicit context bindings must match them exactly.
+Native capability ownership must match the producer selected by the lock, native
+pins must match its exact producer/revision for each declared pin role, and
+the full native capability/pin closure must be covered. Unknown, external or
+unmapped profile/override contexts remain blockers. Required native choices are
+never dropped because a portable declaration omitted them.
+
+The [runtime schema](../schemas/organization-runtime.v1alpha1.schema.json)
+contains absolute local repository roots and optional payload locations. It is
+consumer-local data, separate from portable identity and intent. There are no
+credential, shell command, arbitrary environment or provider settings fields.
+Roots must match declared repository subjects, remain distinct/non-overlapping,
+and satisfy the existing filesystem boundary. Their values never enter the
+portable plan or diagnostics.
+
+`greenfield` requires absent repository roots. `adopt` requires existing roots;
+it does not adopt ownership or reconcile authored files. Neither journey clones
+or creates repositories, changes settings, pushes, grants credentials or applies
+materializations. The output directory is the only requested durable write.
+
+## Artifact and candidate gates
+
+Local artifact byte checks establish only correspondence to a declared SHA-256.
+They do not prove a release, authenticity, compatibility, provenance, signature,
+native conformance or authority. A caller-declared rendered-tree digest is also
+not proof that the tree came from those artifact bytes.
+
+This checkpoint deliberately retains
+`ORG-RENDER-ARTIFACT-TREE-UNQUALIFIED` and
+`ORG-AETHER-ARTIFACT-TREE-UNQUALIFIED` for rendered/Aether native contexts. There
+is no artifact-to-tree owner admission adapter here. Unqualified runtime trees
+are not read/rendered into a candidate, even when a public profile claims a
+released/available artifact and its separate checksum matches. This prevents
+unrelated private runtime content from entering a public native-plan projection.
+No new archive/extraction/admission engine is introduced to remove that gate.
+
+Source previews, unavailable/retired producers, missing verified bytes, external
+native contexts, unbound closure/pins and unknown native profiles/overrides
+likewise block candidates. The current real public source lock therefore yields
+a **valid blocked plan**, with `native_plan: null`. A source-contract artifact
+or successful declaration check cannot become an admitted executable artifact.
+
+The existing `build_plan` seam stays behind those gates and retains native
+conflict/drift handling; this checkpoint does not open an eligible production
+native-candidate path. Separate fixture/native engine and orientation-only
+lifecycle checks exercise its established ownership/recovery behavior without
+claiming organization artifact admission. Future owner-format admission must
+verify selected bytes → declared members/tree and native context before enabling
+that seam; a matching arbitrary file and caller tree digest are insufficient.
+
+## Generate and review a source plan
+
+The adapter uses the existing `jsonschema==4.26.0` source/test dependency. It is
+not added to the finite standard-library-only released/candidate interface set.
+Use a separately prepared environment and exact local Hygiene source.
+
+The [external intent example](../examples/organization-external.intents.json)
+and [native manifest](../examples/organization-external.manifest.json) select a
+synthetic organization. The native example's legacy pins are syntax fixtures,
+not acquired artifacts. Copy/edit the
+[local runtime example](../examples/organization-runtime.example.json) with an
+explicit reviewed **new absent absolute root**; retain it outside shared source.
+It contains only a conspicuous sample path, never an actual machine binding.
+
+```sh
+python3 -B tools/organization_plan.py plan \
+  --hygiene-source /path/to/exact/hygiene \
+  --profile /path/to/exact/hygiene/fixtures/portable-foundation/consumer.external.json \
+  --distribution /path/to/exact/hygiene/fixtures/portable-foundation/distribution.synthetic.json \
+  --state /path/to/exact/hygiene/fixtures/portable-foundation/state.external.json \
+  --intents examples/organization-external.intents.json \
+  --runtime /path/to/reviewed-local-runtime.json --context . \
+  --as-of 2026-12-06T17:00:00Z --public-output \
+  --output /path/to/new-external-review/organization-plan.json
+```
+
+Supply an actual explicit evaluation clock. Exit `0` means a valid review
+artifact was generated; inspect `status`, `readiness` and diagnostics. A blocked
+source plan is an expected useful result. Exit `2` rejects malformed, unsafe,
+stale, mismatched or unsupported input. Diagnostics carry codes and structural
+locations, not rejected names, paths, values or private source text. Every
+output reports apply/adoption/provider/publication authority `false` and native
+conformance `not-verified`.
+
+The output is a new mode-`0600` file outside source and target roots, refuses
+overwrite/symlinks, and uses the
+[organization-plan schema](../schemas/organization-plan.v1alpha1.schema.json).
+It records exact represented bindings, topologically ordered repository entries,
+explicit blockers, native resolved source hashes and owner-ledger references.
+Ledger presence is an observation, not a successful native verify/recovery
+result. Different runtime root names do not change a portable plan's identity.
+Blocked plans do not attest uninspected authored target contents.
+
+No organization apply command exists. Repositories remain independent review
+units. A later qualified native candidate must revalidate exact inputs, target
+state and existing owner contracts before any separately authorized native
+application. There is no organization transaction or fleet convergence loop.
+
+## Privacy and qualification
+
+Public output rejects private/internal profiles and intent classifications
+before reading runtime sources. Classification is declared, not secret
+detection; operators must still review their own manifests and source facts.
+Private plans stay consumer-local, with restrictive permissions. No private
+namespace inventory or raw log is collected, and no publication is performed.
+
+The [source qualification](evidence/2026-12-06-organization-plan.json) checks
+seven shapes using the real exact-pinned Hygiene validator: reference,
+external Organization, personal User, authored adoption, partial unavailable,
+synthetic private and actual public source declarations. All unresolved source
+cases remain blocked without candidates, preserve target bytes, validate the
+output schema and reject overwrite. Repeated plans and renamed local roots
+produce identical portable results. Synthetic private data stays synthetic.
+
+The receipt separately labels the existing orientation-only actual Holon golden
+proof: 287 authored files preserved; deterministic preview/create/no-op,
+unmanaged conflict, generated drift, controlled reference update and exact
+rollback. It is neither full organization materialization nor released-input
+qualification. Focused unit fixtures may stub owner declarations to isolate
+adapter guards; they do not substitute for the seven actual owner-bound checks.
+
+Run the same owner-bound qualification locally:
+
+```sh
+python3 -B tools/check_organization_plan_fixtures.py \
+  --hygiene-source /path/to/exact/hygiene --as-of 2026-12-06T17:00:00Z \
+  --output /path/to/new-external-review/qualification.json
+```
+
+## Remaining parent #41 acceptance
+
+This checkpoint delivers owner validation, exact caller-native intent binding,
+distinct read-only journeys, source resolution, dependency-ordered review
+contracts and explicit failure/privacy boundaries. It leaves the concrete
+reference producer catalog and existing native behavior intact.
+
+Still required: neutral generic producer/context admission; actual immutable
+released artifact → verified native tree qualification; complete per-repository
+candidates and qualified application/recovery; native profile/override mapping;
+clean-checkout complete external foundation and passing real reference consumer;
+public Pace integration sufficiency; and separately authorized real consumer
+pilots. A source-only merged PR cannot close these criteria or ratify upstream
+contracts. Keep Hygiene policy, Holon materialization, Realm workspace operations,
+Pace convergence and consumer authority distinct.
+
+| Parent acceptance | This checkpoint / remaining gate |
+| --- | --- |
+| Validate Hygiene profile and lock | Delivered through exact owner validation, including its generated overview. |
+| Coordinate-neutral generic semantics | Consumer identity is data; neutral producer/native catalog admission remains open. |
+| Immutable released producer artifacts | Exact declarations and local byte checks are separate; actual released artifact → native tree admission remains open. |
+| Deterministic dependency-ordered machine plan | Delivered for read-only source plans with exact represented inputs and blockers. |
+| Distinct greenfield/adoption modes | Delivered as separate read-only preconditions; qualified adoption/application remains open. |
+| Preserve unowned/consumer files | Source plans make no target writes; existing native/golden refusal and preservation proven independently. |
+| Independent rollback-safe repository outputs | Native intent/review units and owner references delivered; qualified organization-produced candidates remain open. |
+| Defaults and bounded native overrides | Owner declarations checked; native profile/override mapping remains gated. |
+| Complete synthetic external foundation | Valid blocked external source plan delivered; complete admitted candidate/build remains open. |
+| Passing Ego reference after portability | Source declarations/native resolution and separate existing golden pass; complete reference distribution/adoption remains open. |
+| Pace integration without internals | Versioned output seam exists; downstream sufficiency/qualification remains open. |
+| Document ownership boundaries | Delivered here and in proposed ADR-0012; no human ratification claimed. |
