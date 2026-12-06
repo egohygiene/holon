@@ -3,12 +3,12 @@ schema: aether.architecture-document/v1
 id: holon-roadmap
 title: Holon Roadmap
 kind: architecture-document
-version: 0.5.1
+version: 0.5.2
 status: provisional
 owners:
   - egohygiene
 created: 2026-08-19
-updated: 2026-11-13
+updated: 2026-12-06
 governed_by:
   - architecture-roadmap
 depends_on:
@@ -26,7 +26,20 @@ supersedes: []
 
 # Holon Roadmap
 
-## Current work — 2026-11-13
+## Current source preview — 2026-12-06
+
+The [orientation card (#32)](https://github.com/egohygiene/holon/issues/32)
+composes a [concise root view](ORIENTATION.md) and machine projection from
+versioned canonical references. The [adapter guide](docs/repository-card.md)
+owns its profile, offline bootstrap checks and explicit orientation-only
+projection over the existing generic engine. The
+[frozen local pilot](docs/evidence/2026-12-06-repository-card-pilot.md) retains
+actual selected-task/context measurements, authored preservation, no-op,
+conflict, bounded upgrade and exact recovery evidence. Unknown, historical,
+private and unqualified states remain explicit. This source preview does not
+activate upstream profiles, acquire releases or qualify a complete foundation.
+
+## Prior qualification snapshot — 2026-11-13
 
 The [repository execution ledger (#66)](https://github.com/egohygiene/holon/issues/66)
 owns the ordered inventory of all 45 work items. The preceding eight selected

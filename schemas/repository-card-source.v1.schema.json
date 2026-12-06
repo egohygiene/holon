@@ -1,0 +1,496 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/egohygiene/holon/schemas/repository-card-source.v1.schema.json",
+  "title": "Holon repository-card canonical-reference source v1",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "holon.repository-card-source/v1"
+    },
+    "repository": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 150,
+          "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
+        },
+        "kind": {
+          "enum": [
+            "library",
+            "cli",
+            "site",
+            "publication",
+            "application",
+            "private"
+          ]
+        },
+        "visibility": {
+          "enum": [
+            "public",
+            "private",
+            "internal"
+          ]
+        },
+        "represented_revision": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "publication": {
+          "enum": [
+            "public",
+            "internal"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "visibility",
+        "represented_revision",
+        "publication"
+      ]
+    },
+    "references": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/reference"
+      },
+      "minItems": 1,
+      "maxItems": 48
+    },
+    "slots": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "purpose": {
+          "$ref": "#/$defs/slot"
+        },
+        "audience": {
+          "$ref": "#/$defs/slot"
+        },
+        "maturity": {
+          "$ref": "#/$defs/slot"
+        },
+        "non_goals": {
+          "$ref": "#/$defs/slot"
+        },
+        "ownership": {
+          "$ref": "#/$defs/slot"
+        },
+        "architecture": {
+          "$ref": "#/$defs/slot"
+        },
+        "lifecycle": {
+          "$ref": "#/$defs/slot"
+        },
+        "commands": {
+          "$ref": "#/$defs/slot"
+        },
+        "runtime": {
+          "$ref": "#/$defs/slot"
+        },
+        "capabilities": {
+          "$ref": "#/$defs/slot"
+        },
+        "evidence": {
+          "$ref": "#/$defs/slot"
+        },
+        "provenance": {
+          "$ref": "#/$defs/slot"
+        },
+        "security": {
+          "$ref": "#/$defs/slot"
+        },
+        "limitations": {
+          "$ref": "#/$defs/slot"
+        },
+        "navigation": {
+          "$ref": "#/$defs/slot"
+        },
+        "privacy": {
+          "$ref": "#/$defs/slot"
+        }
+      },
+      "required": []
+    },
+    "commands": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/command"
+      },
+      "minItems": 1,
+      "maxItems": 16
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/evidence"
+      },
+      "minItems": 0,
+      "maxItems": 32
+    }
+  },
+  "required": [
+    "schema_version",
+    "repository",
+    "references",
+    "slots",
+    "commands",
+    "evidence"
+  ],
+  "$defs": {
+    "slot": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "state": {
+          "enum": [
+            "known",
+            "unknown",
+            "not-applicable",
+            "stale",
+            "inferred",
+            "blocked"
+          ]
+        },
+        "references": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "minItems": 0,
+          "maxItems": 8,
+          "uniqueItems": true
+        },
+        "excerpt": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "reference": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 360
+            }
+          },
+          "required": [
+            "reference",
+            "text"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240,
+          "pattern": "^[^\\r\\n]+$"
+        }
+      },
+      "required": [
+        "state",
+        "references"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "known"
+              }
+            }
+          },
+          "else": {
+            "required": [
+              "reason"
+            ]
+          }
+        }
+      ]
+    },
+    "reference": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "path": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$))(?!.*(?:^|/)\\.git(?:/|$))[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*$"
+            },
+            "sha256": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "visibility": {
+              "enum": [
+                "public",
+                "private",
+                "internal"
+              ]
+            },
+            "kind": {
+              "enum": [
+                "canonical",
+                "capability",
+                "evidence",
+                "navigation"
+              ]
+            },
+            "fragment": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160,
+              "pattern": "^[a-z0-9_-]+$"
+            }
+          },
+          "required": [
+            "id",
+            "path",
+            "sha256",
+            "visibility",
+            "kind"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "url": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1000
+            },
+            "visibility": {
+              "enum": [
+                "public",
+                "private",
+                "internal"
+              ]
+            },
+            "kind": {
+              "enum": [
+                "canonical",
+                "capability",
+                "evidence",
+                "navigation"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "url",
+            "visibility",
+            "kind"
+          ]
+        }
+      ]
+    },
+    "command": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "role": {
+          "enum": [
+            "setup",
+            "build",
+            "test",
+            "lint",
+            "preview",
+            "release"
+          ]
+        },
+        "state": {
+          "enum": [
+            "known",
+            "unknown",
+            "not-applicable",
+            "stale",
+            "inferred",
+            "blocked"
+          ]
+        },
+        "argv": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 400,
+            "pattern": "^[^\\x00-\\x1f\\x7f]+$"
+          },
+          "minItems": 1,
+          "maxItems": 32
+        },
+        "cwd": {
+          "oneOf": [
+            {
+              "const": "."
+            },
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$))(?!.*(?:^|/)\\.git(?:/|$))[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*$"
+            }
+          ]
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "declaration": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1200,
+          "pattern": "^[^\\r\\n]+$"
+        },
+        "tools": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "pattern": "^[A-Za-z0-9_.+-]+$"
+          },
+          "minItems": 1,
+          "maxItems": 10,
+          "uniqueItems": true
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240,
+          "pattern": "^[^\\r\\n]+$"
+        }
+      },
+      "required": [
+        "id",
+        "role",
+        "state"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "known"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "argv",
+              "cwd",
+              "source",
+              "declaration",
+              "tools"
+            ]
+          },
+          "else": {
+            "required": [
+              "reason"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "argv"
+                  ]
+                },
+                {
+                  "required": [
+                    "cwd"
+                  ]
+                },
+                {
+                  "required": [
+                    "source"
+                  ]
+                },
+                {
+                  "required": [
+                    "declaration"
+                  ]
+                },
+                {
+                  "required": [
+                    "tools"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "reference": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "observed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "max_age_seconds": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 31536000
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "pattern": "^[a-f0-9]{40}$"
+        }
+      },
+      "required": [
+        "reference",
+        "observed_at",
+        "max_age_seconds",
+        "revision"
+      ]
+    }
+  }
+}

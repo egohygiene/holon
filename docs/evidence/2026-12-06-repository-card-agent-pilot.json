@@ -1,0 +1,192 @@
+{
+  "arms": {
+    "after": {
+      "catalog": {
+        "capabilities": 15,
+        "classes": 4,
+        "valid": true
+      },
+      "command_failures": 0,
+      "declared_full_python_tests": "python3 -m unittest discover --start-directory tests --pattern \"test_*.py\" --verbose",
+      "declared_setup": "python3 -m pip install --requirement requirements-test.txt",
+      "end_utc": "2026-12-06T16:46:18.900259+00:00",
+      "exact_individual_test_timestamp_available": false,
+      "fresh_venv_without_pip": true,
+      "python": "3.12.14",
+      "questions_needed": 0,
+      "questions_would_ask": 0,
+      "raw_receipt_sha256": "0c5e740b80123c515e4e970883c025a9b5516f691a63d4ae43b0e48b0ad63c94",
+      "read_files": [
+        {
+          "bytes": 4456,
+          "path": "ORIENTATION.md"
+        },
+        {
+          "bytes": 8957,
+          "path": "repository-card.v1.json"
+        },
+        {
+          "bytes": 14532,
+          "path": "README.md",
+          "read_count": 1
+        },
+        {
+          "bytes": 11809,
+          "path": "ARCHITECTURE.md",
+          "read_count": 2
+        },
+        {
+          "bytes": 12836,
+          "path": "SYSTEM.md",
+          "read_count": 2
+        },
+        {
+          "bytes": 5288,
+          "path": ".github/workflows/validate.yml",
+          "read_count": 2
+        },
+        {
+          "bytes": 103,
+          "path": "requirements-test.txt",
+          "read_count": 2
+        },
+        {
+          "bytes": 18146,
+          "path": "docs/materialization-engine.md",
+          "read_count": 2
+        },
+        {
+          "bytes": 6220,
+          "path": "README.distribution.md",
+          "read_count": 1
+        },
+        {
+          "bytes": 1697,
+          "path": "AGENTS.md",
+          "read_count": 1
+        }
+      ],
+      "selected_success_elapsed_seconds": 22.314630997003405,
+      "source_bytes_loaded_including_rereads": 132226,
+      "start_utc": "2026-12-06T16:44:35.742293+00:00",
+      "tests": {
+        "failed": 0,
+        "passed": 15,
+        "pattern": "test_holon_contract.py",
+        "run": 17,
+        "skipped": 2
+      },
+      "unique_source_bytes_loaded": 84044
+    },
+    "before": {
+      "catalog": {
+        "capabilities": 15,
+        "classes": 4,
+        "valid": true
+      },
+      "command_failures": 0,
+      "declared_full_python_tests": "python3 -m unittest discover --start-directory tests --pattern \"test_*.py\" --verbose",
+      "declared_setup": "python3 -m pip install --requirement requirements-test.txt",
+      "end_utc": "2026-12-06T16:43:12.795576+00:00",
+      "exact_individual_test_timestamp_available": false,
+      "fresh_venv_without_pip": true,
+      "python": "3.12.14",
+      "questions_needed": 0,
+      "questions_would_ask": 0,
+      "raw_receipt_sha256": "18804091ab5042e524a8ce060f35ce93b7c8f60627134e23e013a3c432ee48a1",
+      "read_files": [
+        {
+          "bytes": 14532,
+          "path": "README.md",
+          "read_count": 1
+        },
+        {
+          "bytes": 11809,
+          "path": "ARCHITECTURE.md",
+          "read_count": 2
+        },
+        {
+          "bytes": 103,
+          "path": "requirements-test.txt",
+          "read_count": 2
+        },
+        {
+          "bytes": 5288,
+          "path": ".github/workflows/validate.yml",
+          "read_count": 2
+        },
+        {
+          "bytes": 18146,
+          "path": "docs/materialization-engine.md",
+          "read_count": 1
+        },
+        {
+          "bytes": 12836,
+          "followed_from": "ARCHITECTURE.md",
+          "path": "SYSTEM.md",
+          "read_count": 1,
+          "reason": "Explicitly designated canonical logical responsibilities"
+        }
+      ],
+      "selected_success_elapsed_seconds_interval": [
+        37.318414,
+        38.318414
+      ],
+      "source_bytes_loaded_including_rereads": 79914,
+      "start_utc": "2026-12-06T16:40:54.681586+00:00",
+      "tests": {
+        "failed": 0,
+        "passed": 15,
+        "pattern": "test_holon_contract.py",
+        "run": 17,
+        "skipped": 2
+      },
+      "unique_source_bytes_loaded": 62714
+    }
+  },
+  "card_files": {
+    "ORIENTATION.md": {
+      "bytes": 4456,
+      "sha256": "4bed21776a8c78003fcef8039a741a13a8e5a143ec478116bacc14235a873f52"
+    },
+    "repository-card.v1.json": {
+      "bytes": 8957,
+      "sha256": "b069a232fd845886f06868580c811cca6136cd6013333dd2431a4abe2cefc839"
+    }
+  },
+  "interpretation": [
+    "Both actual participants completed the selected task and needed zero questions.",
+    "Before and after timing are descriptive single runs with different participants, tool batching and clock precision; no speedup or causal effect established.",
+    "After followed more rich documents and loaded more total text. The card is navigation, not a guarantee of reduced context or complete comprehension.",
+    "No human participant, tokenizer count, full clean dependency install/full suite, release/profile activation, complete foundation or fleet adoption is established.",
+    "Free-form architecture/failure answers are participant observations, not an independent correctness score or semantic validation of every source claim."
+  ],
+  "method": {
+    "after_initial_paths": [
+      "ORIENTATION.md",
+      "repository-card.v1.json"
+    ],
+    "assignment_frozen_before_execution": true,
+    "before_initial_paths": [
+      "README.md",
+      "ARCHITECTURE.md",
+      "requirements-test.txt",
+      ".github/workflows/validate.yml",
+      "docs/materialization-engine.md"
+    ],
+    "canonical_links_may_be_followed": true,
+    "content_accounting": "UTF-8 source-file bytes loaded, including some truncated tool output; not actual received model tokens or billed context.",
+    "network_installs_provider_writes_full_suite": false,
+    "task": "Discover exact supported dependency setup/full Python tests, canonical architecture/ownership, failure/conflict and unsupported boundaries; execute only catalog validation and focused baseline contract tests in a fresh stdlib-only venv.",
+    "timing_origin": "first instrumented action; assignment-receipt and per-token/model-internal timing unavailable"
+  },
+  "method_sha256": "7f8c2479643c4ef1b5363013603236ffcd32d892679f7173a7eac3f841a7affb",
+  "participant_kind": "two fresh bounded coding-agent participants; no conversation history shared with each participant",
+  "privacy": {
+    "public_projection_only": true,
+    "raw_results_retained_privately": true,
+    "raw_transcripts_and_machine_paths_excluded": true
+  },
+  "schema_version": "holon.repository-card-agent-pilot/v1",
+  "source_revision": "569262f64373e73a4caca766a244e0922d95fc0c"
+}

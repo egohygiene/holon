@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/egohygiene/holon/schemas/repository-card.v1.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "source",
+    "provenance"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "holon.repository-card/v1"
+    },
+    "source": {
+      "$ref": "repository-card-source.v1.schema.json"
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "generator",
+        "generator_version",
+        "profile_version",
+        "profile_sha256",
+        "source_schema_sha256",
+        "source_sha256",
+        "ownership"
+      ],
+      "properties": {
+        "generator": {
+          "const": "egohygiene/holon/repository-card"
+        },
+        "generator_version": {
+          "const": "1.0.0"
+        },
+        "profile_version": {
+          "const": "1.0.0"
+        },
+        "profile_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "source_schema_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "source_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "ownership": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "generated",
+            "authored"
+          ],
+          "properties": {
+            "generated": {
+              "const": [
+                "ORIENTATION.md",
+                "repository-card.v1.json"
+              ]
+            },
+            "authored": {
+              "const": "all canonical reference inputs"
+            }
+          }
+        }
+      }
+    }
+  }
+}
