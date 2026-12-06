@@ -1,0 +1,281 @@
+{
+  "adapter_sha256": "8a47a217f28b46dc01b1c7270b7e9e6b19dcec3729121c54d2668508dcb7c3bf",
+  "after": {
+    "context": {
+      "available_canonical_reference_bytes": 82065,
+      "available_canonical_reference_paths": [
+        ".github/workflows/validate.yml",
+        "AGENTS.md",
+        "ARCHITECTURE.md",
+        "README.distribution.md",
+        "README.md",
+        "SYSTEM.md",
+        "catalog/foundation.json",
+        "docs/evidence/2026-11-14-site-suite-repeat-checks.json",
+        "docs/materialization-engine.md",
+        "requirements-test.txt"
+      ],
+      "context_estimate_method": "ceil(UTF-8 bytes / 4); not tokenizer output",
+      "context_items": {
+        "canonical-architecture": true,
+        "conflict-boundary": true,
+        "declared-dependency-setup": true,
+        "declared-full-python-test": true,
+        "documented-limitations": true
+      },
+      "discovery_read_seconds": 0.000118,
+      "followed_canonical_reference_utf8_bytes": 18146,
+      "followed_canonical_references": [
+        {
+          "path": "docs/materialization-engine.md",
+          "sha256": "fa14cdb21e9971056ed27593f1b3b6ded7f59c2154591dd9b5cf8096f4217bc8",
+          "utf8_bytes": 18146
+        }
+      ],
+      "human_questions": null,
+      "human_questions_status": "not-observed-no-human-participant",
+      "initial_context_estimate": 3354,
+      "initial_paths": [
+        "ORIENTATION.md",
+        "repository-card.v1.json"
+      ],
+      "initial_utf8_bytes": 13413,
+      "participant": "bounded-deterministic-task-runner",
+      "total_task_context_utf8_bytes": 31559,
+      "unanswered_context_item_ids": []
+    },
+    "task": {
+      "catalog_validation": {
+        "argv": [
+          "<isolated-python>",
+          "-B",
+          "tools/holon_contract.py",
+          "validate-catalog"
+        ],
+        "elapsed_seconds": 0.04513,
+        "exit_code": 0,
+        "failed_output_tail": null,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "00666d80dee6cdc9ea6f47719e531793075c6b5c28d39d4606d2d42676f56a0e",
+        "tests_run": null,
+        "tests_skipped": 0
+      },
+      "command_failures": 0,
+      "focused_tests": {
+        "argv": [
+          "<isolated-python>",
+          "-B",
+          "-m",
+          "unittest",
+          "discover",
+          "--start-directory",
+          "tests",
+          "--pattern",
+          "test_holon_contract.py",
+          "--verbose"
+        ],
+        "elapsed_seconds": 0.436841,
+        "exit_code": 0,
+        "failed_output_tail": null,
+        "stderr_sha256": "80fc5b8284d2f457fec433746e8a67c378552c1eca1341eb2132e35f0a430097",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tests_run": 17,
+        "tests_skipped": 2
+      },
+      "setup": {
+        "argv": [
+          "<isolated-python>",
+          "-m",
+          "venv",
+          "--without-pip",
+          "<isolated-environment>"
+        ],
+        "elapsed_seconds": 0.048573,
+        "exit_code": 0,
+        "failed_output_tail": null,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tests_run": null,
+        "tests_skipped": 0
+      },
+      "setup_scope": "stdlib-only selected task; full declared pip setup not attempted",
+      "time_to_first_selected_test_success_seconds": 0.530544
+    }
+  },
+  "baseline_revision": "569262f64373e73a4caca766a244e0922d95fc0c",
+  "before": {
+    "context": {
+      "available_canonical_reference_bytes": 82065,
+      "available_canonical_reference_paths": [
+        ".github/workflows/validate.yml",
+        "AGENTS.md",
+        "ARCHITECTURE.md",
+        "README.distribution.md",
+        "README.md",
+        "SYSTEM.md",
+        "catalog/foundation.json",
+        "docs/evidence/2026-11-14-site-suite-repeat-checks.json",
+        "docs/materialization-engine.md",
+        "requirements-test.txt"
+      ],
+      "context_estimate_method": "ceil(UTF-8 bytes / 4); not tokenizer output",
+      "context_items": {
+        "canonical-architecture": true,
+        "conflict-boundary": true,
+        "declared-dependency-setup": true,
+        "declared-full-python-test": true,
+        "documented-limitations": true
+      },
+      "discovery_read_seconds": 7.4e-05,
+      "followed_canonical_reference_utf8_bytes": 0,
+      "followed_canonical_references": [],
+      "human_questions": null,
+      "human_questions_status": "not-observed-no-human-participant",
+      "initial_context_estimate": 12470,
+      "initial_paths": [
+        "README.md",
+        "ARCHITECTURE.md",
+        "requirements-test.txt",
+        ".github/workflows/validate.yml",
+        "docs/materialization-engine.md"
+      ],
+      "initial_utf8_bytes": 49878,
+      "participant": "bounded-deterministic-task-runner",
+      "total_task_context_utf8_bytes": 49878,
+      "unanswered_context_item_ids": []
+    },
+    "task": {
+      "catalog_validation": {
+        "argv": [
+          "<isolated-python>",
+          "-B",
+          "tools/holon_contract.py",
+          "validate-catalog"
+        ],
+        "elapsed_seconds": 0.042838,
+        "exit_code": 0,
+        "failed_output_tail": null,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "00666d80dee6cdc9ea6f47719e531793075c6b5c28d39d4606d2d42676f56a0e",
+        "tests_run": null,
+        "tests_skipped": 0
+      },
+      "command_failures": 0,
+      "focused_tests": {
+        "argv": [
+          "<isolated-python>",
+          "-B",
+          "-m",
+          "unittest",
+          "discover",
+          "--start-directory",
+          "tests",
+          "--pattern",
+          "test_holon_contract.py",
+          "--verbose"
+        ],
+        "elapsed_seconds": 0.494605,
+        "exit_code": 0,
+        "failed_output_tail": null,
+        "stderr_sha256": "4b463e37fb386dbe15b44b25b964ac6308c96fbaa7d096551d334694bcb19fa9",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tests_run": 17,
+        "tests_skipped": 2
+      },
+      "setup": {
+        "argv": [
+          "<isolated-python>",
+          "-m",
+          "venv",
+          "--without-pip",
+          "<isolated-environment>"
+        ],
+        "elapsed_seconds": 0.051666,
+        "exit_code": 0,
+        "failed_output_tail": null,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tests_run": null,
+        "tests_skipped": 0
+      },
+      "setup_scope": "stdlib-only selected task; full declared pip setup not attempted",
+      "time_to_first_selected_test_success_seconds": 0.589109
+    }
+  },
+  "canonical_inputs": {
+    ".github/workflows/validate.yml": "95bf17d70907bfa4b4c85db4b48f1bd46ddc5c1fadd459e77556020d0d8f9c06",
+    "AGENTS.md": "094230e1097cbf3cd01a5b04a784b04b964f306a4fd659bc0269e40fa45358aa",
+    "ARCHITECTURE.md": "c00c9caf2d2c2a890901333c451c06023aaebe68bb8066497ad7ffedd470ca65",
+    "README.distribution.md": "69b57972ff4332e758c5cd8ef857e7df983fe58e8e7f497185e5f68b0074699a",
+    "README.md": "6e442567b190aa1142aab6c2fc93c27d7cae5b906fa834e59399f76ded3f6aa8",
+    "SYSTEM.md": "973bc56509aef36bcc3a7c4cf8b53dd44862edce78a7a51fc01dcc6521f4c394",
+    "catalog/foundation.json": "15f93840c897d64ee4efbb5c75fbc7a5fdab53e9f3eba96562bd3411c7f3f698",
+    "docs/evidence/2026-11-14-site-suite-repeat-checks.json": "545fc5e8807eac1086f65e2e9c79278e11125f40da24e092abc1824b3ee07bcc",
+    "docs/materialization-engine.md": "fa14cdb21e9971056ed27593f1b3b6ded7f59c2154591dd9b5cf8096f4217bc8",
+    "requirements-test.txt": "a40ebd81c63d7e49628745e01af159be55f6c8da901c4da911b403803637d750"
+  },
+  "evaluation_clock": "2026-12-06T16:42:00Z",
+  "input_sha256": "1e212e85ca596bc3f0f362e91f713dcd7e3438652445b63cc29285c43a55d554",
+  "lifecycle": {
+    "affected_path_rollback_drift_refused_without_mutation": true,
+    "authored_files_preserved": 287,
+    "deterministic_render_and_preview": true,
+    "durable_recovery_records_retained": true,
+    "generated_drift_refused_without_mutation": true,
+    "generated_markers_and_machine_provenance_verified": true,
+    "initial_rollback_removed_only_owned_outputs": true,
+    "matching_unmanaged_file_refused": true,
+    "no_op_plan": {
+      "noop": 3
+    },
+    "preview_authored_preservation": true,
+    "rollback_drift_checked_path": "repository-card.v1.json",
+    "update_rollback_exact_generated_bytes_and_state": true
+  },
+  "limitations": [
+    "No human or external model participant; unanswered fixed items are a narrow missing-context proxy.",
+    "Single sequential run; wall-clock differences are cache/order-sensitive and establish no speedup.",
+    "Context estimate is ceil(UTF-8 bytes / 4), not a tokenizer or billing count.",
+    "Only a stdlib-only catalog/contract task executes; declared full pip setup/full suite are not qualified.",
+    "Optional schema-dependent baseline contract tests can skip; exact skip counts are retained.",
+    "No released owner inputs, full foundation, real consumer adoption, private consumer, provider writes, or publication."
+  ],
+  "maintenance": {
+    "after_sha256": {
+      "ORIENTATION.md": "4bed21776a8c78003fcef8039a741a13a8e5a143ec478116bacc14235a873f52",
+      "repository-card.v1.json": "c8e0a3b6607def6481289cdacb64946905a15e02dd5701bb7f2f5d52691392de"
+    },
+    "before_sha256": {
+      "ORIENTATION.md": "4bed21776a8c78003fcef8039a741a13a8e5a143ec478116bacc14235a873f52",
+      "repository-card.v1.json": "b069a232fd845886f06868580c811cca6136cd6013333dd2431a4abe2cefc839"
+    },
+    "canonical_reference_changed": "README.md",
+    "elapsed_seconds": 0.029445,
+    "generated_paths_changed": [
+      "repository-card.v1.json"
+    ],
+    "input_references_refreshed": 1,
+    "repository_authored_change_preserved_by_recovery": true,
+    "stale_diagnostics": [
+      {
+        "code": "CARD-REFERENCE-STALE",
+        "location": "/references/0",
+        "message": "canonical bytes differ from the reviewed reference digest",
+        "severity": "error"
+      },
+      {
+        "code": "CARD-EVIDENCE-REVISION",
+        "location": "/evidence/0",
+        "message": "historical evidence does not evaluate the represented revision",
+        "severity": "warning"
+      }
+    ]
+  },
+  "method_sha256": "daa84e5cdad67c40c0dca53fa12b2089e90564c348ca6a285d57ad48ff17fd73",
+  "method_version": "2",
+  "observed_at": "2026-12-06T16:41:57.168996Z",
+  "prequalification_discovery": "Initial control expected whole-state rollback drift rejection; generic engine guards affected rollback destinations. Corrected before completed measurement.",
+  "runner_sha256": "03f59a44cc0baf50025a0f5e0b2bef99ff637f7324e5a716b979aeb38764335c",
+  "schema_version": "holon.repository-card-pilot/v1",
+  "scope": "public Holon local export; selected orientation adapter; no complete-foundation or release qualification"
+}

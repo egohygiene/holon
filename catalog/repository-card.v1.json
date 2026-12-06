@@ -1,0 +1,180 @@
+{
+  "schema_version": "holon.repository-card-profile/v1",
+  "version": "1.0.0",
+  "status": "source-preview",
+  "source_schema": "schemas/repository-card-source.v1.schema.json",
+  "outputs": [
+    "ORIENTATION.md",
+    "repository-card.v1.json"
+  ],
+  "composition": {
+    "policy_owner": "egohygiene/hygiene",
+    "semantic_owners": [
+      "egohygiene/aether",
+      "egohygiene/empathy",
+      "egohygiene/identity",
+      "egohygiene/egolint",
+      "egohygiene/relay",
+      "egohygiene/observatory"
+    ],
+    "materialization_owner": "egohygiene/holon",
+    "upstream_status": "References remain individually pinned facts; this source-preview does not activate unreleased presentation, documentation, discovery or agent capabilities.",
+    "authority": "Local read/compose only; generic Holon plan/render/verify/rollback owns all consumer writes."
+  },
+  "states": [
+    "known",
+    "unknown",
+    "not-applicable",
+    "stale",
+    "inferred",
+    "blocked"
+  ],
+  "profiles": {
+    "library": {
+      "required_slots": [
+        "purpose",
+        "audience",
+        "maturity",
+        "non_goals",
+        "ownership",
+        "architecture",
+        "commands",
+        "runtime",
+        "capabilities",
+        "evidence",
+        "security",
+        "limitations",
+        "navigation"
+      ],
+      "required_commands": [
+        "setup",
+        "test",
+        "build"
+      ]
+    },
+    "cli": {
+      "required_slots": [
+        "purpose",
+        "audience",
+        "maturity",
+        "non_goals",
+        "ownership",
+        "architecture",
+        "commands",
+        "runtime",
+        "capabilities",
+        "evidence",
+        "security",
+        "limitations",
+        "navigation",
+        "lifecycle"
+      ],
+      "required_commands": [
+        "setup",
+        "test",
+        "build",
+        "release"
+      ]
+    },
+    "site": {
+      "required_slots": [
+        "purpose",
+        "audience",
+        "maturity",
+        "non_goals",
+        "ownership",
+        "architecture",
+        "commands",
+        "runtime",
+        "capabilities",
+        "evidence",
+        "security",
+        "limitations",
+        "navigation",
+        "lifecycle"
+      ],
+      "required_commands": [
+        "setup",
+        "test",
+        "build",
+        "preview"
+      ]
+    },
+    "publication": {
+      "required_slots": [
+        "purpose",
+        "audience",
+        "maturity",
+        "non_goals",
+        "ownership",
+        "architecture",
+        "commands",
+        "runtime",
+        "capabilities",
+        "evidence",
+        "security",
+        "limitations",
+        "navigation",
+        "provenance"
+      ],
+      "required_commands": [
+        "setup",
+        "build",
+        "preview"
+      ]
+    },
+    "application": {
+      "required_slots": [
+        "purpose",
+        "audience",
+        "maturity",
+        "non_goals",
+        "ownership",
+        "architecture",
+        "commands",
+        "runtime",
+        "capabilities",
+        "evidence",
+        "security",
+        "limitations",
+        "navigation",
+        "lifecycle",
+        "provenance"
+      ],
+      "required_commands": [
+        "setup",
+        "test",
+        "build",
+        "release"
+      ]
+    },
+    "private": {
+      "required_slots": [
+        "purpose",
+        "audience",
+        "maturity",
+        "non_goals",
+        "ownership",
+        "architecture",
+        "commands",
+        "runtime",
+        "capabilities",
+        "evidence",
+        "security",
+        "limitations",
+        "navigation",
+        "privacy"
+      ],
+      "required_commands": [
+        "setup",
+        "test"
+      ]
+    }
+  },
+  "budgets": {
+    "source_bytes": 131072,
+    "human_bytes": 16384,
+    "reference_bytes": 2097152
+  },
+  "opt_out": "Omit this optional pack from the aggregate desired pack; do not delete existing authored content. Generic managed-file deselection is an explicit reviewed delete with normal guarded recovery."
+}
