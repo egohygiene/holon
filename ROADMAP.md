@@ -3,7 +3,7 @@ schema: aether.architecture-document/v1
 id: holon-roadmap
 title: Holon Roadmap
 kind: architecture-document
-version: 0.5.2
+version: 0.5.3
 status: provisional
 owners:
   - egohygiene
@@ -27,6 +27,14 @@ supersedes: []
 # Holon Roadmap
 
 ## Current source preview — 2026-12-06
+
+The first [portable organization checkpoint (#41)](https://github.com/egohygiene/holon/issues/41)
+connects exact Hygiene declarations to caller-owned native intents and
+dependency-ordered read-only source plans. The
+[contract guide](docs/organization-plan.md) records exact catalog admission,
+separate runtime roots, unknown/source/artifact-to-tree gates, native ownership
+boundaries and remaining parent acceptance. The parent remains open; this
+checkpoint grants no apply/provider/fleet authority or release admission.
 
 The [orientation card (#32)](https://github.com/egohygiene/holon/issues/32)
 composes a [concise root view](ORIENTATION.md) and machine projection from

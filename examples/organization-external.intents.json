@@ -1,0 +1,42 @@
+{
+  "schema_version": "holon.organization-intents/v1alpha1",
+  "profile": {
+    "id": "example.consumer",
+    "version": "1.0.0-alpha.1",
+    "sha256": "9bd9f5762c8d26f2b6d3a32e2592d2b208d97164bd15dde5f9ad64be9a02c798"
+  },
+  "distribution": {
+    "id": "example.foundation",
+    "version": "1.0.0-alpha.1",
+    "sha256": "0b85bd7ff72cc67458db3001176b3be9ae137bc67df5ed55e34878d834bb9c91"
+  },
+  "visibility": "public",
+  "mode": "greenfield",
+  "repositories": [
+    {
+      "repository": {
+        "provider": "github",
+        "name": "example-consumer/.github"
+      },
+      "depends_on": [],
+      "manifest": {
+        "path": "examples/organization-external.manifest.json",
+        "sha256": "18ae337afb4c98e7db24c433f5e8784481e8b6bed57a9ab672b7343238081e87"
+      },
+      "catalog": {
+        "path": "catalog/foundation.json",
+        "sha256": "15f93840c897d64ee4efbb5c75fbc7a5fdab53e9f3eba96562bd3411c7f3f698"
+      },
+      "render_pack": null,
+      "capability_bindings": [
+        {
+          "capability_id": "repository-foundation",
+          "native_id": "example/foundation@1.0.0",
+          "native_capability": null,
+          "native_context": "external-owner/v1",
+          "pin_roles": []
+        }
+      ]
+    }
+  ]
+}
