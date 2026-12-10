@@ -46,7 +46,7 @@ work:
     source, hosting or identity gates.
   success_conditions:
   - The actual base and original captures pass existing native collection/normalization and all8 action Bash
-    stages with18routes/33localfiles and19static contextual returns.
+    stages with18routes/33localfiles and18static contextual returns.
   - Manual workflow selects exact shared action pins, same-run capture IDs/digests and first-seed profile with
     read-only permissions and no deployer.
   - Denied Roadmap or Dependencies sources remain explicit; existing assets/gates and canonical intent survive.
@@ -105,7 +105,7 @@ review:
   - command: Eight unchanged composite action Bash stages and native bundle validator
     outcome: passed
     observed_at: '2026-12-10T05:22:58.610229+00:00'
-    notes: Existing Relay05bf code;18mandatoryroutes/33localfiles/19HTMLcontextualreturns. No browser/live claim.
+    notes: Existing Relay05bf code;18mandatoryroutes/33localfiles/18HTMLcontextualreturns. No browser/live claim.
       HygieneDependenciesfalse or otherRoadmapfalse is explicit, not a silent source failure fallback.
   - command: Workflow source validation against exact exported action inputs and read ceilings
     outcome: passed
@@ -156,7 +156,7 @@ Added intelligence-cohort workflow, public-safe source/bundle evidence and revie
 
 ## Validation and review evidence
 
-Actual public capture/native normalization and all8unchanged action Bash stages pass:18routes/33localfiles/19HTMLcontextualreturns. Workflow inputs/pins/read ceiling pass source checks. See [bounded evidence](docs/intelligence/native-adoption-2026-12-10.json) for original clocks/partial domains and [source guide](docs/intelligence/native-adoption.md) for actual failures and deferred gates. No browser/provider upload/live proof is claimed.
+Actual public capture/native normalization and all8unchanged action Bash stages pass:18routes/33localfiles/18HTMLcontextualreturns. Workflow inputs/pins/read ceiling pass source checks. See [bounded evidence](docs/intelligence/native-adoption-2026-12-10.json) for original clocks/partial domains and [source guide](docs/intelligence/native-adoption.md) for actual failures and deferred gates. No browser/provider upload/live proof is claimed.
 
 ## Blockers, risks, unknowns, and deferred work
 

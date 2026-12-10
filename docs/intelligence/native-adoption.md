@@ -31,7 +31,7 @@ publication. The reusable publication library is not this consumer's publisher.
 at `2026-12-10T05:07:06Z`, exact canonical source and genuine locked native
 normalization. The unchanged composite action Bash ran its eight stages and
 passed its final native bundle validator: 18 mandatory routes, 33 local files,
-19 HTML documents and 19 static contextual organization-return links. This is
+18 HTML documents and 18 static contextual organization-return links. This is
 local source/build evidence, not an uploaded artifact, provider run or live site.
 The capture retains original issue/PR/check/release clocks and bounded inventory
 states. Partial Health/Git/history and uncollected Decisions/deployments are not
