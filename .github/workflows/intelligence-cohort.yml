@@ -1,0 +1,110 @@
+---
+# Copyright 2026 Ego Hygiene
+# SPDX-License-Identifier: MIT
+# yaml-language-server: $schema=https://json.schemastore.org/github-workflow.json
+name: Prepare native Intelligence cohort evidence
+
+on:
+  workflow_dispatch:
+    inputs:
+      collect-roadmap:
+        description: Explicit canonical Roadmap opt-in; invalid source fails closed rather than becoming empty.
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: "native-intelligence-evidence-${{ github.repository }}-${{ github.ref }}"
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    name: Capture, normalize, render and retain public source evidence
+    if: >-
+      github.repository == 'egohygiene/holon' &&
+      github.ref == 'refs/heads/main' &&
+      github.event.repository.visibility == 'public'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      actions: read
+      issues: read
+      pull-requests: read
+      checks: read
+    steps:
+      - name: Harden runner
+        uses: step-security/harden-runner@05e31511f85b41b11d1cf0ef85d0992719546e2c
+        with:
+          egress-policy: audit
+      - name: Read the exact represented source with complete history
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: "${{ github.sha }}"
+          fetch-depth: 0
+          persist-credentials: false
+          lfs: false
+          submodules: false
+      - name: Capture bounded public Work, Health and Releases
+        id: sources
+        uses: egohygiene/relay/actions/repository-intelligence-github-sources@05bf31cc932213143fbaa8ba000c78832e8c479d
+        with:
+          github-token: "${{ github.token }}"
+          include-titles: "true"
+          maximum-pages: "3"
+      - name: Retain the exact same-run capture artifact
+        id: capture
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: "${{ steps.sources.outputs.artifact-name }}"
+          path: "${{ steps.sources.outputs.artifact-directory }}"
+          if-no-files-found: error
+          retention-days: 7
+      - name: Build through the pinned native source plan
+        id: native
+        uses: egohygiene/relay/actions/repository-intelligence@05bf31cc932213143fbaa8ba000c78832e8c479d
+        with:
+          repository: "${{ github.repository }}"
+          source-commit: "${{ github.sha }}"
+          default-branch: "${{ github.event.repository.default_branch }}"
+          output-directory: .cache/native-intelligence/site/intelligence
+          work-directory: .cache/repository-intelligence
+          collect-roadmap: "${{ inputs.collect-roadmap }}"
+          collect-journey: "true"
+          journey-maximum-commits: "32"
+          collect-dependencies: "true"
+          search-attribution: "true"
+          source-capture-artifact-id: "${{ steps.capture.outputs.artifact-id }}"
+          source-capture-artifact-digest: "${{ steps.capture.outputs.artifact-digest }}"
+          as-of: "${{ steps.sources.outputs.as-of }}"
+          organization-dashboard-url: "https://egohygiene.github.io/.github/intelligence/"
+          require-full-history: "true"
+      - name: Retain the original normalized snapshot and projection as a first seed
+        id: seed
+        uses: egohygiene/relay/actions/repository-intelligence-compare-artifact@05bf31cc932213143fbaa8ba000c78832e8c479d
+        with:
+          source-directory: "${{ github.workspace }}/.cache/repository-intelligence/sources"
+          intelligence-directory: .cache/native-intelligence/site/intelligence
+          as-of: "${{ steps.sources.outputs.as-of }}"
+          expected-baseline: none
+          normalization-profile: search-attribution-v1
+          retention-days: "30"
+      - name: Retain the validated dashboard as an ordinary review artifact
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: "holon-native-intelligence-${{ github.run_id }}-${{ github.run_attempt }}"
+          path: .cache/native-intelligence/site/intelligence
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30
+      - name: Preserve the bounded public producer receipt
+        if: ${{ !cancelled() && steps.sources.outputs.producer-receipt != '' }}
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: "holon-native-source-proof-${{ github.run_id }}-${{ github.run_attempt }}"
+          path: "${{ steps.sources.outputs.producer-receipt }}"
+          if-no-files-found: error
+          retention-days: 30
