@@ -191,7 +191,8 @@
           "native_plan",
           "ownership_reference",
           "apply_authorized",
-          "artifact_tree_admission"
+          "artifact_tree_admission",
+          "candidate_handoff"
         ],
         "properties": {
           "repository": {
@@ -258,7 +259,7 @@
             }
           },
           "catalog_admission": {
-            "const": "exact-bundled-source-reference; not distribution artifact admission"
+            "const": "bundled-semantics; distribution-bound producers; source-only"
           },
           "resolved_manifest": {
             "type": "object"
@@ -396,6 +397,306 @@
           },
           "artifact_tree_admission": {
             "const": "not-verified; no native candidate authority"
+          },
+          "candidate_handoff": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "schema_version",
+              "manifest",
+              "catalog",
+              "catalog_semantics_sha256",
+              "resolved_manifest_sha256",
+              "native_interface",
+              "required_inputs",
+              "release_gate",
+              "human_gate",
+              "preservation",
+              "recovery",
+              "apply_authorized"
+            ],
+            "properties": {
+              "schema_version": {
+                "const": "holon.repository-candidate-handoff/v1alpha1"
+              },
+              "manifest": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "path",
+                  "sha256"
+                ],
+                "properties": {
+                  "path": {
+                    "type": "string"
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  }
+                }
+              },
+              "catalog": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "path",
+                  "sha256"
+                ],
+                "properties": {
+                  "path": {
+                    "type": "string"
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  }
+                }
+              },
+              "catalog_semantics_sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "resolved_manifest_sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "native_interface": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "tool",
+                  "plan_schema",
+                  "state_schema",
+                  "rollback_schema",
+                  "operations"
+                ],
+                "properties": {
+                  "tool": {
+                    "const": "tools/holon_materialize.py"
+                  },
+                  "plan_schema": {
+                    "const": "holon.materialization-plan/v1"
+                  },
+                  "state_schema": {
+                    "const": "holon.materialization-state/v1"
+                  },
+                  "rollback_schema": {
+                    "const": "holon.materialization-rollback/v1"
+                  },
+                  "operations": {
+                    "const": [
+                      "plan",
+                      "render",
+                      "verify",
+                      "rollback"
+                    ]
+                  }
+                }
+              },
+              "required_inputs": {
+                "type": "array",
+                "maxItems": 256,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "capability_id",
+                    "producer",
+                    "artifact_sha256",
+                    "native_context",
+                    "pin_roles",
+                    "profile",
+                    "overrides_sha256",
+                    "override_count"
+                  ],
+                  "properties": {
+                    "capability_id": {
+                      "type": "string"
+                    },
+                    "producer": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "provider",
+                        "name"
+                      ],
+                      "properties": {
+                        "provider": {
+                          "const": "github"
+                        },
+                        "name": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "artifact_sha256": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{64}$"
+                    },
+                    "native_context": {
+                      "enum": [
+                        "holon-render-source/v1",
+                        "holon-aether-release/v1",
+                        "external-owner/v1"
+                      ]
+                    },
+                    "pin_roles": {
+                      "type": "array",
+                      "items": {
+                        "enum": [
+                          "architecture",
+                          "foundation",
+                          "aether",
+                          "adr_policy",
+                          "realm"
+                        ]
+                      },
+                      "uniqueItems": true,
+                      "maxItems": 5
+                    },
+                    "profile": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "overrides_sha256": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{64}$"
+                    },
+                    "override_count": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 256
+                    }
+                  }
+                }
+              },
+              "release_gate": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "status",
+                  "diagnostics",
+                  "artifact_tree_verified"
+                ],
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "blocked",
+                      "pending-native-qualification"
+                    ]
+                  },
+                  "diagnostics": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "maxItems": 256
+                  },
+                  "artifact_tree_verified": {
+                    "const": false
+                  }
+                }
+              },
+              "human_gate": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "status",
+                  "disposition",
+                  "apply_authorized"
+                ],
+                "properties": {
+                  "status": {
+                    "const": "required"
+                  },
+                  "disposition": {
+                    "const": "not-recorded"
+                  },
+                  "apply_authorized": {
+                    "const": false
+                  }
+                }
+              },
+              "preservation": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "repository_class",
+                  "security_floor",
+                  "security_level",
+                  "preserve_paths",
+                  "unowned_files"
+                ],
+                "properties": {
+                  "repository_class": {
+                    "type": "string"
+                  },
+                  "security_floor": {
+                    "enum": [
+                      "baseline",
+                      "hardened",
+                      "regulated"
+                    ]
+                  },
+                  "security_level": {
+                    "enum": [
+                      "baseline",
+                      "hardened",
+                      "regulated"
+                    ]
+                  },
+                  "preserve_paths": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "maxItems": 256
+                  },
+                  "unowned_files": {
+                    "const": "fail-closed-on-conflict"
+                  }
+                }
+              },
+              "recovery": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "status",
+                  "owner",
+                  "state_path",
+                  "backup_namespace",
+                  "requires"
+                ],
+                "properties": {
+                  "status": {
+                    "const": "not-qualified"
+                  },
+                  "owner": {
+                    "const": "holon.materialization-state/v1"
+                  },
+                  "state_path": {
+                    "const": ".holon/materialization-state.v1.json"
+                  },
+                  "backup_namespace": {
+                    "const": ".holon/backups"
+                  },
+                  "requires": {
+                    "const": [
+                      "native-verify",
+                      "reviewed-current-state",
+                      "unchanged-owned-files",
+                      "complete-validated-preimages"
+                    ]
+                  }
+                }
+              },
+              "apply_authorized": {
+                "const": false
+              }
+            }
           }
         }
       },

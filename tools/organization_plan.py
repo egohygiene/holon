@@ -8,6 +8,7 @@ identity. Source-preview/unavailable declarations cannot admit materialization.
 from __future__ import annotations
 
 import argparse
+import copy
 import hashlib
 import json
 import os
@@ -31,6 +32,7 @@ OWNER_PROFILE = ROOT / "catalog/portable-foundation-owner.v1alpha1.json"
 MAX_BYTES = 2 * 1024 * 1024
 MAX_ARTIFACT_BYTES = 64 * 1024 * 1024
 PLAN_SCHEMA = "holon.organization-plan/v1alpha1"
+CATALOG_ADMISSION = "bundled-semantics; distribution-bound producers; source-only"
 
 
 class OrganizationPlanError(ValueError):
@@ -121,6 +123,80 @@ def diagnostic(code, index=None):
     return {"code": code, "location": "/repositories/" + str(index) if index is not None else "/"}
 
 
+def catalog_semantics(catalog):
+    """Project only concrete producer coordinates out of the native contract.
+
+    The bundled catalog remains the single semantic authority. In particular,
+    repository classes, required/default/allowed capabilities, floors, outputs,
+    dependency and conflict rules are compared without weakening or merging.
+    """
+    result = copy.deepcopy(catalog)
+    capabilities = result.get("capabilities")
+    require(isinstance(capabilities, dict), "ORG-UNSUPPORTED-NATIVE-CATALOG")
+    for capability in capabilities.values():
+        require(isinstance(capability, dict), "ORG-UNSUPPORTED-NATIVE-CATALOG")
+        capability.pop("owner", None)
+    return result
+
+
+def admit_catalog(catalog):
+    """Admit source semantics, never an executable distribution artifact."""
+    semantics = catalog_semantics(catalog)
+    require(semantics == catalog_semantics(load(ROOT / "catalog/foundation.json")),
+            "ORG-UNSUPPORTED-NATIVE-CATALOG")
+    return sha(canonical_bytes(semantics))
+
+
+def candidate_handoff(intent, resolved, semantics_sha256, catalog, artifacts, bindings, choices, gates):
+    """Describe an independent review unit using existing native owner contracts.
+
+    This is a source handoff, not an ownership ledger, executable plan or human
+    disposition. A later adapter must admit actual released bytes to a tree and
+    replan against the exact target before the native lifecycle can be used.
+    """
+    return {
+        "schema_version": "holon.repository-candidate-handoff/v1alpha1",
+        "manifest": intent["manifest"], "catalog": intent["catalog"],
+        "catalog_semantics_sha256": semantics_sha256,
+        "resolved_manifest_sha256": sha(canonical_bytes(resolved)),
+        "native_interface": {
+            "tool": "tools/holon_materialize.py",
+            "plan_schema": "holon.materialization-plan/v1",
+            "state_schema": "holon.materialization-state/v1",
+            "rollback_schema": "holon.materialization-rollback/v1",
+            "operations": ["plan", "render", "verify", "rollback"],
+        },
+        "required_inputs": [{
+            "capability_id": item["capability_id"], "producer": item["producer"],
+            "artifact_sha256": item["artifact"]["sha256"],
+            "native_context": bindings[item["capability_id"]]["native_context"],
+            "pin_roles": bindings[item["capability_id"]]["pin_roles"],
+            "profile": choices[item["capability_id"]]["profile"],
+            # Keep owner-validated override identity without projecting raw
+            # consumer values into a public source handoff.
+            "overrides_sha256": sha(canonical_bytes(choices[item["capability_id"]]["overrides"])),
+            "override_count": len(choices[item["capability_id"]]["overrides"]),
+        } for item in artifacts],
+        "release_gate": {"status": "blocked" if gates else "pending-native-qualification",
+                         "diagnostics": sorted(set(gates)), "artifact_tree_verified": False},
+        "human_gate": {"status": "required", "disposition": "not-recorded",
+                       "apply_authorized": False},
+        "preservation": {
+            "repository_class": resolved["repository_class"],
+            "security_floor": catalog["repository_classes"][resolved["repository_class"]]["security_floor"],
+            "security_level": resolved["security_level"],
+            "preserve_paths": resolved["preserve_paths"],
+            "unowned_files": "fail-closed-on-conflict",
+        },
+        "recovery": {"status": "not-qualified", "owner": "holon.materialization-state/v1",
+                     "state_path": ".holon/materialization-state.v1.json",
+                     "backup_namespace": ".holon/backups",
+                     "requires": ["native-verify", "reviewed-current-state", "unchanged-owned-files",
+                                  "complete-validated-preimages"]},
+        "apply_authorized": False,
+    }
+
+
 def _order(repositories):
     """Order explicitly declared repository edges; native capability order stays native."""
     by_name = {item["repository"]["name"].casefold(): item for item in repositories}
@@ -195,13 +271,10 @@ def build_organization_plan(profile, distribution, state, intents, runtime, *, c
             require(root.is_dir(), "ORG-ADOPTION-MISSING")
         manifest = checked_reference(context, intent["manifest"])
         catalog = checked_reference(context, intent["catalog"])
-        # This first checkpoint recognizes exactly the bundled owner catalog.
-        # A profile's opaque account inventory or a claimed compatible catalog
-        # cannot redefine native requirements/security floors. Distribution-
-        # supplied alternate catalogs need an independently versioned admission
-        # adapter in a later checkpoint; they are not silently trusted here.
-        require(intent["catalog"]["sha256"] == sha(read_regular_file(ROOT / "catalog/foundation.json")),
-                "ORG-UNSUPPORTED-NATIVE-CATALOG")
+        # Owner coordinates are context, while every native semantic remains
+        # exactly the bundled source contract. Do not accept an opaque consumer
+        # inventory or allow a distribution to redefine class/security floors.
+        semantics_sha256 = admit_catalog(catalog)
         require(manifest.get("repository") == intent["repository"]["name"], "ORG-NATIVE-SUBJECT")
         resolved, errors = resolve_manifest(catalog, manifest)
         require(resolved is not None and not errors, "ORG-NATIVE-RESOLUTION")
@@ -220,7 +293,11 @@ def build_organization_plan(profile, distribution, state, intents, runtime, *, c
             native = declared["native_capability"]
             if native is not None:
                 require(native in catalog["capabilities"] and native not in native_ids, "ORG-UNKNOWN-NATIVE-CAPABILITY")
-                require(catalog["capabilities"][native].get("owner") == cap["producer"]["name"], "ORG-NATIVE-OWNER")
+                # A neutral source catalog may omit concrete owners. If it
+                # declares one, it must agree with the exact selected lock.
+                native_owner = catalog["capabilities"][native].get("owner")
+                require("owner" not in catalog["capabilities"][native]
+                        or native_owner == cap["producer"]["name"], "ORG-NATIVE-OWNER")
                 native_ids.append(native)
             else:
                 gates.append("ORG-EXTERNAL-NATIVE-CONTEXT")
@@ -299,7 +376,7 @@ def build_organization_plan(profile, distribution, state, intents, runtime, *, c
         entry = {"repository": intent["repository"], "mode": intents["mode"],
                  "depends_on": intent["depends_on"], "manifest": intent["manifest"], "catalog": intent["catalog"],
                  "resolved_manifest": resolved, "resolved_manifest_sha256": sha(canonical_bytes(resolved)),
-                 "catalog_admission": "exact-bundled-source-reference; not distribution artifact admission",
+                 "catalog_admission": CATALOG_ADMISSION,
                  "artifacts": artifact_records, "diagnostics": sorted(set(gates)),
                  "render_pack": intent["render_pack"],
                  "artifact_tree_admission": "not-verified; no native candidate authority",
@@ -309,6 +386,8 @@ def build_organization_plan(profile, distribution, state, intents, runtime, *, c
                                          "path": ".holon/materialization-state.v1.json",
                                          "present": load_state(root) is not None},
                  "apply_authorized": False}
+        entry["candidate_handoff"] = candidate_handoff(intent, resolved, semantics_sha256, catalog,
+                                                       artifact_records, bindings, choices, gates)
         entries[name] = entry
         all_diagnostics.extend(diagnostic(code, index) for code in sorted(set(gates)))
     for name in names:
@@ -316,6 +395,8 @@ def build_organization_plan(profile, distribution, state, intents, runtime, *, c
         if any(entries[dependency.casefold()]["status"] == "blocked" for dependency in entry["depends_on"]):
             entry["status"] = "blocked"
             entry["diagnostics"].append("ORG-DEPENDENCY-BLOCKED")
+            entry["candidate_handoff"]["release_gate"]["status"] = "blocked"
+            entry["candidate_handoff"]["release_gate"]["diagnostics"].append("ORG-DEPENDENCY-BLOCKED")
             all_diagnostics.append(diagnostic("ORG-DEPENDENCY-BLOCKED"))
     payload = {"schema_version": PLAN_SCHEMA, "profile": binding(profile), "distribution": binding(distribution),
                "assessment_as_of": as_of,

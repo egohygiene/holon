@@ -341,6 +341,138 @@ class OrganizationPlanTests(unittest.TestCase):
         with patch.object(organization, "resolve_manifest", side_effect=AssertionError("unknown catalog used")):
             self.rejected("ORG-UNSUPPORTED-NATIVE-CATALOG")
 
+    def test_neutral_catalog_binds_different_producers_for_organization_and_user(self):
+        for consumer, kind in [("different-organization", "Organization"), ("independent-person", "User")]:
+            with self.subTest(kind=kind):
+                case = SyntheticOrganization(self.root / consumer, self.native, owner=consumer, kind=kind)
+                neutral = organization.catalog_semantics(case.catalog)
+                self.assertNotIn("egohygiene/", json.dumps(neutral))
+                write_json(case.context / "catalog.json", neutral)
+                producers = {}
+                for index, cap in enumerate(case.distribution["capabilities"]):
+                    producer = "different-platform/producer-" + str(index)
+                    producers[cap["id"]] = producer
+                    cap["producer"]["name"] = producer
+                for entry in case.intents["repositories"]:
+                    manifest = case.manifests[entry["repository"]["name"]]
+                    for declared in entry["capability_bindings"]:
+                        for role in declared["pin_roles"]:
+                            manifest["pins"][role] = producers[declared["capability_id"]] + "@" + REVISION
+                case.rebind()
+                before = snapshot(case.root)
+                plan = case.build()
+                self.assertEqual(snapshot(case.root), before)
+                entry = plan["repositories"][0]
+                self.assertEqual(entry["catalog_admission"], organization.CATALOG_ADMISSION)
+                self.assertEqual({a["producer"]["name"] for a in entry["artifacts"]}, set(producers.values()))
+                self.assertEqual(entry["candidate_handoff"]["preservation"]["security_floor"], "baseline")
+                self.assertIsNone(entry["native_plan"])
+                schema = organization.load(ROOT / "schemas/organization-plan.v1alpha1.schema.json")
+                handoff_schema = schema["properties"]["repositories"]["items"]["properties"]["candidate_handoff"]
+                Draft202012Validator(handoff_schema).validate(entry["candidate_handoff"])
+
+    def test_only_owner_coordinates_may_change_in_admitted_catalog(self):
+        original = copy.deepcopy(self.case.catalog)
+        for mutation in [
+            lambda c: c["repository_classes"]["tool"].update(security_floor="baseline"),
+            lambda c: c["repository_classes"]["library"].update(default_capabilities=[]),
+            lambda c: c["capabilities"]["aether-agents"].update(requires=[]),
+            lambda c: c["capabilities"]["docs-zensical"].update(conflicts=[]),
+            lambda c: c["capabilities"]["relay-ci"].update(outputs=["foreign output"]),
+            lambda c: c["capabilities"]["relay-ci"].update(version="99.0.0"),
+            lambda c: c.update(foreign_authority=True),
+        ]:
+            catalog = organization.catalog_semantics(original)
+            mutation(catalog)
+            write_json(self.case.context / "catalog.json", catalog)
+            self.case.rebind()
+            with patch.object(organization, "resolve_manifest", side_effect=AssertionError("altered semantics admitted")):
+                self.rejected("ORG-UNSUPPORTED-NATIVE-CATALOG")
+
+    def test_declared_rebound_owner_must_match_exact_selected_distribution(self):
+        catalog = organization.catalog_semantics(self.case.catalog)
+        cap = self.case.distribution["capabilities"][0]
+        catalog["capabilities"][cap["id"]]["owner"] = cap["producer"]["name"]
+        write_json(self.case.context / "catalog.json", catalog)
+        self.case.rebind()
+        self.assertEqual(self.case.build()["status"], "blocked")
+        catalog["capabilities"][cap["id"]]["owner"] = "foreign/rebound-owner"
+        write_json(self.case.context / "catalog.json", catalog)
+        self.case.rebind()
+        self.rejected("ORG-NATIVE-OWNER")
+
+    def test_candidate_handoff_retains_release_human_preservation_and_recovery_floors(self):
+        first = self.case.intents["repositories"][0]["repository"]["name"]
+        self.case.add_repository("dependent", depends_on=[first])
+        self.case.profile["capabilities"][0].update(profile="unmapped-profile", overrides=[{"key": "native.option", "value": True}])
+        self.case.distribution["lifecycle"] = "source-preview"
+        self.case.rebind()
+        for entry in self.case.build()["repositories"]:
+            handoff = entry["candidate_handoff"]
+            self.assertEqual(handoff["resolved_manifest_sha256"], entry["resolved_manifest_sha256"])
+            self.assertEqual(handoff["manifest"], entry["manifest"])
+            self.assertEqual(handoff["release_gate"]["status"], "blocked")
+            self.assertEqual(set(handoff["release_gate"]["diagnostics"]), set(entry["diagnostics"]))
+            self.assertFalse(handoff["release_gate"]["artifact_tree_verified"])
+            self.assertEqual(handoff["human_gate"], {"status": "required", "disposition": "not-recorded", "apply_authorized": False})
+            self.assertEqual(handoff["preservation"]["preserve_paths"], entry["resolved_manifest"]["preserve_paths"])
+            self.assertEqual(handoff["recovery"]["status"], "not-qualified")
+            self.assertEqual(handoff["native_interface"]["operations"], ["plan", "render", "verify", "rollback"])
+            selected = next(i for i in handoff["required_inputs"] if i["profile"] == "unmapped-profile")
+            self.assertEqual(selected["override_count"], 1)
+            self.assertNotIn("native.option", json.dumps(handoff))
+            self.assertIn("ORG-SOURCE-PREVIEW", handoff["release_gate"]["diagnostics"])
+            self.assertIn("ORG-NATIVE-PROFILE-MAPPING-UNQUALIFIED", handoff["release_gate"]["diagnostics"])
+            self.assertFalse(handoff["apply_authorized"])
+
+    def test_neutral_source_native_lifecycle_preserves_authored_files_and_exact_recovery(self):
+        # The actual engine is used, independently of the unavailable released
+        # artifact→tree adapter. Changing source coordinates does not weaken its
+        # ownership, no-clobber, drift refusal or exact rollback contracts.
+        write_json(self.case.context / "catalog.json", organization.catalog_semantics(self.case.catalog))
+        self.case.rebind()
+        self.case.use_adoption()
+        root = Path(self.case.runtime["repositories"][0]["root"])
+        authored = (root / "README.md").read_bytes()
+        entry = self.case.build()["repositories"][0]
+        self.assertIsNone(entry["native_plan"])
+        resolved = entry["resolved_manifest"]
+        plan, _ = native_build_plan(resolved, root, render_source=self.native.source, aether_source=self.native.aether)
+        render_plan(plan, root, render_source=self.native.source, aether_source=self.native.aether)
+        self.assertEqual(verify_target(root), [])
+        old_state = (root / ".holon/materialization-state.v1.json").read_bytes()
+        old_notice = (root / "NOTICE.generated.md").read_bytes()
+        noop, _ = native_build_plan(resolved, root, render_source=self.native.source, aether_source=self.native.aether)
+        self.assertEqual(set(noop["summary"]), {"noop"})
+        (self.native.source / "NOTICE.generated.md").write_text("Rebound source={{repository}}\n")
+        update, _ = native_build_plan(resolved, root, render_source=self.native.source, aether_source=self.native.aether)
+        render_plan(update, root, render_source=self.native.source, aether_source=self.native.aether)
+        rollback_target(root)
+        self.assertEqual((root / ".holon/materialization-state.v1.json").read_bytes(), old_state)
+        self.assertEqual((root / "NOTICE.generated.md").read_bytes(), old_notice)
+        self.assertEqual((root / "README.md").read_bytes(), authored)
+        self.assertEqual(verify_target(root), [])
+        (root / "NOTICE.generated.md").write_text("Consumer edit blocks rollback.\n")
+        with self.assertRaises(MaterializationError):
+            rollback_target(root)
+        self.assertEqual((root / "README.md").read_bytes(), authored)
+
+    def test_candidate_handoff_schema_refuses_release_authority_and_ledger_promotion(self):
+        schema = organization.load(ROOT / "schemas/organization-plan.v1alpha1.schema.json")
+        handoff_schema = schema["properties"]["repositories"]["items"]["properties"]["candidate_handoff"]
+        validator = Draft202012Validator(handoff_schema)
+        handoff = self.case.build()["repositories"][0]["candidate_handoff"]
+        validator.validate(handoff)
+        for mutation in [
+            lambda h: h["human_gate"].update(apply_authorized=True),
+            lambda h: h["release_gate"].update(artifact_tree_verified=True),
+            lambda h: h["recovery"].update(status="qualified"),
+            lambda h: h.update(provider_write_command="synthetic-forbidden-command"),
+        ]:
+            changed = copy.deepcopy(handoff)
+            mutation(changed)
+            self.assertFalse(validator.is_valid(changed))
+
     def test_reference_digest_traversal_and_symlink_are_rejected_before_native_use(self):
         manifest = self.case.intents["repositories"][0]["manifest"]
         manifest["sha256"] = "0" * 64
