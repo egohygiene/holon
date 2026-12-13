@@ -2,8 +2,10 @@
 
 This bounded source change supports [Pace #31](https://github.com/egohygiene/pace/issues/31)
 and [Relay #153](https://github.com/egohygiene/relay/issues/153), without closing
-those parents. The current source base is `7de109e2da6f917d648330da9638f53cef65892a`.
-All shared calls select actual immutable Relay `05bf31cc932213143fbaa8ba000c78832e8c479d`.
+those parents. The current source base is `91fcc31a386d2dc7c64359f62babe4ed6c217102`.
+Current shared calls select immutable Relay `936927924b2288b39e9fca9a6c9e9068775e02bb`.
+The [current source qualification](native-upgrade-2026-12-13.json) binds the exact
+local functional revision; the December 10 proof retains its original source and clocks.
 
 ## Implemented configuration
 
@@ -25,9 +27,9 @@ migration, not an inferred change from a missing site. Read
 replaced. Review and configure GitHub Actions Pages separately before any native
 publication. The reusable publication library is not this consumer's publisher.
 
-## Actual local qualification
+## Retained December 10 local qualification
 
-[The bounded evidence](native-adoption-2026-12-10.json) binds real public captures
+[The original bounded evidence](native-adoption-2026-12-10.json), produced with Relay05bf, binds real public captures
 at `2026-12-10T05:07:06Z`, exact canonical source and genuine locked native
 normalization. The unchanged composite action Bash ran its eight stages and
 passed its final native bundle validator: 18 mandatory routes, 33 local files,
@@ -64,3 +66,22 @@ The source wrappers are configured here; their hosted execution is unproven.
 
 No creative/architecture ratification, restore rehearsal, broad CI/performance
 or complete Pace #13/#31 acceptance is claimed.
+
+## Current compatible owner qualification — 2026-12-13
+
+The new exact functional source passes all eight checked-in Relay936 Bash
+stages and its final native bundle validator: 18 routes, 33 local files and
+18 static contextual returns. This local check intentionally selects canonical
+Roadmap (except the denied Holon source), Journey32, Dependencies and Search
+attribution. It leaves Work/Health/Releases/Decisions/deployments uncollected;
+it does not reuse an earlier provider capture for this newer source.
+
+The manual workflow retains same-run capture ID/digest intake, bounded provider
+reads and first-seed expected-baseline=none. Root must qualify its actual
+merged-source run, exact attempt/artifact/archive/original pair and lifetime
+before the fleet plan may select it. Prior receipts remain dated evidence.
+Native hosting/approved identity, human dispositions, live returns and complete
+Pace31/Relay153 acceptance remain separately qualified.
+
+ADR not required: this is a bounded implementation of existing collection and
+publication contracts; ownership and human dispositions are preserved.

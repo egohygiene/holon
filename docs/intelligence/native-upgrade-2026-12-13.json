@@ -1,0 +1,113 @@
+{
+  "base_revision": "91fcc31a386d2dc7c64359f62babe4ed6c217102",
+  "complete_action": {
+    "bundle_digest": "sha256:be5c47fc1f3d166309ebbfb1553cf2e0c1795b59d35e3b5bb2558ddd471e869a",
+    "candidate_digests": {
+      "projection_sha256": "cb871597df8226acb52eaedadc5cfdee42db93cd53b92bb86464c2a6bb06c6dd",
+      "snapshot_sha256": "54f27ee2b3aa97c2736704302ec67ecc999974564aa869fec5fa7d241bec4ad0"
+    },
+    "coverage": {
+      "checks": {
+        "collection": "uncollected",
+        "freshness": "unknown",
+        "observed_at": null,
+        "reason": "not_requested"
+      },
+      "decisions": {
+        "collection": "uncollected",
+        "freshness": "unknown",
+        "observed_at": null,
+        "reason": "not_requested"
+      },
+      "deployments": {
+        "collection": "uncollected",
+        "freshness": "unknown",
+        "observed_at": null,
+        "reason": "not_requested"
+      },
+      "git": {
+        "collection": "partial",
+        "freshness": "current",
+        "observed_at": "2026-12-13T00:15:57Z",
+        "reason": "truncated"
+      },
+      "history": {
+        "collection": "partial",
+        "freshness": "current",
+        "observed_at": "2026-12-13T00:15:57Z",
+        "reason": "incomplete"
+      },
+      "issues": {
+        "collection": "uncollected",
+        "freshness": "unknown",
+        "observed_at": null,
+        "reason": "not_requested"
+      },
+      "pull_requests": {
+        "collection": "uncollected",
+        "freshness": "unknown",
+        "observed_at": null,
+        "reason": "not_requested"
+      },
+      "releases": {
+        "collection": "uncollected",
+        "freshness": "unknown",
+        "observed_at": null,
+        "reason": "not_requested"
+      },
+      "roadmap": {
+        "collection": "uncollected",
+        "freshness": "unknown",
+        "observed_at": null,
+        "reason": "not_requested"
+      }
+    },
+    "executed_stages": 8,
+    "files": 33,
+    "html_documents": 18,
+    "mandatory_routes": 18,
+    "manifest_sha256": "sha256:ae12764ee6acb5148878ada78e30ff2299a66051db45daf33f8d7318ccf8983f",
+    "source_profile": "Roadmap (except Holon), Journey32, Dependencies, Search attribution; Work/Health/Releases/ADRs/deployments uncollected in this pin-only qualification.",
+    "source_receipt_sha256": "df2aafa1f0dda1c5056b150d9d6342a76386285aa1c4a9cbe32ea96d7180ffcc",
+    "static_contextual_returns": 18,
+    "status": "passed"
+  },
+  "decision_impact": "ADR not required: bounded implementation of existing collection/publication contracts; no ownership or human disposition change.",
+  "functional_revision": "c1dcfb4510fa9cc5caecb5150854394a5904d0f4",
+  "generator": "936927924b2288b39e9fca9a6c9e9068775e02bb",
+  "observed_at": "2026-12-13T00:15:57Z",
+  "provider_artifact": null,
+  "publication": "unverified",
+  "recorded_at": "2026-12-13T00:19:27Z",
+  "remaining": "HOL-Q06 still references foreign IDN-Q06 and HYG-Q06. Roadmap remains disabled until an exact owner-supported external-step contract exists. Native hosting/profile/approved identity and actual publication remain separate.",
+  "repository": "egohygiene/holon",
+  "roadmap": {
+    "diagnostics": [
+      {
+        "message": "roadmap step HOL-Q06 has dangling or undeclared dependency IDN-Q06",
+        "rule": "EGO-INTEL-LINK-001"
+      },
+      {
+        "message": "roadmap step HOL-Q06 has dangling or undeclared dependency HYG-Q06",
+        "rule": "EGO-INTEL-LINK-001"
+      },
+      {
+        "message": "adrs evidence is explicitly unknown; conformance is incomplete",
+        "rule": "EGO-INTEL-ADOPTION-001"
+      },
+      {
+        "message": "commit evidence is truncated at the declared maximum of 1 commits",
+        "rule": "EGO-INTEL-ADOPTION-001"
+      },
+      {
+        "message": "commit-history evidence is explicitly unknown; conformance is incomplete",
+        "rule": "EGO-INTEL-ADOPTION-001"
+      }
+    ],
+    "native_status": "invalid",
+    "source_sha256": "ec6ee18cdb56b5c279ccf4abef1ab65a2e27e817b1389f25236ba53a52656a01"
+  },
+  "scope": "Exact local canonical Git source and unchanged pinned native owner; no provider upload or publication.",
+  "source_commit": "c1dcfb4510fa9cc5caecb5150854394a5904d0f4",
+  "workflow_sha256": "61e3836bfe227e3d3d24ea5374719bc58331f136b0798217e5dcaa33d653e905"
+}
