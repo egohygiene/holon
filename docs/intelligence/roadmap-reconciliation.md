@@ -29,3 +29,17 @@ Dependencies remain locally qualified. No foreign step is promoted to complete,
 no historical authoring clock is refreshed and no shared collector is copied
 into Holon. Recollect the actual reviewed source after the proper owner mapping
 is implemented; do not relabel this base canary as a populated-roadmap success.
+
+## Current owner recheck — 2026-12-13
+
+The actual current candidate `c1dcfb4510fa9cc5caecb5150854394a5904d0f4`
+with immutable Relay936 still fails exactly the two foreign target references.
+The [current qualification](native-upgrade-2026-12-13.json) preserves that denial;
+Roadmap stays explicitly disabled. The bounded shared-owner proposal above
+remains the next repair seam. Its reviewed contract must bind public repository,
+full source revision, literal step ID and source digest before permitting either
+foreign edge, reject unknown/mismatched targets, and retain both original
+intent clocks and foreign endpoint/source identities in the projection. Merely
+passing a validator allowlist still supplies no admitted foreign evidence.
+This checkpoint changes no HOL-Q06 edge/state, foreign lifecycle, hosting intent
+or human disposition.

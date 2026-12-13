@@ -7,7 +7,7 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: '2026-12-13T00:22:37Z'
+  updated_at: '2026-12-13T00:27:16Z'
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
@@ -19,6 +19,8 @@ scope:
   - Exact bundled semantic equivalence with distribution-bound concrete producers and native pin roles.
   - Closed per-repository release/human/preservation/recovery handoffs and actual pinned Hygiene qualification.
   - Separate synthetic native engine recovery and retained actual orientation-only evidence.
+  - Merged main 5040bbc source upgrade to immutable Relay936, preserving foreign-step Roadmap denial and Pages/profile/Identity
+    holds.
   excludes:
   - No provider writes, pushes, PR creation, workflow dispatch, repository settings or release/publication.
   - No artifact-to-tree admission, organization application, fleet convergence or replacement policy/ownership
@@ -35,6 +37,10 @@ scope:
   - DECISIONS.md
   - ROADMAP.md
   - docs/intelligence/native-adoption.md
+  - .github/workflows/intelligence-cohort.yml
+  - docs/intelligence/native-upgrade-2026-12-13.json
+  - docs/intelligence/roadmap-reconciliation.md
+  - docs/intelligence/native-host-migration.md
   precedence:
   - user-and-runtime-instructions
   - scoped-repository-instructions
@@ -52,6 +58,8 @@ work:
     apply authority.
   - Actual pinned-owner qualification and targeted native recovery checks pass; production candidates stay blocked
     without released-artifact admission.
+  - The upstream compatible source workflow/evidence remain byte-identical to main5040bbc and no source/hosting/human
+    gate is lost during integration.
   active_issue:
     provider: github
     id: egohygiene/holon#41
@@ -59,8 +67,9 @@ work:
   next:
     kind: action
     id: review-portable-source-catalog-handoff
-    description: Root reviews and reconciles this bounded source slice with the parallel Intelligence lane; acquire
-      and qualify actual released owner artifacts before attempting native organization candidates.
+    description: Root reviews the integrated portable source slice against actual main5040bbc, then independently
+      qualifies actual merged-main source artifacts and owner-format released native inputs before their respective
+      selection/application gates.
     readiness: ready
     references:
     - https://github.com/egohygiene/holon/issues/41
@@ -68,9 +77,9 @@ work:
     depends_on: []
 state:
   base:
-    revision: 91fcc31a386d2dc7c64359f62babe4ed6c217102
+    revision: 5040bbcddb797d8008414b1583894caf7148b41d
     ref: refs/heads/main
-    verified_at: '2026-12-13T00:21:07Z'
+    verified_at: '2026-12-13T00:27:16Z'
   candidate:
     branch: feat/portable-org-artifact-admission-20261213
     revision: ed6ce4bbf5c67cc14fe3dbc7e08d3f3892efb0e3
@@ -78,13 +87,14 @@ state:
     handoff_state: ready-for-review
   live:
     status: verified
-    observed_at: '2026-12-13T00:22:37Z'
-    default_branch_revision: 91fcc31a386d2dc7c64359f62babe4ed6c217102
+    observed_at: '2026-12-13T00:27:16Z'
+    default_branch_revision: 5040bbcddb797d8008414b1583894caf7148b41d
     issue_state: open
     pull_request_state: not-applicable
-    notes: Public main verified at 00:21:07Z; Holon issue 41 open rechecked at 00:22:37Z. Functional source ed6ce4
-      is a local candidate; no PR/provider write was performed. Holon/Aether/Hygiene release collections were
-      empty at 00:21:07Z. Candidate revision binds the functional source, not this containing continuity successor.
+    notes: Git fetch verified main5040bbc including merged PR114; Holon issue41 was rechecked open. The normal
+      integration merge retains functionaled6ce4 and continuity50c6162 ancestry. Candidate revision names the
+      unchanged portable functional source, not this containing merge. Upstream source proof retains its originalc1dcfb4/00:15:57Z
+      boundary. This lane qualified no provider artifacts or publication.
   parallel_changes:
   - provider: github
     id: egohygiene/pace#40
@@ -95,9 +105,12 @@ state:
   - provider: github
     id: egohygiene/pace#31
     url: https://github.com/egohygiene/pace/issues/31
+  - provider: github
+    id: egohygiene/holon#114
+    url: https://github.com/egohygiene/holon/pull/114
 review:
   status: partial
-  reviewed_at: '2026-12-13T00:22:37Z'
+  reviewed_at: '2026-12-13T00:27:16Z'
   reviewed_by: Codex
   evidence:
   - command: python3 -B -m unittest discover -s tests -p 'test_organization_plan.py' -q
@@ -129,14 +142,21 @@ review:
     notes: Exact Aether schema SHA256 a725e004fe0db2bf96a968c6e3f300d37ecf8b00b9a0923be5c5f4c529655916; invalid
       Gregorian date, invalid URI and unknown reference key rejected. Twelve headings and local links pass. This
       is structural source verification, not released EgoLint conformance.
+  - command: Incoming main5040bbc workflow and docs/intelligence equality check, read-only workflow source-ceiling
+      validation, organization tests and strict integrated continuity checks
+    outcome: passed
+    observed_at: '2026-12-13T00:27:16Z'
+    notes: Normal merge changes only the shared checkpoint on conflict. Immutable Relay936 and manual/read-only/same-run/first-seed
+      profile remain exact; upstream proof is retained, not retimed or relabeled as a new provider run.
   environment_limitations:
   - Actual immutable released-artifact-to-native-tree admission remains unavailable; matching arbitrary artifact
     bytes and caller tree digests never suffice.
   - Native profile/override mapping, complete production candidates, real consumer recovery and full parent issue
     41 acceptance remain open.
   - No broad build, provider CI/dispatch, released EgoLint conformance or external/private canary was run.
-  - Parallel Intelligence workflow/docs lane remains separately owned; root must reconcile the shared checkpoint
-    before a combined PR.
+  - 'Merged PR114 source remains independently bounded: HOL-Q06 foreign IDN-Q06/HYG-Q06 edges are denied; Roadmap
+    defaults off. Canonical central publication and proposed composed Pages migration, hosting/profile, approved
+    Identity and actual run/artifact/live/recovery qualification remain separate holds.'
 privacy:
   classification: public-repository
   contains_sensitive_data: false
@@ -159,7 +179,7 @@ Prepare Holon #41 source admission and exact repository handoffs. Runtime/user i
 
 ## Resume protocol
 
-Read AGENTS, the organization guides, bundled catalog, owner pin and proposed ADR-0012. Refresh main/issue/release facts before provider action. The previous premerge PR113 snapshot was stale against actual main 91fcc31 and is replaced here. No release, human disposition or promotion follows from a merge.
+Read AGENTS, the organization guides, bundled catalog, owner pin and proposed ADR-0012. Refresh main/issue/release facts before provider action. The previous premerge PR113 snapshot was stale. A normal merge now includes actual main 5040bbc and source PR114 while retaining this portable slice’s ancestry. No release, human disposition or promotion follows from a merge.
 
 ## Current objective and success conditions
 
@@ -167,11 +187,11 @@ Admit independently selected producers without weakening any bundled semantic. P
 
 ## State snapshot
 
-Public main 91fcc31 was verified at 00:21:07Z; Holon #41 remains open at 00:22:37Z. Local functional candidate ed6ce4 is ready for root review; no PR exists from this lane. Candidate SHA binds the functional source and deliberately excludes this continuity successor.
+Public main 5040bbc was fetched at 00:27:16Z and Holon #41 remains open. The normal merge preserves portable functional ed6ce4 and continuity 50c6162 ancestry. Candidate SHA binds that unchanged portable source, not this containing merge. Upstream PR114 retains original functional c1dcfb4 evidence; no provider receipt is inferred.
 
 ## Completed and material changes
 
-[Organization planning](docs/organization-plan.md) compares all catalog semantics after removing only concrete capability owners. Selected owner declarations and native pins still match the exact distribution. The [candidate guide](docs/organization-candidate-handoff.md) and [schema](schemas/organization-plan.v1alpha1.schema.json) expose independent repository prerequisites, preserve/security floors and existing native state/recovery contracts. Raw override values and runtime roots stay out of portable handoffs. No second registry, owner validator, artifact admission engine or organization apply command was added.
+[Organization planning](docs/organization-plan.md) compares all catalog semantics after removing only concrete capability owners. Selected owner declarations and native pins still match the exact distribution. The [candidate guide](docs/organization-candidate-handoff.md) and [schema](schemas/organization-plan.v1alpha1.schema.json) expose independent repository prerequisites, preserve/security floors and existing native state/recovery contracts. Raw override values and runtime roots stay out of portable handoffs. No second registry, owner validator, artifact admission engine or organization apply command was added. Merged PR114 selects immutable Relay936 for the native source workflow; its original [source qualification](docs/intelligence/native-upgrade-2026-12-13.json) remains separately bounded.
 
 ## Validation and review evidence
 
@@ -179,15 +199,15 @@ Public main 91fcc31 was verified at 00:21:07Z; Holon #41 remains open at 00:22:3
 
 ## Blockers, risks, unknowns, and deferred work
 
-Holon/Aether/Hygiene release collections were empty at 00:21:07Z. Actual released bytes→native tree admission, complete profile/override mappings, production candidates and repository-specific consumer recovery remain unqualified. Human dispositions remain required/not-recorded; existing observe/security floors remain. No broad builds, hosted run, publication, private canary or official released conformance was performed. Prior Intelligence source/hosting/Identity gates remain in their unchanged canonical guide.
+Holon/Aether/Hygiene release collections were empty at 00:21:07Z. Actual released bytes→native tree admission, complete profile/override mappings, production candidates and repository-specific consumer recovery remain unqualified. Human dispositions remain required/not-recorded; existing observe/security floors remain. No broad builds, hosted run, publication, private canary or official released conformance was performed. HOL-Q06 still references foreign IDN-Q06/HYG-Q06, so native Roadmap admission remains denied and defaults off until the exact shared-owner external-step contract exists. The canonical central profile is unchanged; the proposed composed Pages migration remains unconfigured in its guide. Hosting/profile, approved Identity, actual run/artifact selection, live returns and recovery stay independent holds; no new Pages/provider inspection is claimed by this merge.
 
 ## Next dependency-ready work
 
-Root reviews and integrates this source slice with the parallel Intelligence change, reconciling the checkpoint by evidence. Then use the exact per-repository handoff to acquire owner artifacts and qualify their bytes/tree/native contexts before any separately reviewed native planning/application/recovery. Parent #41 remains open.
+Root reviews this integrated portable source slice against actual main 5040bbc. For Intelligence, independently qualify real merged-main run/attempt/capture/first-seed/site artifacts through the existing exact interfaces before fleet selection. Then use the exact per-repository handoff to acquire owner artifacts and qualify their bytes/tree/native contexts before any separately reviewed native planning/application/recovery. Parent #41 remains open.
 
 ## Parallel changes and reconciliation
 
-Pace #40 and Observatory #37 merged their Organization/User source interfaces; neither owns Holon's candidates or grants adoption. The parallel Holon Intelligence lane owns workflow/docs/intelligence files; this slice avoided those paths. Root owns all provider writes and final shared-checkpoint reconciliation. Existing native source evidence on main remains separate from hosted delivery and fleet acceptance.
+Pace #40 and Observatory #37 merged their Organization/User source interfaces; neither owns Holon's candidates or grants adoption. Holon PR114 is merged on fetched main 5040bbc. Its workflow/docs/intelligence bytes are preserved exactly, and this shared checkpoint reconciles both source tracks. The original eight-stage proof covers 18 routes/33 files/18 static returns with its declared partial domains; it does not qualify a later provider run. Root owns all provider writes. Hosted delivery, foreign-step admission and fleet acceptance remain separately qualified.
 
 ## Privacy and redaction
 
