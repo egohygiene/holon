@@ -63,12 +63,21 @@ parameters and native pins come from the caller's complete native manifest.
 Provider `Organization`/`User` kind does not infer those facts.
 
 `profile.repository_catalog` is an opaque consumer inventory artifact. It is
-never treated as a universal native Holon catalog or executable payload. This
-checkpoint admits **only exact bundled `catalog/foundation.json` bytes** as a
-native source reference, preserving every existing required capability and
-floor. Unknown or altered native catalogs are rejected before resolution.
-This is source context admission, not distribution/runtime artifact admission.
-Generalizing the concrete producer reference catalog remains later #41 work.
+never treated as a universal native Holon catalog or executable payload. Native
+source catalogs must match **every bundled `catalog/foundation.json` semantic**
+after removing only capability `owner` coordinates. Classes, floors, capability
+versions, outputs, dependencies, conflicts and every other field remain exact.
+Unknown or altered semantics are rejected before resolution. No second catalog
+or policy authority is created; the bundled catalog stays the reference.
+
+A consumer may omit concrete `owner` fields or replace them with the producers
+selected by its exact validated distribution. Every selected native capability
+is still explicitly bound to one distribution capability. A declared owner must
+match that selected producer; it cannot be null or a foreign coordinate. Native
+pin roles must match the same producer and immutable revision. Existing reference
+catalogs retain their behavior. This is coordinate-neutral **source admission**,
+not admission of a producer implementation, executable artifact or new semantic
+capability. Other native adapters keep their existing reference contracts.
 
 Distribution `native_id` values are owner contract identities, not necessarily
 Holon capability keys. Explicit context bindings must match them exactly.
@@ -164,6 +173,20 @@ Ledger presence is an observation, not a successful native verify/recovery
 result. Different runtime root names do not change a portable plan's identity.
 Blocked plans do not attest uninspected authored target contents.
 
+Each repository also carries a closed
+`holon.repository-candidate-handoff/v1alpha1` review unit. It binds the exact
+manifest/catalog, normalized semantic hash and resolved manifest; lists selected
+producers, artifact digests, native contexts and pin roles; and retains the
+selected profile and override count/digest without exposing override values.
+Its release gate preserves every unresolved native/artifact prerequisite,
+including dependency blockers. Its independent human gate records
+`required`/`not-recorded` and false application authority. It names the current
+class floor, selected security level, preserve paths, unowned-file conflict
+rule, existing native commands and the existing state/backup contracts.
+Recovery remains `not-qualified` until that repository's actual native proof.
+This handoff is a set of exact prerequisites, not another ledger or an executable
+candidate. See the [candidate review sequence](organization-candidate-handoff.md).
+
 No organization apply command exists. Repositories remain independent review
 units. A later qualified native candidate must revalidate exact inputs, target
 state and existing owner contracts before any separately authorized native
@@ -192,6 +215,16 @@ rollback. It is neither full organization materialization nor released-input
 qualification. Focused unit fixtures may stub owner declarations to isolate
 adapter guards; they do not substitute for the seven actual owner-bound checks.
 
+The [December 13 qualification](evidence/2026-12-13-organization-catalog.json)
+adds owner-neutral Organization and User catalogs and two complete selected
+native source fixtures with different producer coordinates. Both use the actual
+external fingerprint-pinned Hygiene validator and validate their handoff schema.
+Their source-preview plans stay blocked with `native_plan: null`. A separate
+native fixture exercise uses those same resolved manifests to prove local create,
+verify, no-op, drift refusal, update and exact prior-file/state rollback while
+preserving authored bytes. Those fixture trees are not admitted organization
+artifacts. The original actual Holon orientation-only proof is retained separately.
+
 Run the same owner-bound qualification locally:
 
 ```sh
@@ -203,11 +236,12 @@ python3 -B tools/check_organization_plan_fixtures.py \
 ## Remaining parent #41 acceptance
 
 This checkpoint delivers owner validation, exact caller-native intent binding,
-distinct read-only journeys, source resolution, dependency-ordered review
-contracts and explicit failure/privacy boundaries. It leaves the concrete
-reference producer catalog and existing native behavior intact.
+coordinate-neutral source-catalog admission, distinct read-only journeys, source
+resolution, dependency-ordered repository handoffs and explicit failure/privacy
+boundaries. It leaves the concrete reference catalog and existing native behavior
+intact.
 
-Still required: neutral generic producer/context admission; actual immutable
+Still required: complete generic producer/context admission; actual immutable
 released artifact → verified native tree qualification; complete per-repository
 candidates and qualified application/recovery; native profile/override mapping;
 clean-checkout complete external foundation and passing real reference consumer;
@@ -219,12 +253,12 @@ Pace convergence and consumer authority distinct.
 | Parent acceptance | This checkpoint / remaining gate |
 | --- | --- |
 | Validate Hygiene profile and lock | Delivered through exact owner validation, including its generated overview. |
-| Coordinate-neutral generic semantics | Consumer identity is data; neutral producer/native catalog admission remains open. |
+| Coordinate-neutral generic semantics | Exact source semantics admit independently distribution-bound producers; executable producer/context admission remains open. |
 | Immutable released producer artifacts | Exact declarations and local byte checks are separate; actual released artifact → native tree admission remains open. |
 | Deterministic dependency-ordered machine plan | Delivered for read-only source plans with exact represented inputs and blockers. |
 | Distinct greenfield/adoption modes | Delivered as separate read-only preconditions; qualified adoption/application remains open. |
 | Preserve unowned/consumer files | Source plans make no target writes; existing native/golden refusal and preservation proven independently. |
-| Independent rollback-safe repository outputs | Native intent/review units and owner references delivered; qualified organization-produced candidates remain open. |
+| Independent rollback-safe repository outputs | Exact candidate handoffs with release/human/preservation/recovery floors delivered; qualified organization-produced candidates remain open. |
 | Defaults and bounded native overrides | Owner declarations checked; native profile/override mapping remains gated. |
 | Complete synthetic external foundation | Valid blocked external source plan delivered; complete admitted candidate/build remains open. |
 | Passing Ego reference after portability | Source declarations/native resolution and separate existing golden pass; complete reference distribution/adoption remains open. |

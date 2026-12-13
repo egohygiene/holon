@@ -11,13 +11,14 @@ import copy
 from datetime import datetime, timezone
 import json
 from pathlib import Path
+import sys
 import tempfile
 
 from jsonschema import Draft202012Validator
 
 from organization_plan import (
     ROOT, OrganizationPlanError, binding, build_organization_plan, canonical_bytes,
-    check_owner, load, sha, write_plan,
+    catalog_semantics, check_owner, load, sha, write_plan,
 )
 
 
@@ -26,11 +27,12 @@ def require(condition, message):
         raise RuntimeError(message)
 
 
-def prepared(profile, distribution, state, context, target, *, mode):
+def prepared(profile, distribution, state, context, target, *, mode, neutral_catalog=False):
     """Author explicit local native intents; do not infer class from provider kind."""
     context.mkdir()
     catalog = ROOT / "catalog/foundation.json"
-    (context / "catalog.json").write_bytes(catalog.read_bytes())
+    catalog_bytes = (canonical_bytes(catalog_semantics(load(catalog))) if neutral_catalog else catalog.read_bytes())
+    (context / "catalog.json").write_bytes(catalog_bytes)
     rows, roots = [], []
     for index, repository in enumerate(state["repositories"]):
         name = repository["repository"]["name"]
@@ -41,7 +43,7 @@ def prepared(profile, distribution, state, context, target, *, mode):
         (context / manifest_path).write_bytes(data)
         capabilities = {cap["id"]: cap for cap in distribution["capabilities"]}
         rows.append({"repository": repository["repository"], "depends_on": [],
-            "catalog": {"path": "catalog.json", "sha256": sha(catalog.read_bytes())},
+            "catalog": {"path": "catalog.json", "sha256": sha(catalog_bytes)},
             "manifest": {"path": manifest_path, "sha256": sha(data)}, "render_pack": None,
             "capability_bindings": [{"capability_id": item["id"],
                 "native_id": capabilities[item["id"]]["native_id"], "native_capability": None,
@@ -62,6 +64,91 @@ def prepared(profile, distribution, state, context, target, *, mode):
 def snapshot(root):
     return {path.relative_to(root).as_posix(): sha(path.read_bytes())
             for path in root.rglob("*") if path.is_file()}
+
+
+def qualify_neutral_native(hygiene_source, as_of):
+    """Use the real pinned owner and native engine on synthetic local source.
+
+    The source declaration remains source-preview. Native fixture lifecycle is
+    deliberately separate: this does not turn fixtures into released artifacts
+    or bypass the organization's artifact-to-tree gate.
+    """
+    sys.path.insert(0, str(ROOT / "tests"))
+    from test_organization_plan import SyntheticOrganization, write_json
+    from test_materialization import MaterializationTests
+    from materialization import build_plan, render_plan, rollback_target, verify_target
+    from materialization.common import MaterializationError
+
+    cases = []
+    with tempfile.TemporaryDirectory(prefix="holon-neutral-source-") as temporary:
+        native = MaterializationTests(methodName="runTest")
+        native.setUp()
+        try:
+            for consumer, kind in [("fixture-external", "Organization"), ("fixture-person", "User")]:
+                case = SyntheticOrganization(Path(temporary) / consumer, native, owner=consumer, kind=kind)
+                write_json(case.context / "catalog.json", catalog_semantics(case.catalog))
+                case.distribution["lifecycle"] = "source-preview"
+                producers = {}
+                for index, cap in enumerate(case.distribution["capabilities"]):
+                    producers[cap["id"]] = "fixture-platform/producer-" + str(index)
+                    cap["producer"]["name"] = producers[cap["id"]]
+                capabilities = {cap["id"]: cap for cap in case.distribution["capabilities"]}
+                for intent in case.intents["repositories"]:
+                    manifest = case.manifests[intent["repository"]["name"]]
+                    for declared in intent["capability_bindings"]:
+                        for role in declared["pin_roles"]:
+                            cap = declared["capability_id"]
+                            manifest["pins"][role] = producers[cap] + "@" + capabilities[cap]["artifact"]["revision"]
+                case.rebind()
+                case.use_adoption()
+                before = snapshot(case.root)
+                source = build_organization_plan(case.profile, case.distribution, case.state, case.intents,
+                    case.runtime, context=case.context, hygiene_source=hygiene_source, as_of=as_of, public_output=True)
+                require(snapshot(case.root) == before, "neutral organization source mutated target")
+                Draft202012Validator(load(ROOT / "schemas/organization-plan.v1alpha1.schema.json")).validate(source)
+                entry = source["repositories"][0]
+                require(entry["native_plan"] is None and source["status"] == "blocked", "source-preview admitted candidate")
+                target = Path(case.runtime["repositories"][0]["root"])
+                authored = (target / "README.md").read_bytes()
+                resolved = entry["resolved_manifest"]
+                plan, _ = build_plan(resolved, target, render_source=native.source, aether_source=native.aether)
+                render_plan(plan, target, render_source=native.source, aether_source=native.aether)
+                require(verify_target(target) == [], "neutral native fixture verification failed")
+                old_state = (target / ".holon/materialization-state.v1.json").read_bytes()
+                notice_path = target / "NOTICE.generated.md"
+                old_notice, source_notice = notice_path.read_bytes(), (native.source / "NOTICE.generated.md").read_bytes()
+                noop, _ = build_plan(resolved, target, render_source=native.source, aether_source=native.aether)
+                require(set(noop["summary"]) == {"noop"}, "neutral native fixture no-op failed")
+                notice_path.write_bytes(old_notice + b"Consumer managed edit.\n")
+                require(bool(verify_target(target)), "managed drift was not detected")
+                try:
+                    rollback_target(target)
+                except MaterializationError:
+                    pass
+                else:
+                    raise RuntimeError("neutral native fixture erased managed drift")
+                notice_path.write_bytes(old_notice)
+                (native.source / "NOTICE.generated.md").write_bytes(source_notice + b"Controlled source update.\n")
+                updated, _ = build_plan(resolved, target, render_source=native.source, aether_source=native.aether)
+                require(updated["summary"].get("update", 0) > 0, "neutral native update absent")
+                render_plan(updated, target, render_source=native.source, aether_source=native.aether)
+                rollback_target(target)
+                require((target / ".holon/materialization-state.v1.json").read_bytes() == old_state
+                        and notice_path.read_bytes() == old_notice
+                        and (target / "README.md").read_bytes() == authored
+                        and verify_target(target) == [], "neutral native fixture exact recovery failed")
+                (native.source / "NOTICE.generated.md").write_bytes(source_notice)
+                cases.append({"provider_kind": kind, "profile": source["profile"], "distribution": source["distribution"],
+                    "source_plan_id": source["plan_id"], "owner_validator": "actual-exact-pinned; not stubbed",
+                    "source_status": source["status"], "candidate_handoff": entry["candidate_handoff"],
+                    "separate_native_fixture": {"created_files": plan["summary"].get("create", 0),
+                        "native_verify": True, "noop": True, "managed_drift_refused": True,
+                        "controlled_update": True, "exact_prior_files_and_state_restored": True,
+                        "authored_bytes_preserved": True},
+                    "qualification": "synthetic-source-and-separate-native-engine; no released-artifact admission"})
+        finally:
+            native.tearDown()
+    return cases
 
 
 def qualify(hygiene_source: Path, *, as_of: str, include_orientation_golden=True):
@@ -95,7 +182,8 @@ def qualify(hygiene_source: Path, *, as_of: str, include_orientation_golden=True
                 profile["display_name"] = "Synthetic private fixture"
                 state["profile"] = binding(profile)
             context, targets = temporary / case, temporary / (case + "-targets")
-            intents, runtime = prepared(profile, lock, state, context, targets, mode=mode)
+            intents, runtime = prepared(profile, lock, state, context, targets, mode=mode,
+                                        neutral_catalog=case in {"external-organization", "personal-user"})
             before = snapshot(temporary)
             plan = build_organization_plan(profile, lock, state, intents, runtime, context=context,
                                            hygiene_source=hygiene_source, as_of=as_of, public_output=public)
@@ -141,7 +229,7 @@ def qualify(hygiene_source: Path, *, as_of: str, include_orientation_golden=True
         profile = load(owner_fixtures / "consumer.external.json")
         state = load(owner_fixtures / "state.external.json")
         context = temporary / "renamed-context"
-        intents, runtime = prepared(profile, distribution, state, context, temporary / "renamed-targets", mode="greenfield")
+        intents, runtime = prepared(profile, distribution, state, context, temporary / "renamed-targets", mode="greenfield", neutral_catalog=True)
         renamed = build_organization_plan(profile, distribution, state, intents, runtime, context=context,
             hygiene_source=hygiene_source, as_of=as_of, public_output=True)
         require(renamed == plans[base], "runtime root names changed portable plan identity")
@@ -160,6 +248,7 @@ def qualify(hygiene_source: Path, *, as_of: str, include_orientation_golden=True
             "adapter_sha256": sha((ROOT / "tools/organization_plan.py").read_bytes()),
             "owner_profile_sha256": sha((ROOT / "catalog/portable-foundation-owner.v1alpha1.json").read_bytes()),
             "cases": cases, "path_independent": True, "orientation_only_golden": golden,
+            "neutral_native_source": qualify_neutral_native(hygiene_source, as_of),
             "authority": "source-and-fixture-qualification-only", "apply_authorized": False,
             "limits": ["All organization previews remain blocked where native context/artifacts are unavailable or unqualified.",
                        "The actual public source candidate is a declaration/native-resolution check, not materialization/adoption.",
