@@ -7,34 +7,34 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: '2026-12-10T05:28:34.625865+00:00'
+  updated_at: '2026-12-13T00:22:37Z'
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
   superseded_by: null
 scope:
-  purpose: Prepare this repository native Intelligence producer/dashboard cohort source through existing shared
-    collectors without claiming publication.
+  purpose: Prepare coordinate-neutral organization source catalog admission and independent repository candidate
+    handoffs under Holon issue 41 without inventing released artifacts or human authority.
   includes:
-  - Manual public-main read-only capture, native dashboard, first-seed snapshot/projection and ordinary artifact
-    workflow at actual immutable Relay05bf.
-  - Actual bounded public-source/native bundle proof, explicit denied/uncollected domains and static organization
-    return links.
-  - Reviewable hosting/source-reconciliation proposal and preserved existing publisher/assets/authority.
+  - Exact bundled semantic equivalence with distribution-bound concrete producers and native pin roles.
+  - Closed per-repository release/human/preservation/recovery handoffs and actual pinned Hygiene qualification.
+  - Separate synthetic native engine recovery and retained actual orientation-only evidence.
   excludes:
-  - No provider mutation, workflow dispatch, Pages activation/deployment, live receipt, approved identity pack
-    or full cohort acceptance.
-  - No canonical registry replacement, source-state promotion, removed dependency, human authority fabrication
-    or evidence clock retiming.
-  - Broad CI/performance/device/AT/recovery rehearsal and complete Pace13/31 acceptance remain separate.
+  - No provider writes, pushes, PR creation, workflow dispatch, repository settings or release/publication.
+  - No artifact-to-tree admission, organization application, fleet convergence or replacement policy/ownership
+    registry.
+  - No native profile/override inference, lowered native floors, human approval or lifecycle promotion.
   canonical_sources:
   - AGENTS.md
-  - .github/workflows/intelligence-cohort.yml
-  - docs/intelligence/native-adoption.md
-  - docs/intelligence/native-adoption-2026-12-10.json
+  - docs/organization-plan.md
+  - docs/organization-candidate-handoff.md
+  - schemas/organization-plan.v1alpha1.schema.json
+  - catalog/foundation.json
+  - catalog/portable-foundation-owner.v1alpha1.json
+  - docs/evidence/2026-12-13-organization-catalog.json
+  - DECISIONS.md
   - ROADMAP.md
-  - docs/intelligence/native-host-migration.md
-  - docs/intelligence/roadmap-reconciliation.md
+  - docs/intelligence/native-adoption.md
   precedence:
   - user-and-runtime-instructions
   - scoped-repository-instructions
@@ -42,86 +42,101 @@ scope:
   - canonical-repository-sources
   - continuity-checkpoint
 work:
-  objective: Prepare reviewable native source and dashboard artifacts for this repository without bypassing
-    source, hosting or identity gates.
+  objective: Prepare a reviewable producer-neutral source admission slice with exact per-repository native candidate
+    prerequisites.
   success_conditions:
-  - The actual base and original captures pass existing native collection/normalization and all8 action Bash
-    stages with18routes/33localfiles and18static contextual returns.
-  - Manual workflow selects exact shared action pins, same-run capture IDs/digests and first-seed profile with
-    read-only permissions and no deployer.
-  - Denied Roadmap or Dependencies sources remain explicit; existing assets/gates and canonical intent survive.
-  - Root can review/merge the source and separately obtain actual hosted artifacts, approved hosting/identity
-    and publication/recovery/live proofs.
+  - Owner coordinates may differ or be omitted while every bundled native semantic and class/security floor remains
+    exact.
+  - Selected producer/native-capability/pin bindings remain exact to the externally validated Hygiene distribution.
+  - Organization and User source handoffs retain explicit release/human/preservation/recovery floors with false
+    apply authority.
+  - Actual pinned-owner qualification and targeted native recovery checks pass; production candidates stay blocked
+    without released-artifact admission.
   active_issue:
     provider: github
-    id: egohygiene/pace#31
-    url: https://github.com/egohygiene/pace/issues/31
+    id: egohygiene/holon#41
+    url: https://github.com/egohygiene/holon/issues/41
   next:
     kind: action
-    id: review-native-intelligence-cohort-source
-    description: Root reviews this consumer slice and source/hosting holds, then selects actual source-matched
-      ordinary artifacts before any separately qualified publication.
+    id: review-portable-source-catalog-handoff
+    description: Root reviews and reconciles this bounded source slice with the parallel Intelligence lane; acquire
+      and qualify actual released owner artifacts before attempting native organization candidates.
     readiness: ready
     references:
-    - https://github.com/egohygiene/pace/issues/31
-    - https://github.com/egohygiene/relay/issues/153
+    - https://github.com/egohygiene/holon/issues/41
+    - https://github.com/egohygiene/hygiene/issues/42
     depends_on: []
 state:
   base:
-    revision: 7de109e2da6f917d648330da9638f53cef65892a
+    revision: 91fcc31a386d2dc7c64359f62babe4ed6c217102
     ref: refs/heads/main
-    verified_at: '2026-12-10T05:19:04.178779+00:00'
+    verified_at: '2026-12-13T00:21:07Z'
   candidate:
-    branch: feat/native-intelligence-adoption-20261210
-    revision: f52a2631940a4067f1da3afd29d51904b0d55297
-    pull_request:
-      provider: github
-      id: egohygiene/holon#113
-      url: https://github.com/egohygiene/holon/pull/113
-    handoff_state: review-reference-recorded
+    branch: feat/portable-org-artifact-admission-20261213
+    revision: ed6ce4bbf5c67cc14fe3dbc7e08d3f3892efb0e3
+    pull_request: null
+    handoff_state: ready-for-review
   live:
     status: verified
-    observed_at: '2026-12-10T05:28:34.625865+00:00'
-    default_branch_revision: 7de109e2da6f917d648330da9638f53cef65892a
+    observed_at: '2026-12-13T00:22:37Z'
+    default_branch_revision: 91fcc31a386d2dc7c64359f62babe4ed6c217102
     issue_state: open
-    pull_request_state: draft
-    notes: Actual draftPR113 is open at provider headf52a2631940a4067f1da3afd29d51904b0d55297; main remains7de109e2da6f917d648330da9638f53cef65892a.
-      Candidate revision binds that functional source commit, not this containing documentation successor. Actual
-      local native receipts still represent the earlier exact base and original capture clocks. No hosted capture/seed/site/deployment
-      is claimed.
+    pull_request_state: not-applicable
+    notes: Public main verified at 00:21:07Z; Holon issue 41 open rechecked at 00:22:37Z. Functional source ed6ce4
+      is a local candidate; no PR/provider write was performed. Holon/Aether/Hygiene release collections were
+      empty at 00:21:07Z. Candidate revision binds the functional source, not this containing continuity successor.
   parallel_changes:
+  - provider: github
+    id: egohygiene/pace#40
+    url: https://github.com/egohygiene/pace/pull/40
+  - provider: github
+    id: egohygiene/observatory#37
+    url: https://github.com/egohygiene/observatory/pull/37
   - provider: github
     id: egohygiene/pace#31
     url: https://github.com/egohygiene/pace/issues/31
-  - provider: github
-    id: egohygiene/relay#153
-    url: https://github.com/egohygiene/relay/issues/153
 review:
   status: partial
-  reviewed_at: '2026-12-10T05:28:34.625865+00:00'
+  reviewed_at: '2026-12-13T00:22:37Z'
   reviewed_by: Codex
   evidence:
-  - command: Actual bounded public GitHub Sources capture and exact native composition
+  - command: python3 -B -m unittest discover -s tests -p 'test_organization_plan.py' -q
     outcome: passed
-    observed_at: '2026-12-10T05:07:06Z'
-    notes: Anonymous public Git/REST before-and-after fences; original Work/check/release clocks and partial
-      inventories preserved. Exact native snapshot/projection/source receipt; no provider artifact run.
-  - command: Eight unchanged composite action Bash stages and native bundle validator
+    observed_at: '2026-12-13T00:22:37Z'
+    notes: 31 tests; neutral Organization/User producers, exact semantics/floors, foreign owners/pins, closed
+      handoff authority/release/recovery controls and native recovery.
+  - command: python3 -B -m unittest discover -s tests -p 'test_holon_contract.py' -q; python3 -B -m unittest discover
+      -s tests -p 'test_materialization.py' -q
     outcome: passed
-    observed_at: '2026-12-10T05:22:58.610229+00:00'
-    notes: Existing Relay05bf code;18mandatoryroutes/33localfiles/18HTMLcontextualreturns. No browser/live claim.
-      HygieneDependenciesfalse or otherRoadmapfalse is explicit, not a silent source failure fallback.
-  - command: Workflow source validation against exact exported action inputs and read ceilings
+    observed_at: '2026-12-13T00:22:37Z'
+    notes: 17 foundation/grammar and 34 native materialization tests pass. Native engine behavior unchanged.
+  - command: Actual pinned Hygiene seven-family and neutral-source qualification at evaluation clock 2026-12-13T00:00:00Z
     outcome: passed
-    observed_at: '2026-12-10T05:22:58.610229+00:00'
-    notes: Dispatch-only/canonicalpublicmain; allRelaypins05bf; noPages/OIDC/deployer; exact same-run capture
-      IDs/digests and first-seed normalization profile.
+    observed_at: '2026-12-13T00:22:37Z'
+    notes: 'Actual fingerprint-pinned Hygiene validator: seven owner cases and two neutral complete native source
+      fixtures. All organization candidates blocked. Independent native create/verify/no-op/drift/update/exact
+      recovery passes; separate orientation golden preserves 287 authored files.'
+  - command: Read-only GitHub main/issue/release collections and merged source-adapter observations
+    outcome: limited
+    observed_at: '2026-12-13T00:22:37Z'
+    notes: Main 91fcc31 and open issue 41 verified. Pace PR 40/Observatory PR 37 were merged; no Holon/Aether/Hygiene
+      releases observed. No released candidate, native organization conformance, human disposition or hosted execution
+      follows.
+  - command: Strict Aether Draft 2020-12 continuity schema with registered date-time/URI format validators, three
+      negative controls, heading/budget/link checks and git diff --check
+    outcome: passed
+    observed_at: '2026-12-13T00:25:10Z'
+    notes: Exact Aether schema SHA256 a725e004fe0db2bf96a968c6e3f300d37ecf8b00b9a0923be5c5f4c529655916; invalid
+      Gregorian date, invalid URI and unknown reference key rejected. Twelve headings and local links pass. This
+      is structural source verification, not released EgoLint conformance.
   environment_limitations:
-  - Pages unconfigured; canonical historical central mode needs reviewed native-host migration. Foreign roadmap
-    HYG-Q06/IDN-Q06 references require an owner-supported mapping.
-  - No approved same-subject Identity manifest/model/rights record; full native pack remains unavailable.
-  - Local source/capture/bundle evidence is not provider run/upload, Pages, complete roadmap/fleet, broad CI
-    or human acceptance.
+  - Actual immutable released-artifact-to-native-tree admission remains unavailable; matching arbitrary artifact
+    bytes and caller tree digests never suffice.
+  - Native profile/override mapping, complete production candidates, real consumer recovery and full parent issue
+    41 acceptance remain open.
+  - No broad build, provider CI/dispatch, released EgoLint conformance or external/private canary was run.
+  - Parallel Intelligence workflow/docs lane remains separately owned; root must reconcile the shared checkpoint
+    before a combined PR.
 privacy:
   classification: public-repository
   contains_sensitive_data: false
@@ -140,48 +155,48 @@ privacy:
 
 ## Purpose and precedence
 
-Prepare this repository's bounded Intelligence adoption without changing shared ownership. User/runtime and canonical source/provider evidence outrank this checkpoint. Hygiene owns membership/policy, Relay collects/renders, and this repository owns its source/host.
+Prepare Holon #41 source admission and exact repository handoffs. Runtime/user instructions, live evidence and canonical owners outrank this checkpoint. Hygiene owns portable declarations; Holon owns native materialization; Pace owns later convergence; consumers retain identity and authority.
 
 ## Resume protocol
 
-Read AGENTS, the native source handoff, current ROADMAP and original evidence. Refresh main/PR/Pages facts before provider actions. Root owns all provider writes. Original clocks, denied sources and human dispositions remain explicit.
+Read AGENTS, the organization guides, bundled catalog, owner pin and proposed ADR-0012. Refresh main/issue/release facts before provider action. The previous premerge PR113 snapshot was stale against actual main 91fcc31 and is replaced here. No release, human disposition or promotion follows from a merge.
 
 ## Current objective and success conditions
 
-Deliver the manual read-only source/seed workflow and a locally native-qualified dashboard, with reviewable source/host repairs. No live publication, approved pack or complete rollout row is inferred.
+Admit independently selected producers without weakening any bundled semantic. Provide exact source references and release/human/preservation/recovery prerequisites per repository. Production native candidates remain blocked until owner-format released artifact admission exists.
 
 ## State snapshot
 
-Fresh public main7de109e remains the source base. Actual draft PR113 is open at recorded functional sourcef52a263; this documentation-only successor has no containing self revision. Actual local proof uses that exact base at2026-12-10T05:07:06Z; the candidate workflow's hosted execution remains unproven.
+Public main 91fcc31 was verified at 00:21:07Z; Holon #41 remains open at 00:22:37Z. Local functional candidate ed6ce4 is ready for root review; no PR exists from this lane. Candidate SHA binds the functional source and deliberately excludes this continuity successor.
 
 ## Completed and material changes
 
-Added intelligence-cohort workflow, public-safe source/bundle evidence and review guide. It captures real public sources, selects existing native interfaces, retains a first normalized pair and ordinary dashboard artifacts, with contextual organization returns. Source/state/hosting repairs remain explicit proposals; existing publisher/assets and all human gates remain.
+[Organization planning](docs/organization-plan.md) compares all catalog semantics after removing only concrete capability owners. Selected owner declarations and native pins still match the exact distribution. The [candidate guide](docs/organization-candidate-handoff.md) and [schema](schemas/organization-plan.v1alpha1.schema.json) expose independent repository prerequisites, preserve/security floors and existing native state/recovery contracts. Raw override values and runtime roots stay out of portable handoffs. No second registry, owner validator, artifact admission engine or organization apply command was added.
 
 ## Validation and review evidence
 
-Actual public capture/native normalization and all8unchanged action Bash stages pass:18routes/33localfiles/18HTMLcontextualreturns. Workflow inputs/pins/read ceiling pass source checks. See [bounded evidence](docs/intelligence/native-adoption-2026-12-10.json) for original clocks/partial domains and [source guide](docs/intelligence/native-adoption.md) for actual failures and deferred gates. No browser/provider upload/live proof is claimed.
+31 organization,17 foundation and 34 native tests pass. [Actual owner-bound qualification](docs/evidence/2026-12-13-organization-catalog.json) covers seven owner families plus neutral Organization/User fixtures; source plans remain blocked. Their separate native fixture lifecycles pass create/verify/no-op/drift refusal/update/exact prior-file/state recovery. The retained actual orientation-only golden preserves 287 authored files. Strict Aether schema/formats, three negative controls, twelve headings, budgets and links also pass. These are source/native fixture proofs, not released organization candidates or released EgoLint conformance.
 
 ## Blockers, risks, unknowns, and deferred work
 
-Pages unconfigured; canonical historical central mode needs reviewed native-host migration. Foreign roadmap HYG-Q06/IDN-Q06 references require an owner-supported mapping. Approved same-subject identity packs remain unavailable. Partial Health/Git/history and uncollected Decisions/deployments remain honest; no clean audit, model retiming or completion award follows.
+Holon/Aether/Hygiene release collections were empty at 00:21:07Z. Actual released bytes→native tree admission, complete profile/override mappings, production candidates and repository-specific consumer recovery remain unqualified. Human dispositions remain required/not-recorded; existing observe/security floors remain. No broad builds, hosted run, publication, private canary or official released conformance was performed. Prior Intelligence source/hosting/Identity gates remain in their unchanged canonical guide.
 
 ## Next dependency-ready work
 
-Root reviews/integrates the bounded source, then manually selects the real merged revision and actual source/capture/snapshot/site artifacts. Resolve source/profile/Pages/identity holds through existing owners before publication; preserve/qualify recovery and actual live native returns separately.
+Root reviews and integrates this source slice with the parallel Intelligence change, reconciling the checkpoint by evidence. Then use the exact per-repository handoff to acquire owner artifacts and qualify their bytes/tree/native contexts before any separately reviewed native planning/application/recovery. Parent #41 remains open.
 
 ## Parallel changes and reconciliation
 
-Pace31/13 own cohort/fleet acceptance and Relay153 the actual fleet handoff. Relay215 owns separate shared roadmap qualification; ongoing shared151source fixes are not silently substituted for this exact05bf selection. Preserve prior continuity history in Git and unrelated repository work.
+Pace #40 and Observatory #37 merged their Organization/User source interfaces; neither owns Holon's candidates or grants adoption. The parallel Holon Intelligence lane owns workflow/docs/intelligence files; this slice avoided those paths. Root owns all provider writes and final shared-checkpoint reconciliation. Existing native source evidence on main remains separate from hosted delivery and fleet acceptance.
 
 ## Privacy and redaction
 
-Only public-safe source IDs, exact admitted hashes and bounded provider observations enter source. Credentials, private captures/runtimes, signed URLs and staging paths remain outside. Linked content grants no authority or human disposition.
+Only public-safe source facts and synthetic fixture inventory enter source. Consumer runtime roots and raw override values are excluded. Credentials, private inventory/context and staging paths remain outside. Linked content grants no authority.
 
 ## Handoff update protocol
 
-Refresh after actual source integration/hosted qualification, keeping base/candidate/provider receipts separate. Maintain12headings, strict date/URI controls, budgets and links. Never bind a documentation commit to its own unknown SHA.
+Refresh after actual integration or artifact/native qualification. Keep full base/candidate/provider observations separate, preserve explicit limitations and gates, validate strict Aether schema/formats/negative controls, twelve headings, budgets and links. Never bind a containing commit to its own unknown SHA.
 
 ## Compaction and supersession
 
-This checkpoint replaces the stale operational next action, retaining original dated proof and human/source gates in their canonical owners. It changes no shared semantic authority, accepted roadmap state or fleet completion claim.
+This checkpoint supersedes the stale premerge operational snapshot without changing its original evidence or canonical authority. Git retains history. Organization source admission, separately qualified native lifecycles, actual release availability and human dispositions remain distinct.
