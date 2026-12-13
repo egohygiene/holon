@@ -50,7 +50,7 @@ jobs:
           submodules: false
       - name: Capture bounded public Work, Health and Releases
         id: sources
-        uses: egohygiene/relay/actions/repository-intelligence-github-sources@05bf31cc932213143fbaa8ba000c78832e8c479d
+        uses: egohygiene/relay/actions/repository-intelligence-github-sources@936927924b2288b39e9fca9a6c9e9068775e02bb
         with:
           github-token: "${{ github.token }}"
           include-titles: "true"
@@ -65,7 +65,7 @@ jobs:
           retention-days: 7
       - name: Build through the pinned native source plan
         id: native
-        uses: egohygiene/relay/actions/repository-intelligence@05bf31cc932213143fbaa8ba000c78832e8c479d
+        uses: egohygiene/relay/actions/repository-intelligence@936927924b2288b39e9fca9a6c9e9068775e02bb
         with:
           repository: "${{ github.repository }}"
           source-commit: "${{ github.sha }}"
@@ -84,7 +84,7 @@ jobs:
           require-full-history: "true"
       - name: Retain the original normalized snapshot and projection as a first seed
         id: seed
-        uses: egohygiene/relay/actions/repository-intelligence-compare-artifact@05bf31cc932213143fbaa8ba000c78832e8c479d
+        uses: egohygiene/relay/actions/repository-intelligence-compare-artifact@936927924b2288b39e9fca9a6c9e9068775e02bb
         with:
           source-directory: "${{ github.workspace }}/.cache/repository-intelligence/sources"
           intelligence-directory: .cache/native-intelligence/site/intelligence
