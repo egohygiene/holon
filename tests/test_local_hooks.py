@@ -96,6 +96,38 @@ class LocalHooksTests(unittest.TestCase):
         for event in EVENTS:
             self.assertFalse((self.hooks / event).exists())
 
+    def test_failed_install_restores_prior_exclude_bytes_or_absence(self):
+        (self.repo / ".gitignore").write_text("!lefthook-local.json\n")
+        exclude = self.repo / ".git/info/exclude"
+        for prior in (b"mine.tmp\r\nlast.line", b"", None):
+            with self.subTest(prior=prior):
+                exclude.unlink(missing_ok=True)
+                if prior is not None:
+                    exclude.write_bytes(prior)
+                self.assertIn("ignore precedence", self.manage("install", ok=False))
+                self.assertEqual(exclude.read_bytes() if exclude.exists() else None, prior)
+                for event in EVENTS:
+                    self.assertFalse((self.hooks / event).exists())
+
+    def test_failed_install_preserves_concurrent_edits(self):
+        wrapper = self.bin / "git"
+        wrapper.unlink()
+        self.env["REAL_GIT"] = shutil.which("git")
+        wrapper.write_text(
+            '#!/bin/sh\n'
+            'if [ "$1" = check-ignore ]; then\n'
+            '  printf "another edit\\n" >> .git/info/exclude\n'
+            '  printf "another edit\\n" > .git/hooks/pre-commit\n'
+            '  exit 1\n'
+            'fi\n'
+            'exec "$REAL_GIT" "$@"\n'
+        )
+        wrapper.chmod(0o755)
+        self.manage("install", ok=False)
+        self.assertTrue((self.repo / ".git/info/exclude").read_text().endswith("another edit\n"))
+        self.assertEqual((self.hooks / "pre-commit").read_text(), "another edit\n")
+        self.assertFalse((self.hooks / "commit-msg").exists())
+
     def test_runner_absence_wrong_pin_and_invalid_config_leave_hooks_untouched(self):
         self.env["PIN"] = "2.3.4"
         self.assertIn("2.3.3", self.manage("install", ok=False))

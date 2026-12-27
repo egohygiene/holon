@@ -31,7 +31,9 @@ require a manual decision. Run lifecycle changes with Git idle.
 The installer appends developer-only ignore patterns to `.git/info/exclude`
 without changing `.gitignore`. After installation verify
 `git check-ignore -v lefthook-local.json` before writing an override.
-Tracked overrides are rejected. These ignores intentionally survive uninstall
+Tracked overrides are rejected. A failed installation restores the previous
+exclude bytes or absence if its write is still intact. Concurrent edits are
+preserved for manual reconciliation. The ignores intentionally survive uninstall
 to avoid accidentally staging personal files. Remove the marked four-line
 pattern block manually only after checking for remaining overrides.
 
@@ -144,7 +146,7 @@ python3 -B tests/test_local_hooks.py -v
 HOLON_HOOKS_POLYGLOT=1 python3 -B tests/test_local_hooks.py -v
 ```
 
-On 2026-12-27 all ten tests passed on Linux x86-64 with Git 2.52.0,
+On 2026-12-27 all twelve tests passed on Linux x86-64 with Git 2.52.0,
 Python 3.12.14, Task 3.54.0 and Lefthook 2.3.3. A disposable mixed repository
 ran real Node 24.19.0 syntax checks, rustfmt 1.9.0, Dart 3.12.2 formatting
 from Flutter 3.44.2, Python AST and JSON checks, and shell syntax checks.
@@ -153,7 +155,7 @@ staging without a language project. A bad overlay input failed. A bare local
 remote accepted a clean push and rejected an intentionally bypassed bad tip.
 
 A network-isolated Linux Bubblewrap run with a read-only source, disposable
-temporary root, Git 2.47.3 and Python 3.13.5 passed nine tests. It omitted the
+temporary root, Git 2.47.3 and Python 3.13.5 passed eleven tests. It omitted the
 optional native toolchains. Native macOS, VS Code or GUI commits, and the
 full Dev Container lifecycle remain unverified. Docker could not create a
 container due to storage pressure. Before a default rollout, repeat the suite

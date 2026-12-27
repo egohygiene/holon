@@ -99,17 +99,43 @@ def checkout() -> Path:
     return root
 
 
+def verify_excludes() -> None:
+    for path in (pattern.replace("*", "json") for pattern in LOCAL):
+        if subprocess.run(["git", "check-ignore", "-q", "--", path]).returncode:
+            raise ValueError(f"Check Git ignore precedence for {path} before installing.")
+
+
 def exclude_overrides(gitdir: Path) -> None:
     exclude = gitdir / "info/exclude"
     if exclude.is_symlink() or (exclude.exists() and (
             not exclude.is_file() or exclude.stat().st_nlink != 1)):
         raise ValueError("Refusing to edit an indirect Git exclude file.")
-    if not exclude.exists() or IGNORE not in exclude.read_bytes():
-        with exclude.open("ab") as stream:
-            stream.write(IGNORE)
-    for path in (pattern.replace("*", "json") for pattern in LOCAL):
-        if subprocess.run(["git", "check-ignore", "-q", "--", path]).returncode:
-            raise ValueError(f"Check Git ignore precedence for {path} before installing.")
+    exists = exclude.exists()
+    prior = exclude.read_bytes() if exists else b""
+    if IGNORE in prior:
+        verify_excludes()
+        return
+    # Keep the original descriptor for recovery. A replacement file or a
+    # concurrent edit belongs to the caller, even if installation fails.
+    with exclude.open("r+b" if exists else "x+b", buffering=0) as stream:
+        if stream.read() != prior:
+            raise ValueError("Git excludes changed before installation. Retry when idle.")
+        written = 0
+        try:
+            written = stream.write(IGNORE)
+            if written != len(IGNORE):
+                raise OSError("Incomplete write to Git excludes.")
+            verify_excludes()
+        except (ValueError, OSError):
+            stream.seek(0)
+            stat = os.fstat(stream.fileno())
+            if (stat.st_nlink == 1 and os.path.samestat(stat, exclude.lstat())
+                    and stream.read() == prior + IGNORE[:written]):
+                if exists:
+                    stream.truncate(len(prior))
+                else:
+                    exclude.unlink()
+            raise
 
 
 def manage(install: bool) -> None:
@@ -132,13 +158,15 @@ def manage(install: bool) -> None:
     try:
         for path in missing:
             with path.open("xb") as target:
-                created.append(path)
+                created.append((path, os.fstat(target.fileno())))
                 target.write(hooks[path])
             path.chmod(0o755)
         exclude_overrides(gitdir)
     except (OSError, ValueError):
-        for path in created:
-            path.unlink(missing_ok=True)
+        for path, original in created:
+            if (path.is_file() and os.path.samestat(original, path.lstat())
+                    and path.read_bytes() == hooks[path]):
+                path.unlink()
         raise
 
 
