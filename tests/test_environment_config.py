@@ -87,6 +87,36 @@ class EnvironmentConfigTests(unittest.TestCase):
             self.run_tool(["node", "--input-type=module", "-e", script],
                           ok=validate.is_valid(record), INPUT=json.dumps(record))
 
+    def test_service_anchors_match_absolute_end_in_schema_and_node(self):
+        from jsonschema import Draft202012Validator
+
+        schema = json.loads((FILES / PROFILE / "schema.v1.json").read_text())
+        validate = Draft202012Validator(schema)
+        valid = {"SERVER_TOKEN": self.canary, "APP_LOCAL_PORT": "8080",
+                 "RUNTIME_INSTANCE": "worker-1", "PROVIDER_REGION": "us-east-1"}
+        self.assertTrue(validate.is_valid(valid))
+        self.run_tool(CHECK + ["service"], **valid)
+        # Python's $ can match before a final LF. Test rejection independently
+        # in both consumers so two permissive validators cannot pass by agreement.
+        for name, value in valid.items():
+            for suffix in ["\n", "\r\n", "\u2028"]:
+                with self.subTest(name=name, suffix=repr(suffix)):
+                    record = {**valid, name: value + suffix}
+                    self.assertFalse(validate.is_valid(record))
+                    self.run_tool(CHECK + ["service"], ok=False, **record)
+
+    def test_rejected_combinations_do_not_echo_unknown_names_or_values(self):
+        for scope, declared in [
+            ("client", {"VITE_SITE_STAGE": "preview"}),
+            ("service", {"SERVER_TOKEN": self.canary}),
+            ("test", {"TEST_FIXTURE": "synthetic"}),
+        ]:
+            with self.subTest(scope=scope):
+                self.run_tool(CHECK + [scope], ok=False, **declared,
+                              **{"APP_" + self.canary: self.canary})
+                self.run_tool(CHECK + [scope], ok=False, **declared,
+                              DOTENV_PRIVATE_KEY=self.canary, VITE_SECRET=self.canary)
+
     def test_git_index_blocks_tracked_files_and_staged_plaintext(self):
         self.run_tool(CHECK + ["index"])
         for filename, data in [

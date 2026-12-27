@@ -13,22 +13,22 @@
     "APP_LOCAL_PORT": {
       "description": "Optional non-secret local configuration",
       "type": "string",
-      "pattern": "^[1-9][0-9]{0,3}$"
+      "pattern": "^[1-9][0-9]{0,3}(?![\\s\\S])"
     },
     "SERVER_TOKEN": {
       "description": "Runtime secret from a secret store",
       "type": "string",
-      "pattern": "^[A-Za-z0-9._~-]{16,512}$"
+      "pattern": "^[A-Za-z0-9._~-]{16,512}(?![\\s\\S])"
     },
     "RUNTIME_INSTANCE": {
       "description": "Generated runtime binding",
       "type": "string",
-      "pattern": "^[a-z][a-z0-9-]{0,62}$"
+      "pattern": "^[a-z][a-z0-9-]{0,62}(?![\\s\\S])"
     },
     "PROVIDER_REGION": {
       "description": "Deployment-provider binding",
       "type": "string",
-      "pattern": "^[a-z]{2,10}-[a-z]{2,18}-[1-9]$"
+      "pattern": "^[a-z]{2,10}-[a-z]{2,18}-[1-9](?![\\s\\S])"
     },
     "TEST_FIXTURE": {
       "description": "Synthetic test data only",
