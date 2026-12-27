@@ -1,0 +1,31 @@
+{
+  "min_version": "2.3.3",
+  "extends": [".config/holon/hooks/project.json"],
+  "pre-commit": {
+    "jobs": [
+      {
+        "name": "staged-whitespace",
+        "run": "git diff --cached --check --no-ext-diff --no-textconv -- >/dev/null",
+        "fail_text": "Reproduce locally with git diff --cached --check and stage the correction."
+      }
+    ]
+  },
+  "commit-msg": {
+    "jobs": [
+      {
+        "name": "message-file",
+        "run": "test -s \"$HOLON_COMMIT_MSG\"",
+        "fail_text": "Supply a message with git commit -m or check the pending message file."
+      }
+    ]
+  },
+  "pre-push": {
+    "jobs": [
+      {
+        "name": "tip-whitespace",
+        "run": "git diff-tree --root --check -r --no-ext-diff --no-textconv HEAD -- >/dev/null",
+        "fail_text": "Reproduce locally with git diff-tree --root --check -r HEAD."
+      }
+    ]
+  }
+}
