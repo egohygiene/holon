@@ -98,7 +98,10 @@ The trial uses Holon's Node 24.15+ floor, React 19.2.8 and Vite 8.4.6.
 Publication dates from npm metadata indicate recent activity, with no
 maintenance guarantee. Keep the [trial lock](../experiments/presentation/trial-lock.yaml)
 isolated and review integrity, platform-specific binaries and licenses. The
-runner disables install scripts. Vite plugins still execute during the build.
+runner disables install scripts and uses a disposable home for dependencies
+and browser checks. Registry proxy and certificate settings are passed only
+to install and audit. Vite plugins still execute during the build. Use an
+unprivileged account without access to sensitive files.
 No remote agent, MCP installation, paid service or repository credential is
 needed. Agents should use the consumer's wrapper API and approved tokens.
 

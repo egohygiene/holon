@@ -4,11 +4,12 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from experiments.presentation.qualify import CLASSES, HERE, PINS, switch, write_overlay
+from experiments.presentation.qualify import CLASSES, HERE, PINS, switch, trial_env, write_overlay
 from check_react_vite_fixture import SOURCE, materialize_example, write_aether_fixture
 from holon_contract import load_json
 from materialization import verify_target
@@ -58,6 +59,16 @@ class PresentationExperimentTests(unittest.TestCase):
                 restored = {p.relative_to(self.site): p.read_bytes() for p in self.site.rglob("*")
                             if p.is_file() and p != note and ".holon" not in p.relative_to(self.site).parts}
                 self.assertEqual(restored, original)
+
+    def test_runner_keeps_credentials_and_unrequested_preloads_out_of_builds(self):
+        with patch.dict("os.environ", {"PATH": "/bin", "NODE_OPTIONS": "private",
+                                      "NPM_TOKEN": "private", "VITE_PUBLIC_VALUE": "private",
+                                      "HTTPS_PROXY": "http://localhost:1234"}, clear=True):
+            for registry in (False, True):
+                env = trial_env(self.home, registry=registry)
+                self.assertEqual(env["HOME"], str(self.home))
+                self.assertEqual("HTTPS_PROXY" in env, registry)
+                self.assertNotIn("private", env.values())
 
     def test_measured_inputs_and_results_match_the_trial(self):
         evidence = load_json(HERE / "results-linux-x64.json")

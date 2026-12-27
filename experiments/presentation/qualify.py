@@ -99,9 +99,24 @@ def switch(site, aether, overlay):
     require(set(repeated["summary"]) == {"noop"}, "render was not idempotent")
 
 
+def trial_env(home, *, registry=False):
+    """Keep user npm configuration, preload options and deployment bindings out of the trial."""
+    env = {"PATH": os.environ["PATH"], "CI": "true", "LANG": "C.UTF-8", "NO_COLOR": "1",
+           "HOME": str(home), "TMPDIR": str(home), "PNPM_HOME": str(home / "pnpm"),
+           "XDG_CACHE_HOME": str(home / "cache")}
+    if registry:
+        for key in ("HTTPS_PROXY", "https_proxy", "HTTP_PROXY", "http_proxy", "NO_PROXY",
+                    "no_proxy", "NODE_EXTRA_CA_CERTS", "SSL_CERT_FILE"):
+            if key in os.environ:
+                env[key] = os.environ[key]
+    return env
+
+
 def run(site, *args, warnings=None):
     start = time.monotonic()
+    env = trial_env(site.parent, registry=args[0] == "install")
     result = subprocess.run(["pnpm", *args], cwd=site, check=False, timeout=180,
+                            stdin=subprocess.DEVNULL, env=env,
                             stderr=subprocess.PIPE if warnings is not None else None, text=True)
     if result.stderr:
         print(result.stderr, end="", file=sys.stderr)
@@ -160,6 +175,7 @@ def trial(home, browser, audit=False):
             lab_bytes = install(site)
             if audit:
                 report = subprocess.run(["pnpm", "audit", "--json"], cwd=site,
+                                        env=trial_env(home, registry=True), stdin=subprocess.DEVNULL,
                                         capture_output=True, text=True, timeout=120)
                 advisory_counts = json.loads(report.stdout)["metadata"]["vulnerabilities"]
                 report.check_returncode()
@@ -180,7 +196,8 @@ def trial(home, browser, audit=False):
         "blueprint_source_sha256": tree_digest(ROOT / SOURCE),
         "python": platform.python_version(), "playwright": version("playwright"),
         "pnpm_audit": advisory_counts,
-        "tools": {name: subprocess.check_output([name, "--version"], cwd=site, text=True).strip()
+        "tools": {name: subprocess.check_output([name, "--version"], cwd=site,
+                                                env=trial_env(home), text=True).strip()
                   for name in ("node", "pnpm")},
         "chromium": browser.version, "platform": [platform.system(), platform.machine()],
         "packages": PINS, "lab_lock_sha256": hashlib.sha256((HERE / "trial-lock.yaml").read_bytes()).hexdigest(),
@@ -197,9 +214,9 @@ def main():
     parser.add_argument("--audit", action="store_true", help="query the registry for lab advisories")
     parser.add_argument("--chromium", default=shutil.which("chromium"))
     args = parser.parse_args()
-    os.environ["CI"] = "true"
     with tempfile.TemporaryDirectory() as directory, sync_playwright() as playwright:
-        browser = playwright.chromium.launch(executable_path=args.chromium)
+        browser = playwright.chromium.launch(executable_path=args.chromium,
+                                             env=trial_env(Path(directory)))
         try:
             result = trial(Path(directory), browser, audit=args.audit)
         finally:
