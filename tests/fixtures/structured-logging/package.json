@@ -1,0 +1,14 @@
+{
+  "name": "holon-structured-logging-fixtures",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.5",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "typescript": "7.0.2",
+    "vite": "8.4.6"
+  }
+}

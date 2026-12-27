@@ -1,0 +1,23 @@
+{
+  "subject": "egohygiene/holon",
+  "source_revision": "3f7b3c42bd829aebc96b8f94eee84464954a644e",
+  "observed_at": "2026-12-27T22:27:39Z",
+  "platform": "linux-x86_64",
+  "command": "python3 tools/check_site_suite_fixtures.py",
+  "scope": "Clean generic and LaunchKit materialization, two checks with retained renderer caches, authored formatting negative control and local previews",
+  "outcome": "passed",
+  "verified_snapshots": {
+    "generic": {
+      "dist_tree_sha256": "b7243b84bdf18d84e0d63ac194065251f5000bddd1fac58435b8818225a9782c",
+      "landing": "react-vite",
+      "managed_files": 41,
+      "zensical_tree_sha256": "8604cc3d032a1e4feb62259211e64c58d17794464afefb30bbca236a09fc6c47"
+    },
+    "launchkit": {
+      "dist_tree_sha256": "c238b10e5fdb3d55c9b9d8a3435a86c1bf54fac2cb18b7fe385bb70c394f625e",
+      "landing": "launchkit",
+      "managed_files": 54,
+      "zensical_tree_sha256": "8ec12dc66266cbe3607f5603ecf47d5fa18b8cc815650082bdc5f51bb8d3137f"
+    }
+  }
+}

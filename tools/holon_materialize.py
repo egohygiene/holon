@@ -25,6 +25,7 @@ from materialization import (
     verify_continuity_target,
     verify_target,
 )
+from materialization.developer_profiles import PROFILES, bundled_profiles
 from materialization.common import (
     atomic_write,
     canonical_bytes,
@@ -89,6 +90,12 @@ def resolve_foundation_manifest(catalog_path: Path, manifest_path: Path) -> dict
     if errors:
         raise MaterializationError("foundation manifest is invalid: " + "; ".join(errors))
     assert resolved is not None
+    selected = set(PROFILES).intersection(resolved["capabilities"])
+    if selected:
+        bundled = bundled_profiles()
+        for name in sorted(selected):
+            if catalog["capabilities"][name] != bundled[name]:
+                raise MaterializationError(f"developer profile {name} differs from the bundled contract")
     return resolved
 
 

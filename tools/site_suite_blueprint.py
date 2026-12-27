@@ -249,7 +249,7 @@ def validate_blueprints(project: Path = ROOT) -> list[str]:
     if set(capability.get("requires", [])) != {"architecture-context", "egolint-quality"}:
         errors.append("docs-zensical must compose architecture context and Egolint/Relay quality")
 
-    if suite.get("schema") != "holon.site-suite-profile/v1" or suite.get("version") != "1.0.0":
+    if suite.get("schema") != "holon.site-suite-profile/v1" or suite.get("version") != "1.0.1":
         errors.append("site-suite profile schema/version is invalid")
     if suite.get("status") != "active" or suite.get("files") != inventory(project, SUITE_FILES):
         errors.append("site-suite overlay status or inventory is invalid")

@@ -1,0 +1,19 @@
+version: '3'
+
+tasks:
+  client:
+    desc: Check the public build environment.
+    cmds:
+      - node check.mjs client
+  service:
+    desc: Check service bindings without printing values.
+    cmds:
+      - node check.mjs service
+  test:
+    desc: Check synthetic test inputs.
+    cmds:
+      - node check.mjs test
+  index:
+    desc: Check tracked and staged inputs.
+    cmds:
+      - node check.mjs index

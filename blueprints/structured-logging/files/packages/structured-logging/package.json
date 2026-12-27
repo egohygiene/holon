@@ -1,0 +1,29 @@
+{
+  "name": "@local/structured-logging",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=24.15.0"
+  },
+  "imports": {
+    "#server-pino": {
+      "browser": null,
+      "node": "pino"
+    }
+  },
+  "exports": {
+    "./browser": "./browser.ts",
+    "./node": {
+      "browser": null,
+      "node": "./node.ts"
+    },
+    "./core": "./core.ts"
+  },
+  "dependencies": {
+    "@loglayer/transport-pino": "3.3.0",
+    "loglayer": "9.4.0",
+    "pino": "10.4.0"
+  }
+}

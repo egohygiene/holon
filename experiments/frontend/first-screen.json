@@ -1,0 +1,359 @@
+{
+  "platform": [
+    "Linux",
+    "x86_64"
+  ],
+  "tools": {
+    "node": "v24.19.0",
+    "pnpm": "11.24.0",
+    "bun": "1.5.0",
+    "task": "3.54.0"
+  },
+  "chromium": "151.0.7922.173",
+  "baseline": {
+    "lock_sha256": "31a4509f26dc91a698953b780361f35fe0b3b3fd0414a1001a150d03e81453cf",
+    "dependencies": {
+      "@biomejs/biome": "2.5.9",
+      "@types/react": "19.2.18",
+      "@types/react-dom": "19.2.5",
+      "@vitejs/plugin-react": "6.1.1",
+      "dependency-cruiser": "18.2.0",
+      "oxlint": "1.79.0",
+      "oxlint-tsgolint": "7.0.2001",
+      "typescript": "7.0.2",
+      "vite": "8.2.2",
+      "vitest": "4.1.11"
+    },
+    "cold_install": {
+      "argv": [
+        "pnpm",
+        "install",
+        "--frozen-lockfile",
+        "--ignore-scripts"
+      ],
+      "exit": 0,
+      "ms": 4568.93,
+      "max_rss_kib": 629364
+    },
+    "cache_bytes": 237322969,
+    "installed_bytes": 196265435,
+    "restore_ms": 164.51,
+    "restored_install": {
+      "argv": [
+        "pnpm",
+        "install",
+        "--frozen-lockfile",
+        "--ignore-scripts",
+        "--offline"
+      ],
+      "exit": 0,
+      "ms": 811.27,
+      "max_rss_kib": 207756
+    },
+    "warm_install": {
+      "argv": [
+        "pnpm",
+        "install",
+        "--frozen-lockfile",
+        "--ignore-scripts"
+      ],
+      "exit": 0,
+      "ms": 460.23,
+      "max_rss_kib": 119344
+    },
+    "first": {
+      "startup_ms": 442.91,
+      "hmr_ms": 83.37,
+      "reload": false,
+      "assets": {
+        "index-Cydhw87B.css": {
+          "bytes": 3126,
+          "gzip": 1112,
+          "sha256": "1695e9b2524f90cfae7f5aa3b6f7578541b3bcc147db187a5d6edfcb0c8dd3ee"
+        },
+        "index-DtxsnPba.js": {
+          "bytes": 193474,
+          "gzip": 60249,
+          "sha256": "fb31b88d42184e91859a92373d3501c37dc57f9ce888d8525d1d58054fb7023d"
+        },
+        "index-DtxsnPba.js.map": {
+          "bytes": 849707,
+          "gzip": 166874,
+          "sha256": "13eb5653841fa1b729cdcfdb2ee97e9131bafe9c6188cb314366b72bda369e49"
+        }
+      }
+    },
+    "first_build": {
+      "argv": [
+        "pnpm",
+        "run",
+        "build"
+      ],
+      "exit": 0,
+      "ms": 1018.22,
+      "max_rss_kib": 201040
+    },
+    "repeat": {
+      "startup_ms": 340.15,
+      "hmr_ms": 82.11,
+      "reload": false,
+      "assets": {
+        "index-Cydhw87B.css": {
+          "bytes": 3126,
+          "gzip": 1112,
+          "sha256": "1695e9b2524f90cfae7f5aa3b6f7578541b3bcc147db187a5d6edfcb0c8dd3ee"
+        },
+        "index-DtxsnPba.js": {
+          "bytes": 193474,
+          "gzip": 60249,
+          "sha256": "fb31b88d42184e91859a92373d3501c37dc57f9ce888d8525d1d58054fb7023d"
+        },
+        "index-DtxsnPba.js.map": {
+          "bytes": 849707,
+          "gzip": 166874,
+          "sha256": "13eb5653841fa1b729cdcfdb2ee97e9131bafe9c6188cb314366b72bda369e49"
+        }
+      }
+    },
+    "repeat_build": {
+      "argv": [
+        "pnpm",
+        "run",
+        "build"
+      ],
+      "exit": 0,
+      "ms": 1011.87,
+      "max_rss_kib": 203140
+    },
+    "lint": {
+      "argv": [
+        "pnpm",
+        "run",
+        "lint"
+      ],
+      "exit": 0,
+      "ms": 1471.33,
+      "max_rss_kib": 119052
+    },
+    "typecheck": {
+      "argv": [
+        "pnpm",
+        "run",
+        "typecheck"
+      ],
+      "exit": 0,
+      "ms": 966.75,
+      "max_rss_kib": 119248
+    },
+    "test": {
+      "argv": [
+        "pnpm",
+        "run",
+        "test"
+      ],
+      "exit": 0,
+      "ms": 1197.1,
+      "max_rss_kib": 120848
+    },
+    "format": {
+      "argv": [
+        "node_modules/.bin/biome",
+        "format",
+        "src",
+        "scripts"
+      ],
+      "exit": 0,
+      "ms": 103.86,
+      "max_rss_kib": 32500
+    },
+    "worker": {
+      "argv": [
+        "pnpm",
+        "run",
+        "build"
+      ],
+      "exit": 0,
+      "ms": 1092.85,
+      "max_rss_kib": 263008
+    }
+  },
+  "candidate": {
+    "lock_sha256": "de0281183d478ab3243a55d01ee87c34671e9d14200062d24ecbd2ebe91f9871",
+    "dependencies": {
+      "@biomejs/biome": "2.5.9",
+      "@types/react": "19.2.18",
+      "@types/react-dom": "19.2.5",
+      "@vitejs/plugin-react": "6.4.0",
+      "dependency-cruiser": "18.2.0",
+      "oxlint": "1.99.0",
+      "oxlint-tsgolint": "7.1.2000",
+      "typescript": "7.0.2",
+      "vite": "8.4.6",
+      "vitest": "5.1.2",
+      "oxfmt": "0.84.0"
+    },
+    "cold_install": {
+      "argv": [
+        "pnpm",
+        "install",
+        "--frozen-lockfile",
+        "--ignore-scripts"
+      ],
+      "exit": 0,
+      "ms": 5154.35,
+      "max_rss_kib": 656988
+    },
+    "cache_bytes": 267967730,
+    "installed_bytes": 226174455,
+    "restore_ms": 225.85,
+    "restored_install": {
+      "argv": [
+        "pnpm",
+        "install",
+        "--frozen-lockfile",
+        "--ignore-scripts",
+        "--offline"
+      ],
+      "exit": 0,
+      "ms": 810.24,
+      "max_rss_kib": 208556
+    },
+    "warm_install": {
+      "argv": [
+        "pnpm",
+        "install",
+        "--frozen-lockfile",
+        "--ignore-scripts"
+      ],
+      "exit": 0,
+      "ms": 486.94,
+      "max_rss_kib": 119940
+    },
+    "first": {
+      "startup_ms": 665.36,
+      "hmr_ms": 84.63,
+      "reload": false,
+      "assets": {
+        "index-Cydhw87B.css": {
+          "bytes": 3126,
+          "gzip": 1112,
+          "sha256": "1695e9b2524f90cfae7f5aa3b6f7578541b3bcc147db187a5d6edfcb0c8dd3ee"
+        },
+        "index-pfLz6mDC.js": {
+          "bytes": 191999,
+          "gzip": 59790,
+          "sha256": "c8891313968abf6d66676b063c93b02f55ec13e760ecf93f2382781d7b7253e3"
+        },
+        "index-pfLz6mDC.js.map": {
+          "bytes": 914713,
+          "gzip": 203360,
+          "sha256": "b4995134ce0e8709b7611f3bb52c9840266f0594c9fe2933aec8624c2e452705"
+        }
+      }
+    },
+    "first_build": {
+      "argv": [
+        "pnpm",
+        "run",
+        "build"
+      ],
+      "exit": 0,
+      "ms": 1065.11,
+      "max_rss_kib": 162756
+    },
+    "repeat": {
+      "startup_ms": 323.17,
+      "hmr_ms": 80.92,
+      "reload": false,
+      "assets": {
+        "index-Cydhw87B.css": {
+          "bytes": 3126,
+          "gzip": 1112,
+          "sha256": "1695e9b2524f90cfae7f5aa3b6f7578541b3bcc147db187a5d6edfcb0c8dd3ee"
+        },
+        "index-pfLz6mDC.js": {
+          "bytes": 191999,
+          "gzip": 59790,
+          "sha256": "c8891313968abf6d66676b063c93b02f55ec13e760ecf93f2382781d7b7253e3"
+        },
+        "index-pfLz6mDC.js.map": {
+          "bytes": 914713,
+          "gzip": 203360,
+          "sha256": "b4995134ce0e8709b7611f3bb52c9840266f0594c9fe2933aec8624c2e452705"
+        }
+      }
+    },
+    "repeat_build": {
+      "argv": [
+        "pnpm",
+        "run",
+        "build"
+      ],
+      "exit": 0,
+      "ms": 985.5,
+      "max_rss_kib": 169320
+    },
+    "lint": {
+      "argv": [
+        "pnpm",
+        "run",
+        "lint"
+      ],
+      "exit": 0,
+      "ms": 1514.26,
+      "max_rss_kib": 118820
+    },
+    "typecheck": {
+      "argv": [
+        "pnpm",
+        "run",
+        "typecheck"
+      ],
+      "exit": 0,
+      "ms": 770.74,
+      "max_rss_kib": 119564
+    },
+    "test": {
+      "argv": [
+        "pnpm",
+        "run",
+        "test"
+      ],
+      "exit": 0,
+      "ms": 1278.89,
+      "max_rss_kib": 131580
+    },
+    "format": {
+      "argv": [
+        "node_modules/.bin/biome",
+        "format",
+        "src",
+        "scripts"
+      ],
+      "exit": 0,
+      "ms": 76.33,
+      "max_rss_kib": 32756
+    },
+    "oxfmt": {
+      "argv": [
+        "node_modules/.bin/oxfmt",
+        "--check",
+        "src",
+        "scripts"
+      ],
+      "exit": 1,
+      "ms": 72.85,
+      "max_rss_kib": 71280
+    },
+    "worker": {
+      "argv": [
+        "pnpm",
+        "run",
+        "build"
+      ],
+      "exit": 0,
+      "ms": 980.56,
+      "max_rss_kib": 165376
+    }
+  }
+}

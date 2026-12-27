@@ -24,8 +24,8 @@ from materialization.repository_card import (
 )
 from repository_card import digest, load_json, render_bundle, validate_source, verify_bundle, write_pack
 
-NOW = "2026-12-06T17:00:00Z"
-BASE = "569262f64373e73a4caca766a244e0922d95fc0c"
+NOW = "2026-12-27T22:29:00Z"
+BASE = "0b822e6f6f3da46b1ce29ded26c8b214c02505e1"
 
 
 class RepositoryCardTests(unittest.TestCase):
@@ -165,7 +165,7 @@ class RepositoryCardTests(unittest.TestCase):
         self.assertIn("CARD-COMMAND-TOOL", self.codes(source))
 
     def test_evidence_clock_revision_and_staleness_are_explicit(self):
-        self.assertIn("CARD-EVIDENCE-STALE", self.codes(now="2026-12-20T00:00:00Z"))
+        self.assertIn("CARD-EVIDENCE-STALE", self.codes(now="2027-01-28T00:00:00Z"))
         self.assertIn("CARD-EVIDENCE-FUTURE", self.codes(now="2026-11-01T00:00:00Z"))
         self.assertIn("CARD-REVISION", self.codes(expected_revision="a" * 40))
         self.assertIn("CARD-CLOCK", self.codes(now="not-a-time"))

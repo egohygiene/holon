@@ -49,6 +49,8 @@ Do not rewrite historical context to fit current understanding. Amend a record f
 - ADR-0010: Reconcile continuity through block-scoped ownership and reviewed migration
 - ADR-0011: Adopt layered ignore compositions through explicit local ownership evidence
 - ADR-0012: Compose portable organization declarations into read-only native source plans (proposed)
+- ADR-0013: Offer Lefthook as a local adapter for canonical checks (proposed)
+- ADR-0014: Keep application bindings native and opt in to scoped checks (proposed)
 
 ## ADR-0001: Model repository classes as manifests
 
@@ -165,6 +167,28 @@ Do not rewrite historical context to fit current understanding. Amend a record f
 - **Consequences:** External Organization and personal User declarations can be reviewed through one source interface while native requirements remain intact. Coordinate-neutral source catalogs may omit or rebind only concrete capability owners; all bundled semantics remain exact, selected producers/pins remain lock-bound, and repository handoffs retain release, human, preservation and recovery floors. This extends the proposed source checkpoint without ratification. Actual released artifact admission, complete producer mappings, qualified consumer application/recovery and Pace integration remain parent #41 acceptance.
 - **Evidence:** [Source/native contract](docs/organization-plan.md), [qualification receipt](docs/evidence/2026-12-06-organization-plan.json), and [issue #41](https://github.com/egohygiene/holon/issues/41). Mechanical implementation is independent of human disposition.
 - **Reconsider when:** Owner-format artifact admission and accepted native contexts are available, a real consumer requires wider catalog compatibility, or explicit runtime/root authority needs an additional consumer-owned boundary.
+
+## ADR-0013: Offer Lefthook as a local adapter for canonical checks
+
+- **Status:** Proposed opt-in profile. Organization-wide adoption awaits maintainer review and platform evidence.
+- **Date:** 2026-12-27
+- **Context:** Git hooks provide quick feedback across different languages. A second copy of validation policy, automatic package installation, or a required JavaScript runtime for documentation repositories would increase maintenance cost.
+- **Decision proposed:** Adapt Lefthook 2.3.3 in the versioned `local-hooks` profile. Keep one generated root JSON file, a consumer-owned local extension, and an explicit checkout installer. Leave checks runnable directly and independently in CI. Defer an organization default.
+- **Alternatives:** No hooks remains valid. Husky and pre-commit remain consumer choices where their ecosystem tooling is already owned. Remote hook code and automatic synchronization introduce avoidable trust and network dependencies.
+- **Consequences:** Operators review executable configuration and own the binary pin, current Python, Git and their optional overlays. The installer refuses competing hooks and shared checkouts. Remove the installed launchers before rolling back the files.
+- **Evidence:** [Profile evaluation and reproduction](docs/local-hooks.md), [disposable checkout tests](tests/test_local_hooks.py) and [issue #12](https://github.com/egohygiene/holon/issues/12).
+- **Reconsider when:** Native macOS, GUI and Dev Container qualification is recorded, or a runner update changes the offline or lifecycle contract.
+
+## ADR-0014: Keep application bindings native and opt in to scoped checks
+
+- **Status:** Proposed. The local adapter is implemented. Organization ratification is pending.
+- **Date:** 2026-12-27
+- **Context:** [Holon #33](https://github.com/egohygiene/holon/issues/33) asks for reproducible configuration without storing secrets in blueprints, client bundles, containers or release evidence. Service deployments already have a runtime secret-store boundary.
+- **Decision:** Adopt a versioned, optional environment check at the process boundary. Build clients receive a single enumerated public input. Services use externally injected bindings. Keep local tools, CI and deployment runtimes independent of a second key store. Defer dotenvx as a shared wrapper or encrypted-file adapter.
+- **Alternatives:** Plain dotenv files add implicit mode precedence and staging risk. A strict dotenvx trial rejected absent and incorrect keys and redacted direct output. It still requires a separately managed key lifecycle, and its child process can still disclose values. GitHub environments, Dev Container injection and native deployment secrets keep environment-specific access and revocation with their existing owners.
+- **Consequences:** Consumers can omit the profile. Enabling it adds a reviewed schema, Node checks and a scoped Taskfile without adding runtime dependencies to the browser. Applications remain responsible for safe logging. Realm provisions tools and Relay owns workflow integration.
+- **Evidence:** [Deployment boundaries](docs/deployment-profiles.md), [profile and verification](docs/environment-config.md), [synthetic trials](tests/fixtures/environment-config/qualify.py).
+- **Reconsider when:** An offline consumer demonstrates a need for encrypted files and can prove separate custody, scoped rotation, backup restoration, revocation and rollback without exposing a key to builds.
 
 ## Open decisions
 

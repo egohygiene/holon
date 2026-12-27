@@ -1,12 +1,12 @@
 {
   "generic": {
-    "dist_tree_sha256": "649d96e9678742fb1be4afe03b5582c72d96fb78c6f029aaf2a9e6389780acb0",
+    "dist_tree_sha256": "b7243b84bdf18d84e0d63ac194065251f5000bddd1fac58435b8818225a9782c",
     "landing": "react-vite",
     "managed_files": 41,
     "zensical_tree_sha256": "8604cc3d032a1e4feb62259211e64c58d17794464afefb30bbca236a09fc6c47"
   },
   "launchkit": {
-    "dist_tree_sha256": "cb8566951c58daa0ab5ac2f2d021c3014b1942e4884ea80f92fc44955f527cea",
+    "dist_tree_sha256": "c238b10e5fdb3d55c9b9d8a3435a86c1bf54fac2cb18b7fe385bb70c394f625e",
     "landing": "launchkit",
     "managed_files": 54,
     "zensical_tree_sha256": "8ec12dc66266cbe3607f5603ecf47d5fa18b8cc815650082bdc5f51bb8d3137f"

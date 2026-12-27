@@ -4,14 +4,14 @@
     "id": "egohygiene/holon",
     "kind": "cli",
     "visibility": "public",
-    "represented_revision": "569262f64373e73a4caca766a244e0922d95fc0c",
+    "represented_revision": "0b822e6f6f3da46b1ce29ded26c8b214c02505e1",
     "publication": "public"
   },
   "references": [
     {
       "id": "readme",
       "path": "README.md",
-      "sha256": "6e442567b190aa1142aab6c2fc93c27d7cae5b906fa834e59399f76ded3f6aa8",
+      "sha256": "e468e4acc0aed6c6b43972060dad8384c05cca06addd2d9577f2cf7396118e44",
       "visibility": "public",
       "kind": "canonical"
     },
@@ -53,7 +53,7 @@
     {
       "id": "capabilities",
       "path": "catalog/foundation.json",
-      "sha256": "15f93840c897d64ee4efbb5c75fbc7a5fdab53e9f3eba96562bd3411c7f3f698",
+      "sha256": "704322290cf9180129994c90eabc6a386724d638fde2e6cd70f3871c1e39a71e",
       "visibility": "public",
       "kind": "capability"
     },
@@ -66,8 +66,8 @@
     },
     {
       "id": "evidence",
-      "path": "docs/evidence/2026-11-14-site-suite-repeat-checks.json",
-      "sha256": "545fc5e8807eac1086f65e2e9c79278e11125f40da24e092abc1824b3ee07bcc",
+      "path": "docs/evidence/2026-12-27-site-suite-repeat-checks.json",
+      "sha256": "6de59414f81930438d3ae9a94806a71811bb7f86b21389e654baf46a007456ef",
       "visibility": "public",
       "kind": "evidence"
     },
@@ -282,9 +282,9 @@
   "evidence": [
     {
       "reference": "evidence",
-      "observed_at": "2026-11-14T22:49:48Z",
+      "observed_at": "2026-12-27T22:27:39Z",
       "max_age_seconds": 2592000,
-      "revision": "fc3c20ce7ec9dbdfae7828f82bc6102c639e43e0"
+      "revision": "3f7b3c42bd829aebc96b8f94eee84464954a644e"
     }
   ]
 }

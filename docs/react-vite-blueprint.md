@@ -34,9 +34,9 @@ The v1 profile pins:
 | Node.js | `>=24.15.0` |
 | pnpm | `11.24.0` |
 | React / React DOM | `19.2.8` |
-| Vite | `8.2.2` |
+| Vite | `8.4.6` |
 | TypeScript | `7.0.2` |
-| Vitest | `4.1.11` |
+| Vitest | `5.1.2` |
 
 All package versions are exact and the rendered pack includes a frozen
 `pnpm-lock.yaml`. The profile inventory records every template file by SHA-256.

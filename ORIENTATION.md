@@ -3,7 +3,7 @@
 
 Profile: `cli` · Visibility: `public` · Destination: `public`
 
-Represented revision: `569262f64373e73a4caca766a244e0922d95fc0c`.
+Represented revision: `0b822e6f6f3da46b1ce29ded26c8b214c02505e1`.
 
 This is a navigation card. Canonical references own the facts; unknown, stale, inferred and blocked remain explicit.
 
@@ -29,7 +29,7 @@ Sources: [readme](<README.md>), [workflow](<.github/workflows/validate.yml>).
 
 Reason: Historical site-suite evidence covers its recorded source, not a current whole-foundation evaluation.
 
-Sources: [evidence](<docs/evidence/2026-11-14-site-suite-repeat-checks.json>).
+Sources: [evidence](<docs/evidence/2026-12-27-site-suite-repeat-checks.json>).
 
 ## Lifecycle — known
 
@@ -128,7 +128,7 @@ The verifier checks declarations and PATH availability only. Review effects befo
 
 ## Freshness and ownership
 
-- [evidence](<docs/evidence/2026-11-14-site-suite-repeat-checks.json>): observed `2026-11-14T22:49:48Z`, maximum age `2592000` seconds, revision `fc3c20ce7ec9dbdfae7828f82bc6102c639e43e0`.
+- [evidence](<docs/evidence/2026-12-27-site-suite-repeat-checks.json>): observed `2026-12-27T22:27:39Z`, maximum age `2592000` seconds, revision `3f7b3c42bd829aebc96b8f94eee84464954a644e`.
 
 Generator/profile: `1.0.0` / `1.0.0`. Machine provenance and exact source digests: [repository-card.v1.json](repository-card.v1.json).
 Both card files are generated whole files. Canonical documents remain repository-authored; the card grants no authority.

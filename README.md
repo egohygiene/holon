@@ -8,6 +8,14 @@ reversible materialization engine for the Ego Hygiene organization. The current
 foundation models four repository classes—library, tool, product, and
 publication—without treating copied template folders as canonical source.
 
+## Start small
+
+[Choose optional developer profiles](docs/developer-profiles.md) for
+configuration checks, local Git hooks or structured logging. Preview the files
+in a temporary directory before adopting any of them. For web projects, see the
+[React/Vite blueprint](docs/react-vite-blueprint.md) and
+[toolchain evaluation](docs/frontend-toolchain.md).
+
 ## Contract preview
 
 - [`catalog/foundation.json`](catalog/foundation.json) defines capabilities,

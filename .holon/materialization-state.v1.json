@@ -4,30 +4,30 @@
     "aether": null,
     "render_overlays": [],
     "render_source": {
-      "tree_sha256": "182c8fadedef27e97e614bd86a3217b17e498067c5810d09b12450ea83e0408a"
+      "tree_sha256": "c76a11576d784faafff1e32b2b932e5313898919200b5925dab608f1a6c630e3"
     }
   },
   "managed_files": [
     {
       "owner": "egohygiene/holon",
       "path": ".holon/resolved-manifest.v1.json",
-      "sha256": "9c42e940dac7584a4ab1663eafc45004d640acce4d39968135dec1c0956be994",
+      "sha256": "88cb4e9ebe257c192c25a48acfdc0d09f37e32d1030ffe9da6ce5fdda0609bcd",
       "source": "holon:resolved-manifest"
     },
     {
       "owner": "egohygiene/holon",
       "path": "ORIENTATION.md",
-      "sha256": "4bed21776a8c78003fcef8039a741a13a8e5a143ec478116bacc14235a873f52",
+      "sha256": "1f4bb1effd0b2e9e606d057a96ae7149cace508f7960e539909041b28c3502b6",
       "source": "render-source:ORIENTATION.md"
     },
     {
       "owner": "egohygiene/holon",
       "path": "repository-card.v1.json",
-      "sha256": "b069a232fd845886f06868580c811cca6136cd6013333dd2431a4abe2cefc839",
+      "sha256": "6ad353dc3686549d602a464b9b6bef8417c034009fc29459ff18ac0c0ffdb7eb",
       "source": "render-source:repository-card.v1.json"
     }
   ],
-  "plan_id": "6568ef96d8158b9a5e6b753c1d0940cce59ec123435c00c23acaa9b93fa5edde",
+  "plan_id": "c3d82f261a747d5914dc33f4d6e8590eb874174a46c0c9a8677d40590b0f4e7c",
   "repository": "egohygiene/holon",
   "resolved_manifest": {
     "capabilities": [],
@@ -161,9 +161,9 @@
         "evidence": [
           {
             "max_age_seconds": 2592000,
-            "observed_at": "2026-11-14T22:49:48Z",
+            "observed_at": "2026-12-27T22:27:39Z",
             "reference": "evidence",
-            "revision": "fc3c20ce7ec9dbdfae7828f82bc6102c639e43e0"
+            "revision": "3f7b3c42bd829aebc96b8f94eee84464954a644e"
           }
         ],
         "references": [
@@ -171,7 +171,7 @@
             "id": "readme",
             "kind": "canonical",
             "path": "README.md",
-            "sha256": "6e442567b190aa1142aab6c2fc93c27d7cae5b906fa834e59399f76ded3f6aa8",
+            "sha256": "e468e4acc0aed6c6b43972060dad8384c05cca06addd2d9577f2cf7396118e44",
             "visibility": "public"
           },
           {
@@ -213,7 +213,7 @@
             "id": "capabilities",
             "kind": "capability",
             "path": "catalog/foundation.json",
-            "sha256": "15f93840c897d64ee4efbb5c75fbc7a5fdab53e9f3eba96562bd3411c7f3f698",
+            "sha256": "704322290cf9180129994c90eabc6a386724d638fde2e6cd70f3871c1e39a71e",
             "visibility": "public"
           },
           {
@@ -226,8 +226,8 @@
           {
             "id": "evidence",
             "kind": "evidence",
-            "path": "docs/evidence/2026-11-14-site-suite-repeat-checks.json",
-            "sha256": "545fc5e8807eac1086f65e2e9c79278e11125f40da24e092abc1824b3ee07bcc",
+            "path": "docs/evidence/2026-12-27-site-suite-repeat-checks.json",
+            "sha256": "6de59414f81930438d3ae9a94806a71811bb7f86b21389e654baf46a007456ef",
             "visibility": "public"
           },
           {
@@ -242,7 +242,7 @@
           "id": "egohygiene/holon",
           "kind": "cli",
           "publication": "public",
-          "represented_revision": "569262f64373e73a4caca766a244e0922d95fc0c",
+          "represented_revision": "0b822e6f6f3da46b1ce29ded26c8b214c02505e1",
           "visibility": "public"
         },
         "schema_version": "holon.repository-card-source/v1",
@@ -370,7 +370,7 @@
           }
         }
       },
-      "source_sha256": "d06e0d0bab3d49776a21ce35bb64895055bb22266d848171debef3f9ae4daa22",
+      "source_sha256": "37449fe235b42839ecb50218630b48af31e670c9832096f080b4971eb6e20337",
       "unqualified_capabilities": [
         "architecture-context",
         "aether-agents",
@@ -392,7 +392,7 @@
       "landing"
     ]
   },
-  "resolved_manifest_sha256": "25f3d1b5ad7e3a2f3ae20ac81507e7fc552febb6df378d77155195875f46dd33",
-  "rollback_manifest": ".holon/backups/6568ef96d8158b9a5e6b753c1d0940cce59ec123435c00c23acaa9b93fa5edde/attempt-001/rollback.v1.json",
+  "resolved_manifest_sha256": "9b7bab0147e848e25d494aa8ddd46c7097ea9815553e07dad7d032c2502dcf3a",
+  "rollback_manifest": ".holon/backups/c3d82f261a747d5914dc33f4d6e8590eb874174a46c0c9a8677d40590b0f4e7c/attempt-001/rollback.v1.json",
   "schema_version": "holon.materialization-state/v1"
 }

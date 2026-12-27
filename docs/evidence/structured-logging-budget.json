@@ -1,0 +1,78 @@
+{
+  "$schema": "https://egohygiene.github.io/relay/contracts/artifact-budget-report/v1/schema.json",
+  "budget": {
+    "maximum_bytes": null,
+    "maximum_increase_bytes": 4096,
+    "maximum_increase_percent": null,
+    "warning_threshold_percent": 90.0
+  },
+  "contract_version": 1,
+  "coverage": {
+    "baseline": {
+      "file_count": 2,
+      "kind": "directory",
+      "state": "complete",
+      "total_bytes": 189606
+    },
+    "current": {
+      "file_count": 2,
+      "kind": "directory",
+      "state": "complete",
+      "total_bytes": 191043
+    }
+  },
+  "limits": {
+    "maximum_files": 10000,
+    "maximum_items": 100,
+    "scan_maximum_bytes": 1073741824
+  },
+  "measurements": [
+    {
+      "baseline_bytes": 189606,
+      "current_bytes": 191043,
+      "delta_bytes": 1437,
+      "delta_percent": 0.757887,
+      "id": "holon.logging.static",
+      "metric": "bytes",
+      "reasons": [],
+      "source": {
+        "loading_seconds": null,
+        "passed": null,
+        "running_seconds": null,
+        "size_limit_bytes": null
+      },
+      "state": "pass"
+    }
+  ],
+  "mode": "blocking",
+  "revisions": {
+    "baseline": "3f7b3c42bd829aebc96b8f94eee84464954a644e",
+    "current": "3f7b3c42bd829aebc96b8f94eee84464954a644e"
+  },
+  "schema": "egohygiene.relay.artifact-budget-report/v1",
+  "sources": {
+    "baseline": "dist/off",
+    "current": "dist/on"
+  },
+  "subject": {
+    "adapter": "filesystem",
+    "artifact_kind": "static-site",
+    "id": "holon.logging.static"
+  },
+  "summary": {
+    "baseline_total_bytes": 189606,
+    "blocking_failure": false,
+    "counts": {
+      "fail": 0,
+      "missing-baseline": 0,
+      "pass": 1,
+      "unsupported": 0,
+      "warn": 0
+    },
+    "current_total_bytes": 191043,
+    "delta_total_bytes": 1437,
+    "delta_total_percent": 0.757887,
+    "measurement_count": 1,
+    "state": "pass"
+  }
+}

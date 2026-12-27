@@ -1,7 +1,7 @@
 {
   "$schema": "../../schemas/site-suite-profile.v1.schema.json",
   "schema": "holon.site-suite-profile/v1",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "status": "active",
   "required_parameters": [
     "canonical_url",
@@ -17,13 +17,13 @@
   "profiles": {
     "react_vite": {
       "path": "blueprints/react-vite/blueprint.json",
-      "version": "1.0.0",
-      "sha256": "7bf058527fa541240e0cce2f175fa9f2cdc2c1c9d7c14174a9239049fdc66a28"
+      "version": "1.0.1",
+      "sha256": "fb1dca5082f207bcf49ca720f307bd53a8ce2fe666b6b53b1076d2ae9b11e8b2"
     },
     "launchkit": {
       "path": "blueprints/launchkit/blueprint.json",
-      "version": "1.0.0",
-      "sha256": "80baa43ede04d7b55b8999eda24948856cb66d98381cb58889dfb4103e3e39a3"
+      "version": "1.0.1",
+      "sha256": "ee5235535492d79e1a2fb7bfc7c14bbb3fa3f902b7545b3539feb6a81ae8fb6b"
     },
     "zensical": {
       "path": "blueprints/zensical/blueprint.json",
@@ -122,7 +122,7 @@
     },
     {
       "path": "holon.site-suite.json",
-      "sha256": "a7abf1b9c556697fed895c2171f58fa83b1b6b8d9bc02e0258a38ebb4b000381"
+      "sha256": "cd253c9694b845485f371a6ea2baa61640c1b999787708b426e4cb945a73bc75"
     },
     {
       "path": "site_suite.py",

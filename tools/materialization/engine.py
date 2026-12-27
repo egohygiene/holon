@@ -8,6 +8,7 @@ import re
 from typing import Any
 
 from .aether import load_aether_projection_files
+from .developer_profiles import add_profiles, check_hook_removal
 from .common import (
     BACKUPS_RELATIVE_PATH,
     ENGINE_VERSION,
@@ -225,6 +226,7 @@ def build_desired_files(
                 owner="egohygiene/aether",
                 source=source,
             )
+    add_profiles(resolved_manifest, desired)
     return desired, inputs
 
 
@@ -359,8 +361,11 @@ def build_plan(
     target_path(target, BACKUPS_RELATIVE_PATH, kind="directory")
     state = load_state(target)
     if state is not None:
+        if state["repository"] != resolved_manifest["repository"]:
+            raise MaterializationError("target ownership belongs to a different repository")
         _read_recovery(target, state)
     operations = _build_operations(target, desired, resolved_manifest, state)
+    check_hook_removal(target, operations)
     summary: dict[str, int] = {}
     for operation in operations:
         action = str(operation["action"])
@@ -576,6 +581,7 @@ def rollback_target(target: Path) -> None:
     if state is None:
         raise MaterializationError("no Holon materialization state exists to roll back")
     rollback, preimages, state_before_bytes = _read_recovery(target, state)
+    check_hook_removal(target, rollback["operations"], rollback=True)
     state_path = target_path(target, STATE_RELATIVE_PATH, kind="file")
     for operation in rollback["operations"]:
         destination = _managed_path(target, operation["path"], kind="file")

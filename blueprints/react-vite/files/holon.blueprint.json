@@ -1,7 +1,7 @@
 {
   "schema": "holon.materialized-blueprint/v1",
   "blueprint": "react-vite",
-  "blueprint_version": "1.0.0",
+  "blueprint_version": "1.0.1",
   "capability": "site-react-vite",
   "repository": "{{repository}}",
   "repository_class": "{{repository_class}}",

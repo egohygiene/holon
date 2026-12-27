@@ -48,8 +48,45 @@
       "conflicts": [],
       "outputs": ["quality profiles and task adapters"]
     },
-    "site-react-vite": {
+    "environment-config": {
       "version": "1.0.0",
+      "owner": "egohygiene/holon",
+      "requires": [],
+      "conflicts": [],
+      "outputs": [
+        ".config/holon/environment/Taskfile.yml",
+        ".config/holon/environment/check.mjs",
+        ".config/holon/environment/profile.d.mts",
+        ".config/holon/environment/profile.mjs",
+        ".config/holon/environment/schema.v1.json"
+      ]
+    },
+    "local-hooks": {
+      "version": "1.0.0",
+      "owner": "egohygiene/holon",
+      "requires": [],
+      "conflicts": [],
+      "outputs": [
+        ".config/holon/hooks/Taskfile.yml",
+        ".config/holon/hooks/lifecycle.py",
+        "lefthook.json"
+      ]
+    },
+    "structured-logging": {
+      "version": "1.0.0",
+      "owner": "egohygiene/holon",
+      "requires": [],
+      "conflicts": [],
+      "outputs": [
+        "packages/structured-logging/browser.ts",
+        "packages/structured-logging/core.ts",
+        "packages/structured-logging/node.ts",
+        "packages/structured-logging/package-lock.json",
+        "packages/structured-logging/package.json"
+      ]
+    },
+    "site-react-vite": {
+      "version": "1.0.1",
       "owner": "egohygiene/holon",
       "requires": ["egolint-quality"],
       "conflicts": [],
@@ -70,7 +107,7 @@
       "outputs": ["Zensical documentation, architecture, and legal surface source"]
     },
     "landing-launchkit": {
-      "version": "1.0.0",
+      "version": "1.0.1",
       "owner": "egohygiene/holon",
       "requires": ["architecture-context", "site-react-vite"],
       "conflicts": ["private-no-pages"],
@@ -125,7 +162,7 @@
         "egolint-quality"
       ],
       "default_capabilities": ["docs-zensical"],
-      "allowed_capabilities": ["binary-release", "container-publish", "realm-devcontainer", "site-react-vite"],
+      "allowed_capabilities": ["binary-release", "container-publish", "realm-devcontainer", "site-react-vite", "environment-config", "local-hooks", "structured-logging"],
       "default_sites": ["docs", "architecture"]
     },
     "tool": {
@@ -141,7 +178,7 @@
         "realm-devcontainer"
       ],
       "default_capabilities": ["docs-zensical", "binary-release"],
-      "allowed_capabilities": ["landing-launchkit", "container-publish", "site-react-vite"],
+      "allowed_capabilities": ["landing-launchkit", "container-publish", "site-react-vite", "environment-config", "local-hooks", "structured-logging"],
       "default_sites": ["landing", "docs", "architecture"]
     },
     "product": {
@@ -157,7 +194,7 @@
         "realm-devcontainer"
       ],
       "default_capabilities": ["docs-zensical", "landing-launchkit"],
-      "allowed_capabilities": ["flutter-mobile", "container-publish", "private-no-pages", "site-react-vite"],
+      "allowed_capabilities": ["flutter-mobile", "container-publish", "private-no-pages", "site-react-vite", "environment-config", "local-hooks", "structured-logging"],
       "default_sites": ["landing", "docs", "architecture"]
     },
     "publication": {
@@ -173,7 +210,7 @@
         "publication-pdf"
       ],
       "default_capabilities": ["docs-zensical"],
-      "allowed_capabilities": ["landing-launchkit", "realm-devcontainer", "site-react-vite"],
+      "allowed_capabilities": ["landing-launchkit", "realm-devcontainer", "site-react-vite", "environment-config", "local-hooks", "structured-logging"],
       "default_sites": ["docs", "architecture"]
     }
   }

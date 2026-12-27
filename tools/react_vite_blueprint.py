@@ -25,7 +25,7 @@ SOURCE_PATH = Path("blueprints/react-vite/files")
 CATALOG_PATH = Path("catalog/foundation.json")
 EXAMPLE_PATH = Path("examples/react-vite-site.manifest.json")
 EXPECTED_SCHEMA = "holon.react-vite-blueprint/v1"
-EXPECTED_VERSION = "1.0.0"
+EXPECTED_VERSION = "1.0.1"
 EXPECTED_CAPABILITY = "site-react-vite"
 EXPECTED_PARAMETERS = {
     "canonical_url",

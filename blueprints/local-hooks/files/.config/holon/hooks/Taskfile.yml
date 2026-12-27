@@ -1,0 +1,23 @@
+version: '3'
+
+tasks:
+  hooks:install:
+    desc: Validate and install Holon hooks in this checkout only
+    dir: ../../..
+    cmds:
+      - python3 .config/holon/hooks/lifecycle.py install
+  hooks:validate:
+    desc: Check the local runner pin and validate the configuration
+    dir: ../../..
+    cmds:
+      - python3 .config/holon/hooks/lifecycle.py validate
+  hooks:run:
+    desc: Run the staged checks once without installing Git hooks
+    dir: ../../..
+    cmds:
+      - python3 .config/holon/hooks/lifecycle.py run pre-commit
+  hooks:uninstall:
+    desc: Remove only unmodified Holon launchers
+    dir: ../../..
+    cmds:
+      - python3 .config/holon/hooks/lifecycle.py uninstall

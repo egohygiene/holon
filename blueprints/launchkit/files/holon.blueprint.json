@@ -1,8 +1,8 @@
 {
   "schema": "holon.materialized-blueprint/v1",
   "blueprint": "launchkit",
-  "blueprint_version": "1.0.0",
-  "extends": "react-vite@1.0.0",
+  "blueprint_version": "1.0.1",
+  "extends": "react-vite@1.0.1",
   "capability": "landing-launchkit",
   "content_schema": "holon.launchkit-content/v1",
   "upstream": {
