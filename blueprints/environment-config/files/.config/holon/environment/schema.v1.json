@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:holon:environment-config:1.0.0",
+  "title": "Holon environment-config v1 scoped application inputs",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "VITE_SITE_STAGE": {
+      "description": "Public build configuration",
+      "type": "string",
+      "enum": ["development", "preview", "production"]
+    },
+    "APP_LOCAL_PORT": {
+      "description": "Optional non-secret local configuration",
+      "type": "string",
+      "pattern": "^[1-9][0-9]{0,3}$"
+    },
+    "SERVER_TOKEN": {
+      "description": "Runtime secret from a secret store",
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._~-]{16,512}$"
+    },
+    "RUNTIME_INSTANCE": {
+      "description": "Generated runtime binding",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{0,62}$"
+    },
+    "PROVIDER_REGION": {
+      "description": "Deployment-provider binding",
+      "type": "string",
+      "pattern": "^[a-z]{2,10}-[a-z]{2,18}-[1-9]$"
+    },
+    "TEST_FIXTURE": {
+      "description": "Synthetic test data only",
+      "type": "string",
+      "enum": ["synthetic"]
+    }
+  },
+  "oneOf": [
+    {
+      "title": "client",
+      "required": ["VITE_SITE_STAGE"],
+      "propertyNames": { "enum": ["VITE_SITE_STAGE"] }
+    },
+    {
+      "title": "service",
+      "required": ["SERVER_TOKEN"],
+      "propertyNames": { "enum": ["SERVER_TOKEN", "APP_LOCAL_PORT", "RUNTIME_INSTANCE", "PROVIDER_REGION"] }
+    },
+    {
+      "title": "test",
+      "required": ["TEST_FIXTURE"],
+      "propertyNames": { "enum": ["TEST_FIXTURE"] }
+    }
+  ]
+}
