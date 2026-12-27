@@ -1,0 +1,3764 @@
+{
+  "$schema": "../schemas/frontend-capabilities.v1.schema.json",
+  "version": 1,
+  "source": {
+    "url": "https://github.com/egohygiene/egohygiene.io/issues/15",
+    "section": "Requested inventory",
+    "created_at": "2026-08-30T14:33:11Z",
+    "updated_at": "2026-11-20T06:43:06Z",
+    "sha256": "011f9ac6154009ba23770611922ae8b7d89f39da3f34834d36a217f2172076a5",
+    "count": 189
+  },
+  "observed": "2026-12-27",
+  "installation": "explicit-disposable-only",
+  "removal": "Discard trial on failed smoke, incompatible runtime, unmet license, maintenance or security review, or no advantage over the native option.",
+  "candidates": [
+    {
+      "requested": "vaul",
+      "category": "animation",
+      "purpose": "Overlay, toast and command controls",
+      "boundary": "browser",
+      "framework": "react",
+      "ssr": "exclude",
+      "resolved": "vaul",
+      "registry": {
+        "version": "1.1.2",
+        "released": "2024-12-14",
+        "license": "MIT",
+        "unpacked_bytes": 184301,
+        "advisories": []
+      },
+      "flags": [
+        "review-maintenance"
+      ],
+      "status": "blocked"
+    },
+    {
+      "requested": "sonner",
+      "category": "animation",
+      "purpose": "Overlay, toast and command controls",
+      "boundary": "browser",
+      "framework": "react",
+      "ssr": "exclude",
+      "resolved": "sonner",
+      "registry": {
+        "version": "2.0.8",
+        "released": "2026-08-09",
+        "license": "MIT",
+        "unpacked_bytes": 174012,
+        "advisories": []
+      },
+      "flags": [],
+      "status": "deferred"
+    },
+    {
+      "requested": "canvas-confetti",
+      "category": "animation",
+      "purpose": "Decorative motion and transitions",
+      "boundary": "browser",
+      "framework": "neutral",
+      "ssr": "exclude",
+      "resolved": "canvas-confetti",
+      "registry": {
+        "version": "1.9.4",
+        "released": "2025-10-25",
+        "license": "ISC",
+        "unpacked_bytes": 92370,
+        "advisories": []
+      },
+      "flags": [],
+      "status": "trial",
+      "fixture": "fixtures/canvas-confetti.mjs",
+      "lock_sha256": "a4b9ee9cd423db42bf07f97b231d89ea89c77ae62eb7fd5025ddc53a1faa2746"
+    },
+    {
+      "requested": "cmdk",
+      "category": "animation",
+      "purpose": "Overlay, toast and command controls",
+      "boundary": "browser",
+      "framework": "react",
+      "ssr": "exclude",
+      "resolved": "cmdk",
+      "registry": {
+        "version": "1.1.1",
+        "released": "2025-03-14",
+        "license": "MIT",
+        "unpacked_bytes": 81852,
+        "advisories": []
+      },
+      "flags": [],
+      "status": "deferred"
+    },
+    {
+      "requested": "auto-animate",
+      "category": "animation",
+      "purpose": "Decorative motion and transitions",
+      "boundary": "browser",
+      "framework": "neutral",
+      "ssr": "exclude",
+      "resolved": null,
+      "registry": null,
+      "flags": [
+        "unavailable",
+        "native-alternative"
+      ],
+      "status": "blocked",
+      "investigate": "@formkit/auto-animate",
+      "native": "Web Animations API"
+    },
+    {
+      "requested": "matter-js",
+      "category": "canvas",
+      "purpose": "Drawing, physics and rendering",
+      "boundary": "browser",
+      "framework": "neutral",
+      "ssr": "exclude",
+      "resolved": "matter-js",
+      "registry": {
+        "version": "0.20.0",
+        "released": "2024-06-23",
+        "license": "MIT",
+        "unpacked_bytes": 926734,
+        "advisories": []
+      },
+      "flags": [
+        "review-maintenance"
+      ],
+      "status": "blocked"
+    },
+    {
+      "requested": "roughjs",
+      "category": "canvas",
+      "purpose": "Drawing, physics and rendering",
+      "boundary": "browser",
+      "framework": "neutral",
+      "ssr": "exclude",
+      "resolved": "roughjs",
+      "registry": {
+        "version": "4.6.6",
+        "released": "2023-11-20",
+        "license": "MIT",
+        "unpacked_bytes": 169684,
+        "advisories": []
+      },
+      "flags": [
+        "review-maintenance"
+      ],
+      "status": "blocked"
+    },
+    {
+      "requested": "spline-runtime",
+      "category": "canvas",
+      "purpose": "Drawing, physics and rendering",
+      "boundary": "browser",
+      "framework": "neutral",
+      "ssr": "exclude",
+      "resolved": null,
+      "registry": null,
+      "flags": [
+        "unavailable"
+      ],
+      "status": "blocked",
+      "investigate": "@splinetool/runtime"
+    },
+    {
+      "requested": "lottie-web",
+      "category": "animation",
+      "purpose": "Decorative motion and transitions",
+      "boundary": "browser",
+      "framework": "neutral",
+      "ssr": "exclude",
+      "resolved": "lottie-web",
+      "registry": {
+        "version": "5.13.0",
+        "released": "2025-05-21",
+        "license": "MIT",
+        "unpacked_bytes": 25415905,
+        "advisories": []
+      },
+      "flags": [],
+      "status": "deferred"
+    },
+    {
+      "requested": "rive-canvas",
+      "category": "animation",
+      "purpose": "Decorative motion and transitions",
+      "boundary": "browser",
+      "framework": "neutral",
+      "ssr": "exclude",
+      "resolved": null,
+      "registry": {
+        "version": "0.7.6",
+        "released": "2021-06-08",
+        "license": "MIT",
+        "unpacked_bytes": 3352645,
+        "advisories": []
+      },
+      "flags": [
+        "renamed",
+        "binary-review",
+        "review-maintenance"
+      ],
+      "status": "blocked",
+      "investigate": "@rive-app/canvas"
+    },
+    {
+      "requested": "embla-carousel",
+      "category": "animation",
+      "purpose": "Carousel and viewport movement",
+      "boundary": "browser",
+      "framework": "neutral",
+      "ssr": "exclude",
+      "resolved": "embla-carousel",
+      "registry": {
+        "version": "8.6.0",
+        "released": "2025-04-04",
+        "license": "MIT",
+        "unpacked_bytes": 489743,
+        "advisories": []
+      },
+      "flags": [
+        "native-alternative"
+      ],
+      "status": "deferred",
+      "native": "CSS scroll snap"
+    },
+    {
+      "requested": "swiper",
+      "category": "animation",
+      "purpose": "Carousel and viewport movement",
+      "boundary": "browser",
+      "framework": "neutral",
+      "ssr": "exclude",
+      "resolved": "swiper",
+      "registry": {
+        "version": "14.5.0",
+        "released": "2026-11-27",
+        "license": "MIT",
+        "unpacked_bytes": 3826068,
+        "advisories": []
+      },
+      "flags": [
+        "native-alternative"
+      ],
+      "status": "deferred",
+      "native": "CSS scroll snap"
+    },
+    {
+      "requested": "tippy.js",
+      "category": "animation",
+      "purpose": "Overlay, toast and command controls",
+      "boundary": "browser",
+      "framework": "neutral",
+      "ssr": "exclude",
+      "resolved": "tippy.js",
+      "registry": {
+        "version": "6.3.7",
+        "released": "2021-11-10",
+        "license": "MIT",
+        "unpacked_bytes": 2067120,
+        "advisories": []
+      },
+      "flags": [
+        "native-alternative",
+        "review-maintenance"
+      ],
+      "status": "blocked",
+      "native": "Popover API"
+    },
+    {
+      "requested": "party-js",
+      "category": "animation",
+      "purpose": "Decorative motion and transitions",
+      "boundary": "browser",
+      "framework": "neutral",
+      "ssr": "exclude",
+      "resolved": "party-js",
+      "registry": {
+        "version": "3.0.0",
+        "released": "2026-11-04",
+        "license": "MIT",
+        "unpacked_bytes": 150144,
+        "advisories": []
+      },
+      "flags": [],
+      "status": "deferred"
+    },
+    {
+      "requested": "react-spring",
+      "category": "animation",
+      "purpose": "Decorative motion and transitions",
+      "boundary": "browser",
+      "framework": "react",
+      "ssr": "exclude",
+      "resolved": "react-spring",
+      "registry": {
+        "version": "10.0.4",
+        "released": "2026-05-22",
+        "license": "MIT",
+        "unpacked_bytes": 7228,
+        "advisories": []
+      },
+      "flags": [],
+      "status": "deferred"
+    },
+    {
+      "requested": "zustand",
+      "category": "state",
+      "purpose": "Reactive state and immutable updates",
+      "boundary": "shared",
+      "framework": "neutral",
+      "ssr": "untested",
+      "resolved": "zustand",
+      "registry": {
+        "version": "5.1.1",
+        "released": "2026-12-22",
+        "license": "MIT",
+        "unpacked_bytes": 112261,
+        "advisories": []
+      },
+      "flags": [
+        "recent-release"
+      ],
+      "status": "blocked"
+    },
+    {
+      "requested": "jotai",
+      "category": "state",
+      "purpose": "Reactive state and immutable updates",
+      "boundary": "shared",
+      "framework": "neutral",
+      "ssr": "untested",
+      "resolved": "jotai",
+      "registry": {
+        "version": "3.1.1",
+        "released": "2026-12-22",
+        "license": "MIT",
+        "unpacked_bytes": 113015,
+        "advisories": []
+      },
+      "flags": [
+        "recent-release"
+      ],
+      "status": "blocked"
+    },
+    {
+      "requested": "@tanstack/react-query",
+      "category": "state",
+      "purpose": "Query caching and request state",
+      "boundary": "shared",
+      "framework": "react",
+      "ssr": "untested",
+      "resolved": "@tanstack/react-query",
+      "registry": {
+        "version": "5.109.0",
+        "released": "2026-12-27",
+        "license": "MIT",
+        "unpacked_bytes": 1839762,
+        "advisories": []
+      },
+      "flags": [
+        "recent-release"
+      ],
+      "status": "blocked"
+    },
+    {
+      "requested": "@tanstack/vue-query",
+      "category": "state",
+      "purpose": "Query caching and request state",
+      "boundary": "shared",
+      "framework": "vue",
+      "ssr": "untested",
+      "resolved": "@tanstack/vue-query",
+      "registry": {
+        "version": "5.109.0",
+        "released": "2026-12-27",
+        "license": "MIT",
+        "unpacked_bytes": 1729280,
+        "advisories": []
+      },
+      "flags": [
+        "recent-release"
+      ],
+      "status": "blocked"
+    },
+    {
+      "requested": "swr",
+      "category": "state",
+      "purpose": "Query caching and request state",
+      "boundary": "shared",
+      "framework": "react",
+      "ssr": "untested",
+      "resolved": "swr",
+      "registry": {
+        "version": "2.5.1",
+        "released": "2026-08-12",
+        "license": "MIT",
+        "unpacked_bytes": 320306,
+        "advisories": []
+      },
+      "flags": [],
+      "status": "deferred"
+    },
+    {
+      "requested": "valtio",
+      "category": "state",
+      "purpose": "Reactive state and immutable updates",
+      "boundary": "shared",
+      "framework": "neutral",
+      "ssr": "untested",
+      "resolved": "valtio",
+      "registry": {
+        "version": "3.0.0-alpha.0",
+        "released": "2026-12-24",
+        "license": "MIT",
+        "unpacked_bytes": 135164,
+        "advisories": []
+      },
+      "flags": [
+        "recent-release",
+        "prerelease"
+      ],
+      "status": "blocked"
+    },
+    {
+      "requested": "xstate",
+      "category": "state",
+      "purpose": "Reactive state and immutable updates",
+      "boundary": "shared",
+      "framework": "neutral",
+      "ssr": "untested",
+      "resolved": "xstate",
+      "registry": {
+        "version": "5.33.5",
+        "released": "2026-12-06",
+        "license": "MIT",
+        "unpacked_bytes": 2322626,
+        "advisories": []
+      },
+      "flags": [],
+      "status": "deferred"
+    },
+    {
+      "requested": "nanostores",
+      "category": "state",
+      "purpose": "Reactive state and immutable updates",
+      "boundary": "shared",
+      "framework": "neutral",
+      "ssr": "untested",
+      "resolved": "nanostores",
+      "registry": {
+        "version": "1.5.5",
+        "released": "2026-10-06",
+        "license": "MIT",
+        "unpacked_bytes": 55000,
+        "advisories": []
+      },
+      "flags": [],
+      "status": "trial",
+      "fixture": "fixtures/nanostores.mjs",
+      "lock_sha256": "641df6668f38cdcb98087d195329ee72900cf578944180b23d29666b9275dc67"
+    },
+    {
+      "requested": "pinia",
+      "category": "state",
+      "purpose": "Reactive state and immutable updates",
+      "boundary": "shared",
+      "framework": "vue",
+      "ssr": "untested",
+      "resolved": "pinia",
+      "registry": {
+        "version": "4.1.1",
+        "released": "2026-12-16",
+        "license": "MIT",
+        "unpacked_bytes": 193591,
+        "advisories": []
+      },
+      "flags": [],
+      "status": "deferred"
+    },
+    {
+      "requested": "immer",
+      "category": "state",
+      "purpose": "Reactive state and immutable updates",
+      "boundary": "shared",
+      "framework": "neutral",
+      "ssr": "untested",
+      "resolved": "immer",
+      "registry": {
+        "version": "11.2.26",
+        "released": "2026-12-22",
+        "license": "MIT",
+        "unpacked_bytes": 1176084,
+        "advisories": []
+      },
+      "flags": [
+        "recent-release"
+      ],
+      "status": "blocked"
+    },
+    {
+      "requested": "mutative",
+      "category": "state",
+      "purpose": "Reactive state and immutable updates",
+      "boundary": "shared",
+      "framework": "neutral",
+      "ssr": "untested",
+      "resolved": "mutative",
+      "registry": {
+        "version": "2.1.0",
+        "released": "2026-12-26",
+        "license": "MIT",
+        "unpacked_bytes": 991022,
+        "advisories": []
+      },
+      "flags": [
+        "recent-release"
+      ],
+      "status": "blocked"
+    },
+    {
+      "requested": "redux-toolkit",
+      "category": "state",
+      "purpose": "Reactive state and immutable updates",
+      "boundary": "shared",
+      "framework": "neutral",
+      "ssr": "untested",
+      "resolved": null,
+      "registry": {
+        "version": "1.1.2",
+        "released": "2015-10-21",
+        "license": null,
+        "unpacked_bytes": null,
+        "advisories": []
+      },
+      "flags": [
+        "ambiguous",
+        "review-maintenance",
+        "review-license"
+      ],
+      "status": "blocked",
+      "investigate": "@reduxjs/toolkit"
+    },
+    {
+      "requested": "legend-state",
+      "category": "state",
+      "purpose": "Reactive state and immutable updates",
+      "boundary": "shared",
+      "framework": "neutral",
+      "ssr": "untested",
+      "resolved": null,
+      "registry": null,
+      "flags": [
+        "unavailable"
+      ],
+      "status": "blocked",
+      "investigate": "@legendapp/state"
+    },
+    {
+      "requested": "mobx",
+      "category": "state",
+      "purpose": "Reactive state and immutable updates",
+      "boundary": "shared",
+      "framework": "neutral",
+      "ssr": "untested",
+      "resolved": "mobx",
+      "registry": {
+        "version": "7.1.9",
+        "released": "2026-12-26",
+        "license": "MIT",
+        "unpacked_bytes": 4995470,
+        "advisories": []
+      },
+      "flags": [
+        "recent-release"
+      ],
+      "status": "blocked"
+    },
+    {
+      "requested": "effector",
+      "category": "state",
+      "purpose": "Reactive state and immutable updates",
+      "boundary": "shared",
+      "framework": "neutral",
+      "ssr": "untested",
+      "resolved": "effector",
+      "registry": {
+        "version": "23.5.2",
+        "released": "2026-11-24",
+        "license": "MIT",
+        "unpacked_bytes": 1701577,
+        "advisories": []
+      },
+      "flags": [],
+      "status": "deferred"
+    },
+    {
+      "requested": "trpc",
+      "category": "network",
+      "purpose": "HTTP, RPC and request handling",
+      "boundary": "shared",
+      "framework": "neutral",
+      "ssr": "untested",
+      "resolved": null,
+      "registry": {
+        "version": "0.11.3",
+        "released": "2020-12-15",
+        "license": "MIT",
+        "unpacked_bytes": 75679,
+        "advisories": []
+      },
+      "flags": [
+        "ambiguous",
+        "deprecated",
+        "review-maintenance"
+      ],
+      "status": "blocked",
+      "investigate": "@trpc/client"
+    },
+    {
+      "requested": "hono",
+      "category": "network",
+      "purpose": "HTTP, RPC and request handling",
+      "boundary": "shared",
+      "framework": "neutral",
+      "ssr": "untested",
+      "resolved": "hono",
+      "registry": {
+        "version": "5.0.6",
+        "released": "2026-12-26",
+        "license": "MIT",
+        "unpacked_bytes": 713057,
+        "advisories": []
+      },
+      "flags": [
+        "recent-release"
+      ],
+      "status": "blocked"
+    },
+    {
+      "requested": "ky",
+      "category": "network",
+      "purpose": "HTTP, RPC and request handling",
+      "boundary": "shared",
+      "framework": "neutral",
+      "ssr": "untested",
+      "resolved": "ky",
+      "registry": {
+        "version": "2.3.0",
+        "released": "2026-12-09",
+        "license": "MIT",
+        "unpacked_bytes": 605752,
+        "advisories": []
+      },
+      "flags": [
+        "native-alternative"
+      ],
+      "status": "trial",
+      "native": "fetch",
+      "fixture": "fixtures/ky.mjs",
+      "lock_sha256": "0be211852986eda2bc408845d25e78f346adc83fd82db3f90ecca0e6d5ec3eae"
+    },
+    {
+      "requested": "ofetch",
+      "category": "network",
+      "purpose": "HTTP, RPC and request handling",
+      "boundary": "shared",
+      "framework": "neutral",
+      "ssr": "untested",
+      "resolved": "ofetch",
+      "registry": {
+        "version": "1.5.1",
+        "released": "2025-11-01",
+        "license": "MIT",
+        "unpacked_bytes": 63925,
+        "advisories": []
+      },
+      "flags": [
+        "native-alternative"
+      ],
+      "status": "deferred",
+      "native": "fetch"
+    },
+    {
+      "requested": "axios",
+      "category": "network",
+      "purpose": "HTTP, RPC and request handling",
+      "boundary": "shared",
+      "framework": "neutral",
+      "ssr": "untested",
+      "resolved": "axios",
+      "registry": {
+        "version": "1.23.0",
+        "released": "2026-12-22",
+        "license": "MIT",
+        "unpacked_bytes": 2509028,
+        "advisories": []
+      },
+      "flags": [
+        "native-alternative",
+        "recent-release"
+      ],
+      "status": "blocked",
+      "native": "fetch"
+    },
+    {
+      "requested": "graphql-request",
+      "category": "state",
+      "purpose": "Query caching and request state",
+      "boundary": "shared",
+      "framework": "neutral",
+      "ssr": "untested",
+      "resolved": "graphql-request",
+      "registry": {
+        "version": "7.4.0",
+        "released": "2025-12-12",
+        "license": "MIT",
+        "unpacked_bytes": 419959,
+        "advisories": []
+      },
+      "flags": [],
+      "status": "deferred"
+    },
+    {
+      "requested": "urql",
+      "category": "state",
+      "purpose": "Query caching and request state",
+      "boundary": "shared",
+      "framework": "react",
+      "ssr": "untested",
+      "resolved": "urql",
+      "registry": {
+        "version": "5.0.5",
+        "released": "2026-12-05",
+        "license": "MIT",
+        "unpacked_bytes": 144284,
+        "advisories": []
+      },
+      "flags": [],
+      "status": "deferred"
+    },
+    {
+      "requested": "apollo-client",
+      "category": "state",
+      "purpose": "Query caching and request state",
+      "boundary": "shared",
+      "framework": "neutral",
+      "ssr": "untested",
+      "resolved": null,
+      "registry": {
+        "version": "2.6.10",
+        "released": "2020-05-14",
+        "license": "MIT",
+        "unpacked_bytes": 1154382,
+        "advisories": []
+      },
+      "flags": [
+        "renamed",
+        "review-maintenance"
+      ],
+      "status": "blocked",
+      "investigate": "@apollo/client"
+    },
+    {
+      "requested": "relay-runtime",
+      "category": "state",
+      "purpose": "Query caching and request state",
+      "boundary": "shared",
+      "framework": "neutral",
+      "ssr": "untested",
+      "resolved": "relay-runtime",
+      "registry": {
+        "version": "21.0.1",
+        "released": "2026-05-27",
+        "license": "MIT",
+        "unpacked_bytes": 2408080,
+        "advisories": []
+      },
+      "flags": [],
+      "status": "deferred"
+    },
+    {
+      "requested": "colord",
+      "category": "canvas",
+      "purpose": "Color processing and palette extraction",
+      "boundary": "shared",
+      "framework": "neutral",
+      "ssr": "untested",
+      "resolved": "colord",
+      "registry": {
+        "version": "2.14.1",
+        "released": "2026-11-25",
+        "license": "MIT",
+        "unpacked_bytes": 171425,
+        "advisories": []
+      },
+      "flags": [],
+      "status": "deferred"
+    },
+    {
+      "requested": "@xyflow/react",
+      "category": "diagrams",
+      "purpose": "Interactive graph and diagram views",
+      "boundary": "browser",
+      "framework": "react",
+      "ssr": "exclude",
+      "resolved": "@xyflow/react",
+      "registry": {
+        "version": "13.1.0",
+        "released": "2026-12-10",
+        "license": "MIT",
+        "unpacked_bytes": 1340551,
+        "advisories": []
+      },
+      "flags": [],
+      "status": "deferred"
+    },
+    {
+      "requested": "@xyflow/vue",
+      "category": "diagrams",
+      "purpose": "Interactive graph and diagram views",
+      "boundary": "browser",
+      "framework": "vue",
+      "ssr": "exclude",
+      "resolved": "@xyflow/vue",
+      "registry": {
+        "version": "2.1.0",
+        "released": "2026-12-10",
+        "license": "MIT",
+        "unpacked_bytes": 1694843,
+        "advisories": []
+      },
+      "flags": [],
+      "status": "deferred"
+    },
+    {
+      "requested": "recharts",
+      "category": "diagrams",
+      "purpose": "Charts and data visualization",
+      "boundary": "browser",
+      "framework": "react",
+      "ssr": "exclude",
+      "resolved": "recharts",
+      "registry": {
+        "version": "3.11.3",
+        "released": "2026-11-29",
+        "license": "MIT",
+        "unpacked_bytes": 8951517,
+        "advisories": []
+      },
+      "flags": [],
+      "status": "deferred"
+    },
+    {
+      "requested": "echarts",
+      "category": "diagrams",
+      "purpose": "Charts and data visualization",
+      "boundary": "shared",
+      "framework": "neutral",
+      "ssr": "untested",
+      "resolved": "echarts",
+      "registry": {
+        "version": "6.1.0",
+        "released": "2026-05-19",
+        "license": "Apache-2.0",
+        "unpacked_bytes": 60297703,
+        "advisories": []
+      },
+      "flags": [],
+      "status": "deferred"
+    },
+    {
+      "requested": "chart.js",
+      "category": "diagrams",
+      "purpose": "Charts and data visualization",
+      "boundary": "browser",
+      "framework": "neutral",
+      "ssr": "exclude",
+      "resolved": "chart.js",
+      "registry": {
+        "version": "4.6.4",
+        "released": "2026-12-24",
+        "license": "MIT",
+        "unpacked_bytes": 6707006,
+        "advisories": []
+      },
+      "flags": [
+        "recent-release"
+      ],
+      "status": "blocked"
+    },
+    {
+      "requested": "visx",
+      "category": "diagrams",
+      "purpose": "Charts and data visualization",
+      "boundary": "browser",
+      "framework": "react",
+      "ssr": "exclude",
+      "resolved": null,
+      "registry": null,
+      "flags": [
+        "unavailable"
+      ],
+      "status": "blocked",
+      "investigate": "@visx/visx"
+    },
+    {
+      "requested": "d3",
+      "category": "diagrams",
+      "purpose": "Charts and data visualization",
+      "boundary": "shared",
+      "framework": "neutral",
+      "ssr": "untested",
+      "resolved": "d3",
+      "registry": {
+        "version": "7.9.2",
+        "released": "2026-11-03",
+        "license": "ISC",
+        "unpacked_bytes": 881539,
+        "advisories": []
+      },
+      "flags": [],
+      "status": "deferred"
+    },
+    {
+      "requested": "apexcharts",
+      "category": "diagrams",
+      "purpose": "Charts and data visualization",
+      "boundary": "shared",
+      "framework": "neutral",
+      "ssr": "untested",
+      "resolved": "apexcharts",
+      "registry": {
+        "version": "8.10.2",
+        "released": "2026-12-26",
+        "license": "SEE LICENSE IN LICENSE.md",
+        "unpacked_bytes": 31559276,
+        "advisories": []
+      },
+      "flags": [
+        "recent-release",
+        "review-license"
+      ],
+      "status": "blocked"
+    },
+    {
+      "requested": "nivo",
+      "category": "diagrams",
+      "purpose": "Charts and data visualization",
+      "boundary": "browser",
+      "framework": "react",
+      "ssr": "exclude",
+      "resolved": null,
+      "registry": {
+        "version": "0.31.0",
+        "released": "2017-12-04",
+        "license": null,
+        "unpacked_bytes": null,
+        "advisories": []
+      },
+      "flags": [
+        "ambiguous",
+        "deprecated",
+        "review-maintenance",
+        "review-license"
+      ],
+      "status": "blocked",
+      "investigate": "@nivo/core"
+    },
+    {
+      "requested": "fabric",
+      "category": "canvas",
+      "purpose": "Drawing, physics and rendering",
+      "boundary": "browser",
+      "framework": "neutral",
+      "ssr": "exclude",
+      "resolved": "fabric",
+      "registry": {
+        "version": "7.4.0",
+        "released": "2026-05-18",
+        "license": "MIT",
+        "unpacked_bytes": 22222881,
+        "advisories": []
+      },
+      "flags": [],
+      "status": "deferred"
+    },
+    {
+      "requested": "konva",
+      "category": "canvas",
+      "purpose": "Drawing, physics and rendering",
+      "boundary": "browser",
+      "framework": "neutral",
+      "ssr": "exclude",
+      "resolved": "konva",
+      "registry": {
+        "version": "10.14.0",
+        "released": "2026-12-09",
+        "license": "MIT",
+        "unpacked_bytes": 1958656,
+        "advisories": []
+      },
+      "flags": [],
+      "status": "trial",
+      "fixture": "fixtures/konva.mjs",
+      "lock_sha256": "55d74e807299bfd0c5a7e58b5acdecce2b447ccd70dcb3c7f6b97d4b0c4d26e1"
+    },
+    {
+      "requested": "react-konva",
+      "category": "canvas",
+      "purpose": "Drawing, physics and rendering",
+      "boundary": "browser",
+      "framework": "react",
+      "ssr": "exclude",
+      "resolved": "react-konva",
+      "registry": {
+        "version": "19.3.2",
+        "released": "2026-10-15",
+        "license": "MIT",
+        "unpacked_bytes": 100539,
+        "advisories": []
+      },
+      "flags": [],
+      "status": "deferred"
+    },
+    {
+      "requested": "regl",
+      "category": "canvas",
+      "purpose": "Drawing, physics and rendering",
+      "boundary": "browser",
+      "framework": "neutral",
+      "ssr": "exclude",
+      "resolved": "regl",
+      "registry": {
+        "version": "2.1.1",
+        "released": "2024-11-12",
+        "license": "MIT",
+        "unpacked_bytes": 1213228,
+        "advisories": []
+      },
+      "flags": [
+        "review-maintenance"
+      ],
+      "status": "blocked"
+    },
+    {
+      "requested": "two.js",
+      "category": "canvas",
+      "purpose": "Drawing, physics and rendering",
+      "boundary": "browser",
+      "framework": "neutral",
+      "ssr": "exclude",
+      "resolved": "two.js",
+      "registry": {
+        "version": "0.8.26",
+        "released": "2026-12-08",
+        "license": "MIT",
+        "unpacked_bytes": 2208251,
+        "advisories": []
+      },
+      "flags": [],
+      "status": "deferred"
+    },
+    {
+      "requested": "mermaid",
+      "category": "diagrams",
+      "purpose": "Interactive graph and diagram views",
+      "boundary": "browser",
+      "framework": "neutral",
+      "ssr": "exclude",
+      "resolved": "mermaid",
+      "registry": {
+        "version": "13.0.0",
+        "released": "2026-12-16",
+        "license": "MIT",
+        "unpacked_bytes": 16729535,
+        "advisories": []
+      },
+      "flags": [],
+      "status": "deferred"
+    },
+    {
+      "requested": "leader-line",
+      "category": "diagrams",
+      "purpose": "Interactive graph and diagram views",
+      "boundary": "browser",
+      "framework": "neutral",
+      "ssr": "exclude",
+      "resolved": "leader-line",
+      "registry": {
+        "version": "1.0.8",
+        "released": "2025-04-11",
+        "license": "MIT",
+        "unpacked_bytes": 147803,
+        "advisories": []
+      },
+      "flags": [],
+      "status": "deferred"
+    },
+    {
+      "requested": "panzoom",
+      "category": "animation",
+      "purpose": "Carousel and viewport movement",
+      "boundary": "browser",
+      "framework": "neutral",
+      "ssr": "exclude",
+      "resolved": null,
+      "registry": {
+        "version": "9.4.4",
+        "released": "2026-03-26",
+        "license": "MIT",
+        "unpacked_bytes": 719295,
+        "advisories": []
+      },
+      "flags": [
+        "ambiguous"
+      ],
+      "status": "blocked",
+      "investigate": "@panzoom/panzoom"
+    },
+    {
+      "requested": "react-grid-layout",
+      "category": "animation",
+      "purpose": "Drag, grid and responsive layout",
+      "boundary": "browser",
+      "framework": "react",
+      "ssr": "exclude",
+      "resolved": "react-grid-layout",
+      "registry": {
+        "version": "3.1.0",
+        "released": "2026-12-17",
+        "license": "MIT",
+        "unpacked_bytes": 548788,
+        "advisories": []
+      },
+      "flags": [
+        "native-alternative"
+      ],
+      "status": "deferred",
+      "native": "CSS Grid"
+    },
+    {
+      "requested": "muuri",
+      "category": "animation",
+      "purpose": "Drag, grid and responsive layout",
+      "boundary": "browser",
+      "framework": "neutral",
+      "ssr": "exclude",
+      "resolved": "muuri",
+      "registry": {
+        "version": "0.9.5",
+        "released": "2021-07-09",
+        "license": "MIT",
+        "unpacked_bytes": 1002052,
+        "advisories": []
+      },
+      "flags": [
+        "native-alternative",
+        "review-maintenance"
+      ],
+      "status": "blocked",
+      "native": "CSS Grid"
+    },
+    {
+      "requested": "gridstack",
+      "category": "animation",
+      "purpose": "Drag, grid and responsive layout",
+      "boundary": "browser",
+      "framework": "neutral",
+      "ssr": "exclude",
+      "resolved": "gridstack",
+      "registry": {
+        "version": "14.1.2",
+        "released": "2026-12-27",
+        "license": "MIT",
+        "unpacked_bytes": 2285670,
+        "advisories": []
+      },
+      "flags": [
+        "native-alternative",
+        "recent-release"
+      ],
+      "status": "blocked",
+      "native": "CSS Grid"
+    },
+    {
+      "requested": "uplot",
+      "category": "diagrams",
+      "purpose": "Charts and data visualization",
+      "boundary": "browser",
+      "framework": "neutral",
+      "ssr": "exclude",
+      "resolved": "uplot",
+      "registry": {
+        "version": "1.6.32",
+        "released": "2025-03-14",
+        "license": "MIT",
+        "unpacked_bytes": 545468,
+        "advisories": []
+      },
+      "flags": [],
+      "status": "trial",
+      "fixture": "fixtures/uplot.mjs",
+      "lock_sha256": "ded4575124c01e0d01e8c71c5a61eb6cb80b0fd2dd92e6c1090b9dd893929a6d"
+    },
+    {
+      "requested": "p5",
+      "category": "canvas",
+      "purpose": "Drawing, physics and rendering",
+      "boundary": "browser",
+      "framework": "neutral",
+      "ssr": "exclude",
+      "resolved": "p5",
+      "registry": {
+        "version": "2.4.0",
+        "released": "2026-11-11",
+        "license": "LGPL-2.1",
+        "unpacked_bytes": 16414944,
+        "advisories": []
+      },
+      "flags": [
+        "review-license"
+      ],
+      "status": "blocked"
+    },
+    {
+      "requested": "billboard.js",
+      "category": "diagrams",
+      "purpose": "Charts and data visualization",
+      "boundary": "browser",
+      "framework": "neutral",
+      "ssr": "exclude",
+      "resolved": "billboard.js",
+      "registry": {
+        "version": "4.2.1",
+        "released": "2026-12-21",
+        "license": "MIT",
+        "unpacked_bytes": 15059295,
+        "advisories": []
+      },
+      "flags": [
+        "recent-release"
+      ],
+      "status": "blocked"
+    },
+    {
+      "requested": "rough-charts",
+      "category": "diagrams",
+      "purpose": "Charts and data visualization",
+      "boundary": "browser",
+      "framework": "react",
+      "ssr": "exclude",
+      "resolved": "rough-charts",
+      "registry": {
+        "version": "0.5.0",
+        "released": "2020-05-23",
+        "license": "MIT",
+        "unpacked_bytes": 448241,
+        "advisories": []
+      },
+      "flags": [
+        "review-maintenance"
+      ],
+      "status": "blocked"
+    },
+    {
+      "requested": "cytoscape",
+      "category": "diagrams",
+      "purpose": "Interactive graph and diagram views",
+      "boundary": "shared",
+      "framework": "neutral",
+      "ssr": "untested",
+      "resolved": "cytoscape",
+      "registry": {
+        "version": "3.35.1",
+        "released": "2026-12-09",
+        "license": "MIT",
+        "unpacked_bytes": 5835687,
+        "advisories": []
+      },
+      "flags": [],
+      "status": "deferred"
+    },
+    {
+      "requested": "@tiptap/core",
+      "category": "content",
+      "purpose": "Rich text, source editors and syntax highlighting",
+      "boundary": "browser",
+      "framework": "neutral",
+      "ssr": "exclude",
+      "resolved": "@tiptap/core",
+      "registry": {
+        "version": "3.35.3",
+        "released": "2026-12-18",
+        "license": "MIT",
+        "unpacked_bytes": 3320489,
+        "advisories": []
+      },
+      "flags": [],
+      "status": "deferred"
+    },
+    {
+      "requested": "prosemirror-state",
+      "category": "content",
+      "purpose": "Rich text, source editors and syntax highlighting",
+      "boundary": "shared",
+      "framework": "neutral",
+      "ssr": "untested",
+      "resolved": "prosemirror-state",
+      "registry": {
+        "version": "1.4.4",
+        "released": "2025-10-23",
+        "license": "MIT",
+        "unpacked_bytes": 184018,
+        "advisories": []
+      },
+      "flags": [],
+      "status": "deferred"
+    },
+    {
+      "requested": "lexical",
+      "category": "content",
+      "purpose": "Rich text, source editors and syntax highlighting",
+      "boundary": "shared",
+      "framework": "neutral",
+      "ssr": "untested",
+      "resolved": "lexical",
+      "registry": {
+        "version": "0.54.0",
+        "released": "2026-12-02",
+        "license": "MIT",
+        "unpacked_bytes": 4190841,
+        "advisories": []
+      },
+      "flags": [],
+      "status": "deferred"
+    },
+    {
+      "requested": "slate",
+      "category": "content",
+      "purpose": "Rich text, source editors and syntax highlighting",
+      "boundary": "shared",
+      "framework": "neutral",
+      "ssr": "untested",
+      "resolved": "slate",
+      "registry": {
+        "version": "0.148.4",
+        "released": "2026-12-26",
+        "license": "MIT",
+        "unpacked_bytes": 2787436,
+        "advisories": []
+      },
+      "flags": [
+        "recent-release"
+      ],
+      "status": "blocked"
+    },
+    {
+      "requested": "quill",
+      "category": "content",
+      "purpose": "Rich text, source editors and syntax highlighting",
+      "boundary": "browser",
+      "framework": "neutral",
+      "ssr": "exclude",
+      "resolved": "quill",
+      "registry": {
+        "version": "2.0.3",
+        "released": "2024-11-30",
+        "license": "BSD-3-Clause",
+        "unpacked_bytes": 3036362,
+        "advisories": [
+          "GHSA-v3m3-f69x-jf25"
+        ]
+      },
+      "flags": [
+        "review-maintenance",
+        "advisory"
+      ],
+      "status": "blocked"
+    },
+    {
+      "requested": "monaco-editor",
+      "category": "content",
+      "purpose": "Rich text, source editors and syntax highlighting",
+      "boundary": "browser",
+      "framework": "neutral",
+      "ssr": "exclude",
+      "resolved": "monaco-editor",
+      "registry": {
+        "version": "0.58.0",
+        "released": "2026-11-23",
+        "license": "MIT",
+        "unpacked_bytes": 80070496,
+        "advisories": []
+      },
+      "flags": [],
+      "status": "deferred"
+    },
+    {
+      "requested": "@codemirror/view",
+      "category": "content",
+      "purpose": "Rich text, source editors and syntax highlighting",
+      "boundary": "browser",
+      "framework": "neutral",
+      "ssr": "exclude",
+      "resolved": "@codemirror/view",
+      "registry": {
+        "version": "6.44.5",
+        "released": "2026-12-24",
+        "license": "MIT",
+        "unpacked_bytes": 1291158,
+        "advisories": []
+      },
+      "flags": [
+        "recent-release"
+      ],
+      "status": "blocked"
+    },
+    {
+      "requested": "shiki",
+      "category": "content",
+      "purpose": "Rich text, source editors and syntax highlighting",
+      "boundary": "shared",
+      "framework": "neutral",
+      "ssr": "untested",
+      "resolved": "shiki",
+      "registry": {
+        "version": "4.8.2",
+        "released": "2026-12-22",
+        "license": "MIT",
+        "unpacked_bytes": 611647,
+        "advisories": []
+      },
+      "flags": [
+        "binary-review",
+        "recent-release"
+      ],
+      "status": "blocked"
+    },
+    {
+      "requested": "prismjs",
+      "category": "content",
+      "purpose": "Rich text, source editors and syntax highlighting",
+      "boundary": "shared",
+      "framework": "neutral",
+      "ssr": "untested",
+      "resolved": "prismjs",
+      "registry": {
+        "version": "1.30.0",
+        "released": "2025-03-10",
+        "license": "MIT",
+        "unpacked_bytes": 2052735,
+        "advisories": []
+      },
+      "flags": [],
+      "status": "trial",
+      "fixture": "fixtures/prismjs.mjs",
+      "lock_sha256": "a15cbf1e3db55bc4c97df5cda13266b9bd426e38bb1afac3f88f594611ff2dd6"
+    },
+    {
+      "requested": "marked",
+      "category": "content",
+      "purpose": "Content pipelines, markup parsing and sanitization",
+      "boundary": "shared",
+      "framework": "neutral",
+      "ssr": "untested",
+      "resolved": "marked",
+      "registry": {
+        "version": "18.4.4",
+        "released": "2026-12-22",
+        "license": "MIT",
+        "unpacked_bytes": 788986,
+        "advisories": []
+      },
+      "flags": [
+        "recent-release"
+      ],
+      "status": "blocked"
+    },
+    {
+      "requested": "unified",
+      "category": "content",
+      "purpose": "Content pipelines, markup parsing and sanitization",
+      "boundary": "shared",
+      "framework": "neutral",
+      "ssr": "untested",
+      "resolved": "unified",
+      "registry": {
+        "version": "11.0.5",
+        "released": "2024-06-19",
+        "license": "MIT",
+        "unpacked_bytes": 145932,
+        "advisories": []
+      },
+      "flags": [
+        "review-maintenance"
+      ],
+      "status": "blocked"
+    },
+    {
+      "requested": "remark-parse",
+      "category": "content",
+      "purpose": "Content pipelines, markup parsing and sanitization",
+      "boundary": "shared",
+      "framework": "neutral",
+      "ssr": "untested",
+      "resolved": "remark-parse",
+      "registry": {
+        "version": "11.0.0",
+        "released": "2023-09-18",
+        "license": "MIT",
+        "unpacked_bytes": 19481,
+        "advisories": []
+      },
+      "flags": [
+        "review-maintenance"
+      ],
+      "status": "blocked"
+    },
+    {
+      "requested": "rehype-stringify",
+      "category": "content",
+      "purpose": "Content pipelines, markup parsing and sanitization",
+      "boundary": "shared",
+      "framework": "neutral",
+      "ssr": "untested",
+      "resolved": "rehype-stringify",
+      "registry": {
+        "version": "10.0.1",
+        "released": "2024-09-27",
+        "license": "MIT",
+        "unpacked_bytes": 20197,
+        "advisories": []
+      },
+      "flags": [
+        "review-maintenance"
+      ],
+      "status": "blocked"
+    },
+    {
+      "requested": "react-markdown",
+      "category": "content",
+      "purpose": "Content pipelines, markup parsing and sanitization",
+      "boundary": "shared",
+      "framework": "react",
+      "ssr": "untested",
+      "resolved": "react-markdown",
+      "registry": {
+        "version": "10.1.0",
+        "released": "2025-03-07",
+        "license": "MIT",
+        "unpacked_bytes": 52637,
+        "advisories": []
+      },
+      "flags": [],
+      "status": "deferred"
+    },
+    {
+      "requested": "dompurify",
+      "category": "content",
+      "purpose": "Content pipelines, markup parsing and sanitization",
+      "boundary": "browser",
+      "framework": "neutral",
+      "ssr": "exclude",
+      "resolved": "dompurify",
+      "registry": {
+        "version": "3.5.2",
+        "released": "2026-12-20",
+        "license": "(MPL-2.0 OR Apache-2.0)",
+        "unpacked_bytes": 829098,
+        "advisories": []
+      },
+      "flags": [
+        "review-license"
+      ],
+      "status": "blocked"
+    },
+    {
+      "requested": "sanitize-html",
+      "category": "content",
+      "purpose": "Content pipelines, markup parsing and sanitization",
+      "boundary": "node",
+      "framework": "neutral",
+      "ssr": "exclude",
+      "resolved": "sanitize-html",
+      "registry": {
+        "version": "2.19.0",
+        "released": "2026-12-16",
+        "license": "MIT",
+        "unpacked_bytes": 105691,
+        "advisories": []
+      },
+      "flags": [],
+      "status": "deferred"
+    },
+    {
+      "requested": "jspdf",
+      "category": "documents",
+      "purpose": "Document, PDF and tabular import or export",
+      "boundary": "shared",
+      "framework": "neutral",
+      "ssr": "untested",
+      "resolved": "jspdf",
+      "registry": {
+        "version": "4.2.1",
+        "released": "2026-03-17",
+        "license": "MIT",
+        "unpacked_bytes": 30192058,
+        "advisories": []
+      },
+      "flags": [],
+      "status": "deferred"
+    },
+    {
+      "requested": "@react-pdf/renderer",
+      "category": "documents",
+      "purpose": "Document, PDF and tabular import or export",
+      "boundary": "shared",
+      "framework": "react",
+      "ssr": "untested",
+      "resolved": "@react-pdf/renderer",
+      "registry": {
+        "version": "4.9.2",
+        "released": "2026-11-26",
+        "license": "MIT",
+        "unpacked_bytes": 319825,
+        "advisories": []
+      },
+      "flags": [],
+      "status": "deferred"
+    },
+    {
+      "requested": "pdfjs-dist",
+      "category": "documents",
+      "purpose": "Document, PDF and tabular import or export",
+      "boundary": "shared",
+      "framework": "neutral",
+      "ssr": "untested",
+      "resolved": "pdfjs-dist",
+      "registry": {
+        "version": "6.5.438",
+        "released": "2026-11-01",
+        "license": "Apache-2.0",
+        "unpacked_bytes": 37616588,
+        "advisories": []
+      },
+      "flags": [],
+      "status": "deferred"
+    },
+    {
+      "requested": "docx",
+      "category": "documents",
+      "purpose": "Document, PDF and tabular import or export",
+      "boundary": "shared",
+      "framework": "neutral",
+      "ssr": "untested",
+      "resolved": "docx",
+      "registry": {
+        "version": "9.21.0",
+        "released": "2026-12-24",
+        "license": "MIT",
+        "unpacked_bytes": 21344851,
+        "advisories": []
+      },
+      "flags": [
+        "recent-release"
+      ],
+      "status": "blocked"
+    },
+    {
+      "requested": "xlsx",
+      "category": "documents",
+      "purpose": "Document, PDF and tabular import or export",
+      "boundary": "shared",
+      "framework": "neutral",
+      "ssr": "untested",
+      "resolved": "xlsx",
+      "registry": {
+        "version": "0.18.5",
+        "released": "2022-03-24",
+        "license": "Apache-2.0",
+        "unpacked_bytes": 7499035,
+        "advisories": [
+          "GHSA-4r6h-8v6p-xvw6",
+          "GHSA-5pgg-2g8v-p4x9"
+        ]
+      },
+      "flags": [
+        "review-maintenance",
+        "advisory"
+      ],
+      "status": "blocked"
+    },
+    {
+      "requested": "papaparse",
+      "category": "documents",
+      "purpose": "Document, PDF and tabular import or export",
+      "boundary": "shared",
+      "framework": "neutral",
+      "ssr": "untested",
+      "resolved": "papaparse",
+      "registry": {
+        "version": "5.7.2",
+        "released": "2026-12-14",
+        "license": "MIT",
+        "unpacked_bytes": 555700,
+        "advisories": []
+      },
+      "flags": [],
+      "status": "trial",
+      "fixture": "fixtures/papaparse.mjs",
+      "lock_sha256": "66104cf04b1a4905f1512e3977cb34472adc85271caf7095afa249020e55777c"
+    },
+    {
+      "requested": "turndown",
+      "category": "documents",
+      "purpose": "Document, PDF and tabular import or export",
+      "boundary": "shared",
+      "framework": "neutral",
+      "ssr": "untested",
+      "resolved": "turndown",
+      "registry": {
+        "version": "7.2.5",
+        "released": "2026-11-04",
+        "license": "MIT",
+        "unpacked_bytes": 193256,
+        "advisories": []
+      },
+      "flags": [],
+      "status": "deferred"
+    },
+    {
+      "requested": "diff",
+      "category": "documents",
+      "purpose": "Change comparison and presentation",
+      "boundary": "shared",
+      "framework": "neutral",
+      "ssr": "untested",
+      "resolved": "diff",
+      "registry": {
+        "version": "10.0.1",
+        "released": "2026-12-23",
+        "license": "BSD-3-Clause",
+        "unpacked_bytes": 822172,
+        "advisories": []
+      },
+      "flags": [
+        "recent-release"
+      ],
+      "status": "blocked"
+    },
+    {
+      "requested": "diff2html",
+      "category": "documents",
+      "purpose": "Change comparison and presentation",
+      "boundary": "shared",
+      "framework": "neutral",
+      "ssr": "untested",
+      "resolved": "diff2html",
+      "registry": {
+        "version": "3.8.32",
+        "released": "2026-12-26",
+        "license": "MIT",
+        "unpacked_bytes": 2452986,
+        "advisories": []
+      },
+      "flags": [
+        "recent-release"
+      ],
+      "status": "blocked"
+    },
+    {
+      "requested": "zod",
+      "category": "validation",
+      "purpose": "Schemas and runtime validation",
+      "boundary": "shared",
+      "framework": "neutral",
+      "ssr": "untested",
+      "resolved": "zod",
+      "registry": {
+        "version": "4.6.7",
+        "released": "2026-10-12",
+        "license": "MIT",
+        "unpacked_bytes": 6148944,
+        "advisories": []
+      },
+      "flags": [],
+      "status": "deferred"
+    },
+    {
+      "requested": "valibot",
+      "category": "validation",
+      "purpose": "Schemas and runtime validation",
+      "boundary": "shared",
+      "framework": "neutral",
+      "ssr": "untested",
+      "resolved": "valibot",
+      "registry": {
+        "version": "1.6.0",
+        "released": "2026-12-04",
+        "license": "MIT",
+        "unpacked_bytes": 1893212,
+        "advisories": []
+      },
+      "flags": [],
+      "status": "trial",
+      "fixture": "fixtures/valibot.mjs",
+      "lock_sha256": "5b04ce1ab8a7b224178bc999a13f0cd293f8917e8363dd17362df56b602ce108"
+    },
+    {
+      "requested": "typebox",
+      "category": "validation",
+      "purpose": "Schemas and runtime validation",
+      "boundary": "shared",
+      "framework": "neutral",
+      "ssr": "untested",
+      "resolved": "typebox",
+      "registry": {
+        "version": "1.4.13",
+        "released": "2026-12-27",
+        "license": "MIT",
+        "unpacked_bytes": 1575414,
+        "advisories": []
+      },
+      "flags": [
+        "recent-release"
+      ],
+      "status": "blocked"
+    },
+    {
+      "requested": "arktype",
+      "category": "validation",
+      "purpose": "Schemas and runtime validation",
+      "boundary": "shared",
+      "framework": "neutral",
+      "ssr": "untested",
+      "resolved": "arktype",
+      "registry": {
+        "version": "3.0.11",
+        "released": "2026-12-18",
+        "license": "MIT",
+        "unpacked_bytes": 3317157,
+        "advisories": []
+      },
+      "flags": [],
+      "status": "deferred"
+    },
+    {
+      "requested": "yup",
+      "category": "validation",
+      "purpose": "Schemas and runtime validation",
+      "boundary": "shared",
+      "framework": "neutral",
+      "ssr": "untested",
+      "resolved": "yup",
+      "registry": {
+        "version": "1.7.1",
+        "released": "2025-09-21",
+        "license": "MIT",
+        "unpacked_bytes": 270432,
+        "advisories": []
+      },
+      "flags": [],
+      "status": "deferred"
+    },
+    {
+      "requested": "superstruct",
+      "category": "validation",
+      "purpose": "Schemas and runtime validation",
+      "boundary": "shared",
+      "framework": "neutral",
+      "ssr": "untested",
+      "resolved": "superstruct",
+      "registry": {
+        "version": "2.0.2",
+        "released": "2024-07-06",
+        "license": "MIT",
+        "unpacked_bytes": 182337,
+        "advisories": []
+      },
+      "flags": [
+        "review-maintenance"
+      ],
+      "status": "blocked"
+    },
+    {
+      "requested": "validator",
+      "category": "validation",
+      "purpose": "Schemas and runtime validation",
+      "boundary": "shared",
+      "framework": "neutral",
+      "ssr": "untested",
+      "resolved": "validator",
+      "registry": {
+        "version": "13.15.35",
+        "released": "2026-04-02",
+        "license": "MIT",
+        "unpacked_bytes": 824460,
+        "advisories": []
+      },
+      "flags": [],
+      "status": "deferred"
+    },
+    {
+      "requested": "mathjs",
+      "category": "validation",
+      "purpose": "Numeric operations, randomness and expressions",
+      "boundary": "shared",
+      "framework": "neutral",
+      "ssr": "untested",
+      "resolved": "mathjs",
+      "registry": {
+        "version": "15.3.0",
+        "released": "2026-11-23",
+        "license": "Apache-2.0",
+        "unpacked_bytes": 9549843,
+        "advisories": []
+      },
+      "flags": [],
+      "status": "deferred"
+    },
+    {
+      "requested": "decimal.js",
+      "category": "validation",
+      "purpose": "Numeric operations, randomness and expressions",
+      "boundary": "shared",
+      "framework": "neutral",
+      "ssr": "untested",
+      "resolved": "decimal.js",
+      "registry": {
+        "version": "10.6.0",
+        "released": "2025-07-06",
+        "license": "MIT",
+        "unpacked_bytes": 284347,
+        "advisories": []
+      },
+      "flags": [],
+      "status": "deferred"
+    },
+    {
+      "requested": "bignumber.js",
+      "category": "validation",
+      "purpose": "Numeric operations, randomness and expressions",
+      "boundary": "shared",
+      "framework": "neutral",
+      "ssr": "untested",
+      "resolved": "bignumber.js",
+      "registry": {
+        "version": "11.1.5",
+        "released": "2026-07-05",
+        "license": "MIT",
+        "unpacked_bytes": 500493,
+        "advisories": []
+      },
+      "flags": [],
+      "status": "deferred"
+    },
+    {
+      "requested": "fraction.js",
+      "category": "validation",
+      "purpose": "Numeric operations, randomness and expressions",
+      "boundary": "shared",
+      "framework": "neutral",
+      "ssr": "untested",
+      "resolved": "fraction.js",
+      "registry": {
+        "version": "5.3.4",
+        "released": "2025-08-22",
+        "license": "MIT",
+        "unpacked_bytes": 147709,
+        "advisories": []
+      },
+      "flags": [],
+      "status": "deferred"
+    },
+    {
+      "requested": "simplex-noise",
+      "category": "validation",
+      "purpose": "Numeric operations, randomness and expressions",
+      "boundary": "shared",
+      "framework": "neutral",
+      "ssr": "untested",
+      "resolved": "simplex-noise",
+      "registry": {
+        "version": "4.0.3",
+        "released": "2024-07-26",
+        "license": "MIT",
+        "unpacked_bytes": 108997,
+        "advisories": []
+      },
+      "flags": [
+        "review-maintenance"
+      ],
+      "status": "blocked"
+    },
+    {
+      "requested": "seedrandom",
+      "category": "validation",
+      "purpose": "Numeric operations, randomness and expressions",
+      "boundary": "shared",
+      "framework": "neutral",
+      "ssr": "untested",
+      "resolved": "seedrandom",
+      "registry": {
+        "version": "3.0.5",
+        "released": "2019-09-17",
+        "license": "MIT",
+        "unpacked_bytes": 374034,
+        "advisories": []
+      },
+      "flags": [
+        "native-alternative",
+        "review-maintenance"
+      ],
+      "status": "blocked",
+      "native": "crypto.getRandomValues for non-seeded randomness"
+    },
+    {
+      "requested": "expr-eval",
+      "category": "validation",
+      "purpose": "Numeric operations, randomness and expressions",
+      "boundary": "shared",
+      "framework": "neutral",
+      "ssr": "untested",
+      "resolved": "expr-eval",
+      "registry": {
+        "version": "2.0.2",
+        "released": "2019-09-28",
+        "license": "MIT",
+        "unpacked_bytes": 145577,
+        "advisories": [
+          "GHSA-jc85-fpwf-qm7x",
+          "GHSA-8gw3-rxh4-v6jx",
+          "GHSA-q9v2-7m5w-4693"
+        ]
+      },
+      "flags": [
+        "review-maintenance",
+        "advisory"
+      ],
+      "status": "blocked"
+    },
+    {
+      "requested": "lossless-json",
+      "category": "validation",
+      "purpose": "Data serialization, parsing and queries",
+      "boundary": "shared",
+      "framework": "neutral",
+      "ssr": "untested",
+      "resolved": "lossless-json",
+      "registry": {
+        "version": "4.3.4",
+        "released": "2026-11-18",
+        "license": "MIT",
+        "unpacked_bytes": 367581,
+        "advisories": []
+      },
+      "flags": [],
+      "status": "deferred"
+    },
+    {
+      "requested": "destr",
+      "category": "validation",
+      "purpose": "Data serialization, parsing and queries",
+      "boundary": "shared",
+      "framework": "neutral",
+      "ssr": "untested",
+      "resolved": "destr",
+      "registry": {
+        "version": "2.0.5",
+        "released": "2025-04-03",
+        "license": "MIT",
+        "unpacked_bytes": 11035,
+        "advisories": []
+      },
+      "flags": [
+        "native-alternative"
+      ],
+      "status": "deferred",
+      "native": "JSON.parse for strict JSON"
+    },
+    {
+      "requested": "superjson",
+      "category": "validation",
+      "purpose": "Data serialization, parsing and queries",
+      "boundary": "shared",
+      "framework": "neutral",
+      "ssr": "untested",
+      "resolved": "superjson",
+      "registry": {
+        "version": "2.2.7",
+        "released": "2026-11-21",
+        "license": "MIT",
+        "unpacked_bytes": 74673,
+        "advisories": []
+      },
+      "flags": [],
+      "status": "deferred"
+    },
+    {
+      "requested": "devalue",
+      "category": "validation",
+      "purpose": "Data serialization, parsing and queries",
+      "boundary": "shared",
+      "framework": "neutral",
+      "ssr": "untested",
+      "resolved": "devalue",
+      "registry": {
+        "version": "6.0.4",
+        "released": "2026-11-24",
+        "license": "MIT",
+        "unpacked_bytes": 136512,
+        "advisories": []
+      },
+      "flags": [],
+      "status": "deferred"
+    },
+    {
+      "requested": "flatted",
+      "category": "validation",
+      "purpose": "Data serialization, parsing and queries",
+      "boundary": "shared",
+      "framework": "neutral",
+      "ssr": "untested",
+      "resolved": "flatted",
+      "registry": {
+        "version": "3.6.1",
+        "released": "2026-12-04",
+        "license": "ISC",
+        "unpacked_bytes": 75958,
+        "advisories": []
+      },
+      "flags": [],
+      "status": "deferred"
+    },
+    {
+      "requested": "json5",
+      "category": "validation",
+      "purpose": "Data serialization, parsing and queries",
+      "boundary": "shared",
+      "framework": "neutral",
+      "ssr": "untested",
+      "resolved": "json5",
+      "registry": {
+        "version": "2.2.3",
+        "released": "2022-12-31",
+        "license": "MIT",
+        "unpacked_bytes": 235198,
+        "advisories": []
+      },
+      "flags": [
+        "review-maintenance"
+      ],
+      "status": "blocked"
+    },
+    {
+      "requested": "yaml",
+      "category": "validation",
+      "purpose": "Data serialization, parsing and queries",
+      "boundary": "shared",
+      "framework": "neutral",
+      "ssr": "untested",
+      "resolved": "yaml",
+      "registry": {
+        "version": "2.9.1",
+        "released": "2026-09-11",
+        "license": "ISC",
+        "unpacked_bytes": 686297,
+        "advisories": []
+      },
+      "flags": [],
+      "status": "deferred"
+    },
+    {
+      "requested": "toml",
+      "category": "validation",
+      "purpose": "Data serialization, parsing and queries",
+      "boundary": "node",
+      "framework": "neutral",
+      "ssr": "exclude",
+      "resolved": "toml",
+      "registry": {
+        "version": "5.0.1",
+        "released": "2026-10-12",
+        "license": "MIT",
+        "unpacked_bytes": 134125,
+        "advisories": []
+      },
+      "flags": [],
+      "status": "deferred"
+    },
+    {
+      "requested": "xml2js",
+      "category": "validation",
+      "purpose": "Data serialization, parsing and queries",
+      "boundary": "shared",
+      "framework": "neutral",
+      "ssr": "untested",
+      "resolved": "xml2js",
+      "registry": {
+        "version": "0.6.2",
+        "released": "2023-07-26",
+        "license": "MIT",
+        "unpacked_bytes": 3436188,
+        "advisories": []
+      },
+      "flags": [
+        "review-maintenance"
+      ],
+      "status": "blocked"
+    },
+    {
+      "requested": "fast-xml-parser",
+      "category": "validation",
+      "purpose": "Data serialization, parsing and queries",
+      "boundary": "shared",
+      "framework": "neutral",
+      "ssr": "untested",
+      "resolved": "fast-xml-parser",
+      "registry": {
+        "version": "5.12.2",
+        "released": "2026-12-24",
+        "license": "MIT",
+        "unpacked_bytes": 1343833,
+        "advisories": []
+      },
+      "flags": [
+        "recent-release"
+      ],
+      "status": "blocked"
+    },
+    {
+      "requested": "graphql",
+      "category": "validation",
+      "purpose": "Data serialization, parsing and queries",
+      "boundary": "shared",
+      "framework": "neutral",
+      "ssr": "untested",
+      "resolved": "graphql",
+      "registry": {
+        "version": "17.1.0",
+        "released": "2026-11-04",
+        "license": "MIT",
+        "unpacked_bytes": 6741298,
+        "advisories": []
+      },
+      "flags": [],
+      "status": "deferred"
+    },
+    {
+      "requested": "howler",
+      "category": "media",
+      "purpose": "Media playback, analysis and capture",
+      "boundary": "browser",
+      "framework": "neutral",
+      "ssr": "exclude",
+      "resolved": "howler",
+      "registry": {
+        "version": "2.2.4",
+        "released": "2023-09-19",
+        "license": "MIT",
+        "unpacked_bytes": 318465,
+        "advisories": []
+      },
+      "flags": [
+        "review-maintenance"
+      ],
+      "status": "blocked"
+    },
+    {
+      "requested": "tone",
+      "category": "media",
+      "purpose": "Media playback, analysis and capture",
+      "boundary": "browser",
+      "framework": "neutral",
+      "ssr": "exclude",
+      "resolved": "tone",
+      "registry": {
+        "version": "15.1.22",
+        "released": "2025-04-27",
+        "license": "MIT",
+        "unpacked_bytes": 5401640,
+        "advisories": []
+      },
+      "flags": [],
+      "status": "deferred"
+    },
+    {
+      "requested": "video.js",
+      "category": "media",
+      "purpose": "Media playback, analysis and capture",
+      "boundary": "browser",
+      "framework": "neutral",
+      "ssr": "exclude",
+      "resolved": null,
+      "registry": {
+        "version": "10.10.0",
+        "released": "2026-12-17",
+        "license": "Apache-2.0",
+        "unpacked_bytes": 48454,
+        "advisories": []
+      },
+      "flags": [
+        "renamed",
+        "native-alternative"
+      ],
+      "status": "blocked",
+      "investigate": "@videojs/html",
+      "native": "HTMLVideoElement"
+    },
+    {
+      "requested": "plyr",
+      "category": "media",
+      "purpose": "Media playback, analysis and capture",
+      "boundary": "browser",
+      "framework": "neutral",
+      "ssr": "exclude",
+      "resolved": "plyr",
+      "registry": {
+        "version": "3.8.5",
+        "released": "2026-10-06",
+        "license": "MIT",
+        "unpacked_bytes": 3494269,
+        "advisories": []
+      },
+      "flags": [
+        "native-alternative",
+        "deprecated",
+        "lifecycle"
+      ],
+      "status": "blocked",
+      "native": "HTMLMediaElement"
+    },
+    {
+      "requested": "hls.js",
+      "category": "media",
+      "purpose": "Media playback, analysis and capture",
+      "boundary": "browser",
+      "framework": "neutral",
+      "ssr": "exclude",
+      "resolved": "hls.js",
+      "registry": {
+        "version": "1.7.5",
+        "released": "2026-12-08",
+        "license": "Apache-2.0",
+        "unpacked_bytes": 33096471,
+        "advisories": []
+      },
+      "flags": [],
+      "status": "trial",
+      "fixture": "fixtures/hls.js.mjs",
+      "lock_sha256": "0155d108dfd8aad1ba84cce40ccf09c7b76dc704b4cfeb7e0ca6c67c9b58446a"
+    },
+    {
+      "requested": "dashjs",
+      "category": "media",
+      "purpose": "Media playback, analysis and capture",
+      "boundary": "browser",
+      "framework": "neutral",
+      "ssr": "exclude",
+      "resolved": "dashjs",
+      "registry": {
+        "version": "5.3.0",
+        "released": "2026-11-04",
+        "license": "BSD-3-Clause",
+        "unpacked_bytes": 137372424,
+        "advisories": []
+      },
+      "flags": [],
+      "status": "deferred"
+    },
+    {
+      "requested": "wavesurfer.js",
+      "category": "media",
+      "purpose": "Media playback, analysis and capture",
+      "boundary": "browser",
+      "framework": "neutral",
+      "ssr": "exclude",
+      "resolved": "wavesurfer.js",
+      "registry": {
+        "version": "8.1.7",
+        "released": "2026-12-26",
+        "license": "BSD-3-Clause",
+        "unpacked_bytes": 1825600,
+        "advisories": []
+      },
+      "flags": [
+        "recent-release"
+      ],
+      "status": "blocked"
+    },
+    {
+      "requested": "recordrtc",
+      "category": "media",
+      "purpose": "Media playback, analysis and capture",
+      "boundary": "browser",
+      "framework": "neutral",
+      "ssr": "exclude",
+      "resolved": "recordrtc",
+      "registry": {
+        "version": "5.6.2",
+        "released": "2021-03-09",
+        "license": "MIT",
+        "unpacked_bytes": 379867,
+        "advisories": []
+      },
+      "flags": [
+        "native-alternative",
+        "review-maintenance"
+      ],
+      "status": "blocked",
+      "native": "MediaRecorder"
+    },
+    {
+      "requested": "simple-peer",
+      "category": "media",
+      "purpose": "Media playback, analysis and capture",
+      "boundary": "browser",
+      "framework": "neutral",
+      "ssr": "exclude",
+      "resolved": "simple-peer",
+      "registry": {
+        "version": "9.11.1",
+        "released": "2022-02-17",
+        "license": "MIT",
+        "unpacked_bytes": 161979,
+        "advisories": []
+      },
+      "flags": [
+        "native-alternative",
+        "review-maintenance"
+      ],
+      "status": "blocked",
+      "native": "RTCPeerConnection"
+    },
+    {
+      "requested": "peerjs",
+      "category": "realtime",
+      "purpose": "Synchronization and messaging",
+      "boundary": "browser",
+      "framework": "neutral",
+      "ssr": "exclude",
+      "resolved": "peerjs",
+      "registry": {
+        "version": "1.5.5",
+        "released": "2025-06-07",
+        "license": "MIT",
+        "unpacked_bytes": 2100389,
+        "advisories": []
+      },
+      "flags": [
+        "native-alternative"
+      ],
+      "status": "deferred",
+      "native": "RTCPeerConnection"
+    },
+    {
+      "requested": "soundfont-player",
+      "category": "media",
+      "purpose": "Media playback, analysis and capture",
+      "boundary": "browser",
+      "framework": "neutral",
+      "ssr": "exclude",
+      "resolved": "soundfont-player",
+      "registry": {
+        "version": "0.12.0",
+        "released": "2020-01-27",
+        "license": "MIT",
+        "unpacked_bytes": 102577,
+        "advisories": []
+      },
+      "flags": [
+        "review-maintenance"
+      ],
+      "status": "blocked"
+    },
+    {
+      "requested": "pica",
+      "category": "media",
+      "purpose": "Image conversion, capture and encoding",
+      "boundary": "browser",
+      "framework": "neutral",
+      "ssr": "exclude",
+      "resolved": "pica",
+      "registry": {
+        "version": "10.0.3",
+        "released": "2026-08-15",
+        "license": "MIT",
+        "unpacked_bytes": 1250208,
+        "advisories": []
+      },
+      "flags": [],
+      "status": "deferred"
+    },
+    {
+      "requested": "cropperjs",
+      "category": "media",
+      "purpose": "Image conversion, capture and encoding",
+      "boundary": "browser",
+      "framework": "neutral",
+      "ssr": "exclude",
+      "resolved": "cropperjs",
+      "registry": {
+        "version": "2.3.1",
+        "released": "2026-10-16",
+        "license": "MIT",
+        "unpacked_bytes": 556604,
+        "advisories": []
+      },
+      "flags": [],
+      "status": "deferred"
+    },
+    {
+      "requested": "compressorjs",
+      "category": "media",
+      "purpose": "Image conversion, capture and encoding",
+      "boundary": "browser",
+      "framework": "neutral",
+      "ssr": "exclude",
+      "resolved": "compressorjs",
+      "registry": {
+        "version": "1.4.0",
+        "released": "2026-10-01",
+        "license": "MIT",
+        "unpacked_bytes": 165695,
+        "advisories": []
+      },
+      "flags": [
+        "native-alternative"
+      ],
+      "status": "deferred",
+      "native": "canvas.toBlob"
+    },
+    {
+      "requested": "tesseract.js",
+      "category": "ai-search",
+      "purpose": "Local models, inference and optical recognition",
+      "boundary": "browser",
+      "framework": "neutral",
+      "ssr": "exclude",
+      "resolved": "tesseract.js",
+      "registry": {
+        "version": "7.0.0",
+        "released": "2025-12-15",
+        "license": "Apache-2.0",
+        "unpacked_bytes": 1411341,
+        "advisories": []
+      },
+      "flags": [
+        "binary-review",
+        "lifecycle"
+      ],
+      "status": "blocked"
+    },
+    {
+      "requested": "html2canvas",
+      "category": "media",
+      "purpose": "Image conversion, capture and encoding",
+      "boundary": "browser",
+      "framework": "neutral",
+      "ssr": "exclude",
+      "resolved": "html2canvas",
+      "registry": {
+        "version": "1.4.1",
+        "released": "2022-01-22",
+        "license": "MIT",
+        "unpacked_bytes": 3379055,
+        "advisories": []
+      },
+      "flags": [
+        "review-maintenance"
+      ],
+      "status": "blocked"
+    },
+    {
+      "requested": "modern-screenshot",
+      "category": "media",
+      "purpose": "Image conversion, capture and encoding",
+      "boundary": "browser",
+      "framework": "neutral",
+      "ssr": "exclude",
+      "resolved": "modern-screenshot",
+      "registry": {
+        "version": "4.7.0",
+        "released": "2026-04-16",
+        "license": "MIT",
+        "unpacked_bytes": 186023,
+        "advisories": []
+      },
+      "flags": [],
+      "status": "deferred"
+    },
+    {
+      "requested": "vanta",
+      "category": "canvas",
+      "purpose": "Drawing, physics and rendering",
+      "boundary": "browser",
+      "framework": "neutral",
+      "ssr": "exclude",
+      "resolved": "vanta",
+      "registry": {
+        "version": "0.5.24",
+        "released": "2022-09-16",
+        "license": "MIT",
+        "unpacked_bytes": 1405243,
+        "advisories": []
+      },
+      "flags": [
+        "review-maintenance"
+      ],
+      "status": "blocked"
+    },
+    {
+      "requested": "webcamjs",
+      "category": "media",
+      "purpose": "Media playback, analysis and capture",
+      "boundary": "browser",
+      "framework": "neutral",
+      "ssr": "exclude",
+      "resolved": "webcamjs",
+      "registry": {
+        "version": "1.0.26",
+        "released": "2019-10-20",
+        "license": "MIT",
+        "unpacked_bytes": 203708,
+        "advisories": []
+      },
+      "flags": [
+        "native-alternative",
+        "review-maintenance"
+      ],
+      "status": "blocked",
+      "native": "getUserMedia"
+    },
+    {
+      "requested": "meyda",
+      "category": "media",
+      "purpose": "Media playback, analysis and capture",
+      "boundary": "browser",
+      "framework": "neutral",
+      "ssr": "exclude",
+      "resolved": "meyda",
+      "registry": {
+        "version": "5.6.3",
+        "released": "2024-04-21",
+        "license": "MIT",
+        "unpacked_bytes": 556048,
+        "advisories": []
+      },
+      "flags": [
+        "review-maintenance"
+      ],
+      "status": "blocked"
+    },
+    {
+      "requested": "music-metadata-browser",
+      "category": "media",
+      "purpose": "Media playback, analysis and capture",
+      "boundary": "shared",
+      "framework": "neutral",
+      "ssr": "untested",
+      "resolved": null,
+      "registry": {
+        "version": "2.5.11",
+        "released": "2024-07-10",
+        "license": "MIT",
+        "unpacked_bytes": 18179,
+        "advisories": []
+      },
+      "flags": [
+        "renamed",
+        "deprecated",
+        "review-maintenance"
+      ],
+      "status": "blocked",
+      "investigate": "music-metadata"
+    },
+    {
+      "requested": "color-thief",
+      "category": "canvas",
+      "purpose": "Color processing and palette extraction",
+      "boundary": "browser",
+      "framework": "neutral",
+      "ssr": "exclude",
+      "resolved": null,
+      "registry": {
+        "version": "2.2.5",
+        "released": "2019-06-02",
+        "license": "BSD-2-Clause",
+        "unpacked_bytes": 466267,
+        "advisories": []
+      },
+      "flags": [
+        "ambiguous",
+        "binary-review",
+        "review-maintenance"
+      ],
+      "status": "blocked",
+      "investigate": "colorthief"
+    },
+    {
+      "requested": "fast-average-color",
+      "category": "canvas",
+      "purpose": "Color processing and palette extraction",
+      "boundary": "browser",
+      "framework": "neutral",
+      "ssr": "exclude",
+      "resolved": "fast-average-color",
+      "registry": {
+        "version": "9.6.0",
+        "released": "2026-09-11",
+        "license": "MIT",
+        "unpacked_bytes": 78078,
+        "advisories": []
+      },
+      "flags": [],
+      "status": "deferred"
+    },
+    {
+      "requested": "browser-image-compression",
+      "category": "media",
+      "purpose": "Image conversion, capture and encoding",
+      "boundary": "browser",
+      "framework": "neutral",
+      "ssr": "exclude",
+      "resolved": "browser-image-compression",
+      "registry": {
+        "version": "2.0.2",
+        "released": "2023-03-06",
+        "license": "MIT",
+        "unpacked_bytes": 862967,
+        "advisories": []
+      },
+      "flags": [
+        "native-alternative",
+        "review-maintenance"
+      ],
+      "status": "blocked",
+      "native": "canvas.toBlob"
+    },
+    {
+      "requested": "qr-code-styling",
+      "category": "media",
+      "purpose": "Image conversion, capture and encoding",
+      "boundary": "browser",
+      "framework": "neutral",
+      "ssr": "exclude",
+      "resolved": "qr-code-styling",
+      "registry": {
+        "version": "1.9.2",
+        "released": "2025-04-11",
+        "license": "MIT",
+        "unpacked_bytes": 515630,
+        "advisories": []
+      },
+      "flags": [],
+      "status": "deferred"
+    },
+    {
+      "requested": "ai",
+      "category": "ai-search",
+      "purpose": "Model and vector service clients",
+      "boundary": "service",
+      "framework": "neutral",
+      "ssr": "exclude",
+      "resolved": "ai",
+      "registry": {
+        "version": "7.1.21",
+        "released": "2026-12-27",
+        "license": "Apache-2.0",
+        "unpacked_bytes": 8924034,
+        "advisories": []
+      },
+      "flags": [
+        "provider-review",
+        "recent-release"
+      ],
+      "status": "blocked"
+    },
+    {
+      "requested": "@langchain/core",
+      "category": "ai-search",
+      "purpose": "Model and vector service clients",
+      "boundary": "service",
+      "framework": "neutral",
+      "ssr": "exclude",
+      "resolved": "@langchain/core",
+      "registry": {
+        "version": "1.5.7",
+        "released": "2026-12-22",
+        "license": "MIT",
+        "unpacked_bytes": 8069543,
+        "advisories": []
+      },
+      "flags": [
+        "provider-review",
+        "recent-release"
+      ],
+      "status": "blocked"
+    },
+    {
+      "requested": "@xenova/transformers",
+      "category": "ai-search",
+      "purpose": "Local models, inference and optical recognition",
+      "boundary": "shared",
+      "framework": "neutral",
+      "ssr": "untested",
+      "resolved": null,
+      "registry": {
+        "version": "2.17.2",
+        "released": "2024-05-29",
+        "license": "Apache-2.0",
+        "unpacked_bytes": 46618273,
+        "advisories": []
+      },
+      "flags": [
+        "renamed",
+        "binary-review",
+        "review-maintenance"
+      ],
+      "status": "blocked",
+      "investigate": "@huggingface/transformers"
+    },
+    {
+      "requested": "onnxruntime-web",
+      "category": "ai-search",
+      "purpose": "Local models, inference and optical recognition",
+      "boundary": "browser",
+      "framework": "neutral",
+      "ssr": "exclude",
+      "resolved": "onnxruntime-web",
+      "registry": {
+        "version": "1.31.1",
+        "released": "2026-10-26",
+        "license": "MIT",
+        "unpacked_bytes": 150622959,
+        "advisories": []
+      },
+      "flags": [
+        "binary-review"
+      ],
+      "status": "blocked"
+    },
+    {
+      "requested": "@tensorflow/tfjs",
+      "category": "ai-search",
+      "purpose": "Local models, inference and optical recognition",
+      "boundary": "shared",
+      "framework": "neutral",
+      "ssr": "untested",
+      "resolved": "@tensorflow/tfjs",
+      "registry": {
+        "version": "4.22.0",
+        "released": "2024-10-21",
+        "license": "Apache-2.0",
+        "unpacked_bytes": 147474474,
+        "advisories": []
+      },
+      "flags": [
+        "binary-review",
+        "review-maintenance"
+      ],
+      "status": "blocked"
+    },
+    {
+      "requested": "flexsearch",
+      "category": "ai-search",
+      "purpose": "Language processing and local search",
+      "boundary": "shared",
+      "framework": "neutral",
+      "ssr": "untested",
+      "resolved": "flexsearch",
+      "registry": {
+        "version": "0.8.212",
+        "released": "2025-09-06",
+        "license": "Apache-2.0",
+        "unpacked_bytes": 2334755,
+        "advisories": []
+      },
+      "flags": [],
+      "status": "deferred"
+    },
+    {
+      "requested": "fuse.js",
+      "category": "ai-search",
+      "purpose": "Language processing and local search",
+      "boundary": "shared",
+      "framework": "neutral",
+      "ssr": "untested",
+      "resolved": "fuse.js",
+      "registry": {
+        "version": "7.5.0",
+        "released": "2026-07-13",
+        "license": "Apache-2.0",
+        "unpacked_bytes": 417199,
+        "advisories": []
+      },
+      "flags": [],
+      "status": "trial",
+      "fixture": "fixtures/fuse.js.mjs",
+      "lock_sha256": "8243784ab2da6e65cbfcc0ca9b54b07872b4656ea2e1a06df23b44bb74b27146"
+    },
+    {
+      "requested": "minisearch",
+      "category": "ai-search",
+      "purpose": "Language processing and local search",
+      "boundary": "shared",
+      "framework": "neutral",
+      "ssr": "untested",
+      "resolved": "minisearch",
+      "registry": {
+        "version": "7.3.0",
+        "released": "2026-12-22",
+        "license": "MIT",
+        "unpacked_bytes": 857249,
+        "advisories": []
+      },
+      "flags": [
+        "recent-release"
+      ],
+      "status": "blocked"
+    },
+    {
+      "requested": "orama",
+      "category": "ai-search",
+      "purpose": "Language processing and local search",
+      "boundary": "shared",
+      "framework": "neutral",
+      "ssr": "untested",
+      "resolved": null,
+      "registry": {
+        "version": "2.0.6",
+        "released": "2018-08-31",
+        "license": "Apache-2.0",
+        "unpacked_bytes": 351985,
+        "advisories": []
+      },
+      "flags": [
+        "ambiguous",
+        "review-maintenance"
+      ],
+      "status": "blocked",
+      "investigate": "@orama/orama"
+    },
+    {
+      "requested": "natural",
+      "category": "ai-search",
+      "purpose": "Language processing and local search",
+      "boundary": "node",
+      "framework": "neutral",
+      "ssr": "exclude",
+      "resolved": "natural",
+      "registry": {
+        "version": "8.2.6",
+        "released": "2026-10-26",
+        "license": "MIT",
+        "unpacked_bytes": 13794157,
+        "advisories": []
+      },
+      "flags": [],
+      "status": "deferred"
+    },
+    {
+      "requested": "compromise",
+      "category": "ai-search",
+      "purpose": "Language processing and local search",
+      "boundary": "shared",
+      "framework": "neutral",
+      "ssr": "untested",
+      "resolved": "compromise",
+      "registry": {
+        "version": "14.22.0",
+        "released": "2026-12-19",
+        "license": "MIT",
+        "unpacked_bytes": 3033615,
+        "advisories": []
+      },
+      "flags": [],
+      "status": "deferred"
+    },
+    {
+      "requested": "wink-nlp",
+      "category": "ai-search",
+      "purpose": "Language processing and local search",
+      "boundary": "shared",
+      "framework": "neutral",
+      "ssr": "untested",
+      "resolved": "wink-nlp",
+      "registry": {
+        "version": "2.4.0",
+        "released": "2025-06-30",
+        "license": "MIT",
+        "unpacked_bytes": 655599,
+        "advisories": []
+      },
+      "flags": [],
+      "status": "deferred"
+    },
+    {
+      "requested": "vosk-browser",
+      "category": "ai-search",
+      "purpose": "Local models, inference and optical recognition",
+      "boundary": "browser",
+      "framework": "neutral",
+      "ssr": "exclude",
+      "resolved": "vosk-browser",
+      "registry": {
+        "version": "0.0.8",
+        "released": "2022-12-25",
+        "license": "Apache-2.0",
+        "unpacked_bytes": 5817459,
+        "advisories": []
+      },
+      "flags": [
+        "binary-review",
+        "review-maintenance"
+      ],
+      "status": "blocked"
+    },
+    {
+      "requested": "franc",
+      "category": "ai-search",
+      "purpose": "Language processing and local search",
+      "boundary": "shared",
+      "framework": "neutral",
+      "ssr": "untested",
+      "resolved": "franc",
+      "registry": {
+        "version": "6.2.0",
+        "released": "2024-01-11",
+        "license": "MIT",
+        "unpacked_bytes": 272187,
+        "advisories": []
+      },
+      "flags": [
+        "review-maintenance"
+      ],
+      "status": "blocked"
+    },
+    {
+      "requested": "sentiment",
+      "category": "ai-search",
+      "purpose": "Language processing and local search",
+      "boundary": "node",
+      "framework": "neutral",
+      "ssr": "exclude",
+      "resolved": "sentiment",
+      "registry": {
+        "version": "5.0.2",
+        "released": "2019-08-22",
+        "license": "MIT",
+        "unpacked_bytes": 457014,
+        "advisories": []
+      },
+      "flags": [
+        "review-maintenance"
+      ],
+      "status": "blocked"
+    },
+    {
+      "requested": "cohere-ai",
+      "category": "ai-search",
+      "purpose": "Model and vector service clients",
+      "boundary": "service",
+      "framework": "neutral",
+      "ssr": "exclude",
+      "resolved": "cohere-ai",
+      "registry": {
+        "version": "8.3.1",
+        "released": "2026-11-04",
+        "license": null,
+        "unpacked_bytes": 5101018,
+        "advisories": []
+      },
+      "flags": [
+        "provider-review",
+        "credential-boundary",
+        "review-license"
+      ],
+      "status": "blocked"
+    },
+    {
+      "requested": "openai",
+      "category": "ai-search",
+      "purpose": "Model and vector service clients",
+      "boundary": "service",
+      "framework": "neutral",
+      "ssr": "exclude",
+      "resolved": "openai",
+      "registry": {
+        "version": "7.82.1",
+        "released": "2026-12-23",
+        "license": "Apache-2.0",
+        "unpacked_bytes": 25573058,
+        "advisories": []
+      },
+      "flags": [
+        "provider-review",
+        "credential-boundary",
+        "recent-release"
+      ],
+      "status": "blocked"
+    },
+    {
+      "requested": "@google/genai",
+      "category": "ai-search",
+      "purpose": "Model and vector service clients",
+      "boundary": "service",
+      "framework": "neutral",
+      "ssr": "exclude",
+      "resolved": "@google/genai",
+      "registry": {
+        "version": "3.12.0",
+        "released": "2026-12-18",
+        "license": "Apache-2.0",
+        "unpacked_bytes": 13982460,
+        "advisories": []
+      },
+      "flags": [
+        "provider-review",
+        "credential-boundary"
+      ],
+      "status": "blocked"
+    },
+    {
+      "requested": "@anthropic-ai/sdk",
+      "category": "ai-search",
+      "purpose": "Model and vector service clients",
+      "boundary": "service",
+      "framework": "neutral",
+      "ssr": "exclude",
+      "resolved": "@anthropic-ai/sdk",
+      "registry": {
+        "version": "1.25.0",
+        "released": "2026-12-22",
+        "license": "Apache-2.0",
+        "unpacked_bytes": 23142605,
+        "advisories": []
+      },
+      "flags": [
+        "provider-review",
+        "credential-boundary",
+        "recent-release"
+      ],
+      "status": "blocked"
+    },
+    {
+      "requested": "weaviate-client",
+      "category": "ai-search",
+      "purpose": "Model and vector service clients",
+      "boundary": "service",
+      "framework": "neutral",
+      "ssr": "exclude",
+      "resolved": "weaviate-client",
+      "registry": {
+        "version": "3.15.4",
+        "released": "2026-12-08",
+        "license": "BSD-3-Clause",
+        "unpacked_bytes": 5105298,
+        "advisories": []
+      },
+      "flags": [
+        "provider-review",
+        "credential-boundary"
+      ],
+      "status": "blocked"
+    },
+    {
+      "requested": "@pinecone-database/pinecone",
+      "category": "ai-search",
+      "purpose": "Model and vector service clients",
+      "boundary": "service",
+      "framework": "neutral",
+      "ssr": "exclude",
+      "resolved": "@pinecone-database/pinecone",
+      "registry": {
+        "version": "10.1.0",
+        "released": "2026-12-18",
+        "license": "Apache-2.0",
+        "unpacked_bytes": 5621323,
+        "advisories": []
+      },
+      "flags": [
+        "provider-review",
+        "credential-boundary"
+      ],
+      "status": "blocked"
+    },
+    {
+      "requested": "chromadb",
+      "category": "ai-search",
+      "purpose": "Model and vector service clients",
+      "boundary": "service",
+      "framework": "neutral",
+      "ssr": "exclude",
+      "resolved": "chromadb",
+      "registry": {
+        "version": "3.5.0",
+        "released": "2026-06-30",
+        "license": "Apache-2.0",
+        "unpacked_bytes": 1719030,
+        "advisories": []
+      },
+      "flags": [
+        "provider-review",
+        "credential-boundary"
+      ],
+      "status": "blocked"
+    },
+    {
+      "requested": "hnswlib-node",
+      "category": "ai-search",
+      "purpose": "Language processing and local search",
+      "boundary": "node",
+      "framework": "neutral",
+      "ssr": "exclude",
+      "resolved": "hnswlib-node",
+      "registry": {
+        "version": "3.0.0",
+        "released": "2024-03-11",
+        "license": "Apache-2.0",
+        "unpacked_bytes": 195898,
+        "advisories": []
+      },
+      "flags": [
+        "binary-review",
+        "review-maintenance",
+        "lifecycle"
+      ],
+      "status": "blocked"
+    },
+    {
+      "requested": "ml-matrix",
+      "category": "ai-search",
+      "purpose": "Local models, inference and optical recognition",
+      "boundary": "shared",
+      "framework": "neutral",
+      "ssr": "untested",
+      "resolved": "ml-matrix",
+      "registry": {
+        "version": "6.15.1",
+        "released": "2026-10-19",
+        "license": "MIT",
+        "unpacked_bytes": 1113749,
+        "advisories": []
+      },
+      "flags": [],
+      "status": "deferred"
+    },
+    {
+      "requested": "synaptic",
+      "category": "ai-search",
+      "purpose": "Local models, inference and optical recognition",
+      "boundary": "shared",
+      "framework": "neutral",
+      "ssr": "untested",
+      "resolved": "synaptic",
+      "registry": {
+        "version": "1.1.4",
+        "released": "2017-10-22",
+        "license": "MIT",
+        "unpacked_bytes": null,
+        "advisories": []
+      },
+      "flags": [
+        "review-maintenance"
+      ],
+      "status": "blocked"
+    },
+    {
+      "requested": "socket.io-client",
+      "category": "realtime",
+      "purpose": "Synchronization and messaging",
+      "boundary": "shared",
+      "framework": "neutral",
+      "ssr": "untested",
+      "resolved": "socket.io-client",
+      "registry": {
+        "version": "4.8.4",
+        "released": "2026-09-25",
+        "license": "MIT",
+        "unpacked_bytes": 1409594,
+        "advisories": []
+      },
+      "flags": [],
+      "status": "deferred"
+    },
+    {
+      "requested": "partykit",
+      "category": "realtime",
+      "purpose": "Synchronization and messaging",
+      "boundary": "node",
+      "framework": "neutral",
+      "ssr": "exclude",
+      "resolved": "partykit",
+      "registry": {
+        "version": "0.0.115",
+        "released": "2025-05-21",
+        "license": "MIT",
+        "unpacked_bytes": 9923160,
+        "advisories": []
+      },
+      "flags": [
+        "binary-review"
+      ],
+      "status": "blocked"
+    },
+    {
+      "requested": "yjs",
+      "category": "realtime",
+      "purpose": "Synchronization and messaging",
+      "boundary": "shared",
+      "framework": "neutral",
+      "ssr": "untested",
+      "resolved": "yjs",
+      "registry": {
+        "version": "13.6.33",
+        "released": "2026-09-23",
+        "license": "MIT",
+        "unpacked_bytes": 2308376,
+        "advisories": []
+      },
+      "flags": [],
+      "status": "deferred"
+    },
+    {
+      "requested": "automerge",
+      "category": "realtime",
+      "purpose": "Synchronization and messaging",
+      "boundary": "shared",
+      "framework": "neutral",
+      "ssr": "untested",
+      "resolved": null,
+      "registry": {
+        "version": "2.0.0-alpha.3",
+        "released": "2022-10-04",
+        "license": "MIT",
+        "unpacked_bytes": 116884,
+        "advisories": []
+      },
+      "flags": [
+        "renamed",
+        "binary-review",
+        "deprecated",
+        "review-maintenance",
+        "prerelease"
+      ],
+      "status": "blocked",
+      "investigate": "@automerge/automerge"
+    },
+    {
+      "requested": "dexie",
+      "category": "storage",
+      "purpose": "Local persistence, sync and database clients",
+      "boundary": "browser",
+      "framework": "neutral",
+      "ssr": "exclude",
+      "resolved": "dexie",
+      "registry": {
+        "version": "4.4.7",
+        "released": "2026-10-19",
+        "license": "Apache-2.0",
+        "unpacked_bytes": 3242014,
+        "advisories": []
+      },
+      "flags": [],
+      "status": "deferred"
+    },
+    {
+      "requested": "rxdb",
+      "category": "storage",
+      "purpose": "Local persistence, sync and database clients",
+      "boundary": "shared",
+      "framework": "neutral",
+      "ssr": "untested",
+      "resolved": "rxdb",
+      "registry": {
+        "version": "17.8.0",
+        "released": "2026-12-23",
+        "license": "Apache-2.0",
+        "unpacked_bytes": 14800194,
+        "advisories": []
+      },
+      "flags": [
+        "recent-release"
+      ],
+      "status": "blocked"
+    },
+    {
+      "requested": "watermelondb",
+      "category": "storage",
+      "purpose": "Local persistence, sync and database clients",
+      "boundary": "browser",
+      "framework": "neutral",
+      "ssr": "exclude",
+      "resolved": null,
+      "registry": {
+        "version": "1.1.0",
+        "released": "2026-05-10",
+        "license": "MIT",
+        "unpacked_bytes": 18641,
+        "advisories": []
+      },
+      "flags": [
+        "ambiguous",
+        "binary-review"
+      ],
+      "status": "blocked",
+      "investigate": "@nozbe/watermelondb"
+    },
+    {
+      "requested": "@electric-sql/pglite",
+      "category": "storage",
+      "purpose": "Local persistence, sync and database clients",
+      "boundary": "shared",
+      "framework": "neutral",
+      "ssr": "untested",
+      "resolved": "@electric-sql/pglite",
+      "registry": {
+        "version": "0.6.4",
+        "released": "2026-12-21",
+        "license": "Apache-2.0",
+        "unpacked_bytes": 27382214,
+        "advisories": []
+      },
+      "flags": [
+        "binary-review",
+        "recent-release"
+      ],
+      "status": "blocked"
+    },
+    {
+      "requested": "sql.js",
+      "category": "storage",
+      "purpose": "Local persistence, sync and database clients",
+      "boundary": "shared",
+      "framework": "neutral",
+      "ssr": "untested",
+      "resolved": "sql.js",
+      "registry": {
+        "version": "1.17.0",
+        "released": "2026-11-19",
+        "license": "MIT",
+        "unpacked_bytes": 31669184,
+        "advisories": []
+      },
+      "flags": [
+        "binary-review"
+      ],
+      "status": "blocked"
+    },
+    {
+      "requested": "localforage",
+      "category": "storage",
+      "purpose": "Local persistence, sync and database clients",
+      "boundary": "browser",
+      "framework": "neutral",
+      "ssr": "exclude",
+      "resolved": "localforage",
+      "registry": {
+        "version": "1.10.0",
+        "released": "2021-08-18",
+        "license": "Apache-2.0",
+        "unpacked_bytes": 467670,
+        "advisories": []
+      },
+      "flags": [
+        "native-alternative",
+        "review-maintenance"
+      ],
+      "status": "blocked",
+      "native": "IndexedDB"
+    },
+    {
+      "requested": "idb",
+      "category": "storage",
+      "purpose": "Local persistence, sync and database clients",
+      "boundary": "browser",
+      "framework": "neutral",
+      "ssr": "exclude",
+      "resolved": "idb",
+      "registry": {
+        "version": "8.0.4",
+        "released": "2026-10-06",
+        "license": "ISC",
+        "unpacked_bytes": 82588,
+        "advisories": []
+      },
+      "flags": [
+        "native-alternative"
+      ],
+      "status": "deferred",
+      "native": "IndexedDB"
+    },
+    {
+      "requested": "idb-keyval",
+      "category": "storage",
+      "purpose": "Local persistence, sync and database clients",
+      "boundary": "browser",
+      "framework": "neutral",
+      "ssr": "exclude",
+      "resolved": "idb-keyval",
+      "registry": {
+        "version": "6.3.0",
+        "released": "2026-07-08",
+        "license": "Apache-2.0",
+        "unpacked_bytes": 55849,
+        "advisories": []
+      },
+      "flags": [
+        "native-alternative"
+      ],
+      "status": "trial",
+      "native": "IndexedDB",
+      "fixture": "fixtures/idb-keyval.mjs",
+      "lock_sha256": "e40e65e20fc602782fe111d399b3a141ba536b18415f95df51c8c949eca01d68"
+    },
+    {
+      "requested": "pouchdb",
+      "category": "storage",
+      "purpose": "Local persistence, sync and database clients",
+      "boundary": "shared",
+      "framework": "neutral",
+      "ssr": "untested",
+      "resolved": "pouchdb",
+      "registry": {
+        "version": "9.0.0",
+        "released": "2024-06-21",
+        "license": "Apache-2.0",
+        "unpacked_bytes": 5526319,
+        "advisories": []
+      },
+      "flags": [
+        "binary-review",
+        "review-maintenance"
+      ],
+      "status": "blocked"
+    },
+    {
+      "requested": "surrealdb",
+      "category": "storage",
+      "purpose": "Local persistence, sync and database clients",
+      "boundary": "service",
+      "framework": "neutral",
+      "ssr": "exclude",
+      "resolved": "surrealdb",
+      "registry": {
+        "version": "2.2.2",
+        "released": "2026-11-04",
+        "license": "Apache-2.0",
+        "unpacked_bytes": 1645230,
+        "advisories": []
+      },
+      "flags": [
+        "provider-review",
+        "credential-boundary"
+      ],
+      "status": "blocked"
+    },
+    {
+      "requested": "@supabase/supabase-js",
+      "category": "storage",
+      "purpose": "Local persistence, sync and database clients",
+      "boundary": "service",
+      "framework": "neutral",
+      "ssr": "exclude",
+      "resolved": "@supabase/supabase-js",
+      "registry": {
+        "version": "2.121.0",
+        "released": "2026-12-21",
+        "license": "MIT",
+        "unpacked_bytes": 707198,
+        "advisories": []
+      },
+      "flags": [
+        "provider-review",
+        "credential-boundary",
+        "recent-release"
+      ],
+      "status": "blocked"
+    },
+    {
+      "requested": "pusher-js",
+      "category": "realtime",
+      "purpose": "Synchronization and messaging",
+      "boundary": "service",
+      "framework": "neutral",
+      "ssr": "exclude",
+      "resolved": "pusher-js",
+      "registry": {
+        "version": "8.6.0",
+        "released": "2026-07-23",
+        "license": "MIT",
+        "unpacked_bytes": 7153059,
+        "advisories": []
+      },
+      "flags": [
+        "provider-review"
+      ],
+      "status": "blocked"
+    },
+    {
+      "requested": "livekit-client",
+      "category": "realtime",
+      "purpose": "Synchronization and messaging",
+      "boundary": "browser",
+      "framework": "neutral",
+      "ssr": "exclude",
+      "resolved": "livekit-client",
+      "registry": {
+        "version": "2.26.3",
+        "released": "2026-12-08",
+        "license": "Apache-2.0",
+        "unpacked_bytes": 17364415,
+        "advisories": []
+      },
+      "flags": [
+        "provider-review",
+        "credential-boundary"
+      ],
+      "status": "blocked"
+    },
+    {
+      "requested": "centrifuge",
+      "category": "realtime",
+      "purpose": "Synchronization and messaging",
+      "boundary": "service",
+      "framework": "neutral",
+      "ssr": "exclude",
+      "resolved": "centrifuge",
+      "registry": {
+        "version": "5.9.1",
+        "released": "2026-12-27",
+        "license": "MIT",
+        "unpacked_bytes": 4548530,
+        "advisories": []
+      },
+      "flags": [
+        "provider-review",
+        "recent-release"
+      ],
+      "status": "blocked"
+    },
+    {
+      "requested": "mqtt",
+      "category": "realtime",
+      "purpose": "Synchronization and messaging",
+      "boundary": "shared",
+      "framework": "neutral",
+      "ssr": "untested",
+      "resolved": "mqtt",
+      "registry": {
+        "version": "5.18.1",
+        "released": "2026-12-22",
+        "license": "MIT",
+        "unpacked_bytes": 1916669,
+        "advisories": []
+      },
+      "flags": [
+        "recent-release"
+      ],
+      "status": "blocked"
+    },
+    {
+      "requested": "ws",
+      "category": "realtime",
+      "purpose": "Synchronization and messaging",
+      "boundary": "node",
+      "framework": "neutral",
+      "ssr": "exclude",
+      "resolved": "ws",
+      "registry": {
+        "version": "8.23.4",
+        "released": "2026-12-18",
+        "license": "MIT",
+        "unpacked_bytes": 158616,
+        "advisories": []
+      },
+      "flags": [],
+      "status": "trial",
+      "fixture": "fixtures/ws.mjs",
+      "lock_sha256": "ada4b87ccf09a3fc4f84968ec4c697fab9c98b9f55f361e0a3a6a733b2b74bf7"
+    },
+    {
+      "requested": "graphql-subscriptions",
+      "category": "realtime",
+      "purpose": "Synchronization and messaging",
+      "boundary": "node",
+      "framework": "neutral",
+      "ssr": "exclude",
+      "resolved": "graphql-subscriptions",
+      "registry": {
+        "version": "3.1.0",
+        "released": "2026-11-17",
+        "license": "MIT",
+        "unpacked_bytes": 61270,
+        "advisories": []
+      },
+      "flags": [],
+      "status": "deferred"
+    },
+    {
+      "requested": "event-source-polyfill",
+      "category": "realtime",
+      "purpose": "Synchronization and messaging",
+      "boundary": "browser",
+      "framework": "neutral",
+      "ssr": "exclude",
+      "resolved": "event-source-polyfill",
+      "registry": {
+        "version": "1.0.31",
+        "released": "2022-08-11",
+        "license": "MIT",
+        "unpacked_bytes": 58055,
+        "advisories": []
+      },
+      "flags": [
+        "native-alternative",
+        "review-maintenance"
+      ],
+      "status": "blocked",
+      "native": "EventSource"
+    },
+    {
+      "requested": "signalr",
+      "category": "realtime",
+      "purpose": "Synchronization and messaging",
+      "boundary": "browser",
+      "framework": "neutral",
+      "ssr": "exclude",
+      "resolved": null,
+      "registry": {
+        "version": "2.4.3",
+        "released": "2022-01-21",
+        "license": "Apache-2.0",
+        "unpacked_bytes": 183038,
+        "advisories": []
+      },
+      "flags": [
+        "ambiguous",
+        "review-maintenance"
+      ],
+      "status": "blocked",
+      "investigate": "@microsoft/signalr"
+    },
+    {
+      "requested": "engine.io-client",
+      "category": "realtime",
+      "purpose": "Synchronization and messaging",
+      "boundary": "shared",
+      "framework": "neutral",
+      "ssr": "untested",
+      "resolved": "engine.io-client",
+      "registry": {
+        "version": "6.6.9",
+        "released": "2026-12-11",
+        "license": "MIT",
+        "unpacked_bytes": 845307,
+        "advisories": []
+      },
+      "flags": [],
+      "status": "deferred"
+    }
+  ]
+}

@@ -51,6 +51,8 @@ Do not rewrite historical context to fit current understanding. Amend a record f
 - ADR-0012: Compose portable organization declarations into read-only native source plans (proposed)
 - ADR-0013: Offer Lefthook as a local adapter for canonical checks (proposed)
 - ADR-0014: Keep application bindings native and opt in to scoped checks (proposed)
+- ADR-0015: Keep site content in reviewed snapshots (proposed)
+- ADR-0016: Keep daisyUI in an isolated presentation trial (proposed)
 
 ## ADR-0001: Model repository classes as manifests
 
@@ -189,6 +191,28 @@ Do not rewrite historical context to fit current understanding. Amend a record f
 - **Consequences:** Consumers can omit the profile. Enabling it adds a reviewed schema, Node checks and a scoped Taskfile without adding runtime dependencies to the browser. Applications remain responsible for safe logging. Realm provisions tools and Relay owns workflow integration.
 - **Evidence:** [Deployment boundaries](docs/deployment-profiles.md), [profile and verification](docs/environment-config.md), [synthetic trials](tests/fixtures/environment-config/qualify.py).
 - **Reconsider when:** An offline consumer demonstrates a need for encrypted files and can prove separate custody, scoped rotation, backup restoration, revocation and rollback without exposing a key to builds.
+
+## ADR-0015: Keep site content in reviewed snapshots
+
+- **Status:** Proposed. Keep Git-reviewed content and defer a managed CMS.
+- **Date:** 2026-12-27
+- **Context:** [Holon #34](https://github.com/egohygiene/holon/issues/34) asks whether editorial work warrants a CMS. Technical surfaces already have versioned sources. The planned blog and localized collections could benefit from an editor, but no measured workflow gap warrants an external service yet.
+- **Decision:** Keep approval and offline builds tied to a reviewed commit, content snapshot and assets. Leave production manifests and site defaults unchanged. Preserve Mindgarden ownership and generated projections.
+- **Alternatives:** A Git-backed Decap editor can propose content through PRs but adds OAuth and repository permissions. Cosmic offers structured multilingual editing with a separate authorization, export and availability boundary.
+- **Consequences:** Editors retain the current authoring workflow. A future pilot needs an explicit versioned opt-in, isolated access, successful restore and an exit plan. Retire it for excess privileges, divergent builds or failure to meet an agreed editing target.
+- **Evidence:** [Applicability and trade-offs](docs/headless-cms.md), [offline editorial trial](experiments/content/editorial_trial.py) and [preview and publication hashes](experiments/content/evidence.json).
+- **Reconsider when:** A named publication owner can demonstrate an editing bottleneck, quantify improvement and fund ongoing operation.
+
+## ADR-0016: Keep daisyUI in an isolated presentation trial
+
+- **Status** — Proposed. Defer a supported adapter. Keep the project-owned React/Vite baseline and the Identity stylesheet interface.
+- **Date** — 2026-12-27
+- **Context** — [#37](https://github.com/egohygiene/holon/issues/37) asks whether a reusable skin can reduce component work while preserving accessibility and token ownership.
+- **Decision** — Leave the trial outside the production catalog. The tested disclosure needed 3,509 CSS bytes using existing primitives and 14,196 with only the daisyUI button and card enabled. Vite also flagged the Tailwind transform's source map. The measured benefit for this scope does not justify a second component vocabulary.
+- **Alternatives** — Tailwind utilities cost 4,683 CSS bytes. Radix Collapsible retained the original stylesheet but added 17,693 bytes of JavaScript. Native controls suffice for the single disclosure.
+- **Consequences** — Consumers keep authored UI extensions and approved Identity tokens. No organization-wide Tailwind build dependency, new framework adapter, agent tool or migration is required.
+- **Evidence** — [Measured trial, accessibility results and removal path](docs/daisyui.md).
+- **Reconsider when** — A consumer demonstrates reusable component needs, acceptable budgets, clean source maps, visual and assistive-technology review and an equivalent non-React pilot.
 
 ## Open decisions
 
