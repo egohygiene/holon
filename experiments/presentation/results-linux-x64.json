@@ -1,0 +1,146 @@
+{
+  "blueprint": "1.0.1",
+  "blueprint_source_sha256": "dbb4a3de2f65dba82e3704a53ff97fec3113227f05d3d319d6f8bbaef4a011a3",
+  "python": "3.12.14",
+  "playwright": "1.62.0",
+  "pnpm_audit": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0
+  },
+  "tools": {
+    "node": "v24.19.0",
+    "pnpm": "11.24.0"
+  },
+  "chromium": "151.0.7922.173",
+  "platform": [
+    "Linux",
+    "x86_64"
+  ],
+  "packages": {
+    "@radix-ui/react-collapsible": "1.2.7",
+    "@tailwindcss/vite": "4.3.5",
+    "axe-core": "4.14.1",
+    "daisyui": "5.8.3",
+    "tailwindcss": "4.3.5"
+  },
+  "lab_lock_sha256": "86ec6e22ad0d57e3d16818dcf47d8a02f20a3cf12df0d1839a54bd0de8f539cc",
+  "baseline_installed_bytes": 207530033,
+  "lab_installed_bytes": 232920166,
+  "baseline_and_restored_dist_sha256": "af6c831f5e7bba96eb6a64520911f210b8f921faf26f8ec4ddc6b034441b53bd",
+  "variants": {
+    "owned": {
+      "css": {
+        "bytes": 3509,
+        "gzip_bytes": 1223
+      },
+      "js": {
+        "bytes": 192348,
+        "gzip_bytes": 59916
+      },
+      "build_ms": 2041,
+      "theme_markers": 0,
+      "source_map_warnings": [],
+      "accessibility": {
+        "keyboard_and_focus": "passed",
+        "axe_violations": 0,
+        "accent_by_mode": {
+          "light": "rgb(64, 88, 184)",
+          "dark": "rgb(174, 188, 255)",
+          "high_contrast": "rgb(64, 88, 184)",
+          "forced_colors": "rgb(255, 255, 255)"
+        }
+      }
+    },
+    "radix": {
+      "css": {
+        "bytes": 3509,
+        "gzip_bytes": 1223
+      },
+      "js": {
+        "bytes": 210041,
+        "gzip_bytes": 65774
+      },
+      "build_ms": 2024,
+      "theme_markers": 0,
+      "source_map_warnings": [],
+      "accessibility": {
+        "keyboard_and_focus": "passed",
+        "axe_violations": 0,
+        "accent_by_mode": {
+          "light": "rgb(64, 88, 184)",
+          "dark": "rgb(174, 188, 255)",
+          "high_contrast": "rgb(64, 88, 184)",
+          "forced_colors": "rgb(255, 255, 255)"
+        }
+      }
+    },
+    "tailwind": {
+      "css": {
+        "bytes": 4683,
+        "gzip_bytes": 1596
+      },
+      "js": {
+        "bytes": 192650,
+        "gzip_bytes": 60041
+      },
+      "build_ms": 1940,
+      "theme_markers": 0,
+      "source_map_warnings": [
+        "SOURCEMAP_BROKEN"
+      ],
+      "accessibility": {
+        "keyboard_and_focus": "passed",
+        "axe_violations": 0,
+        "accent_by_mode": {
+          "light": "rgb(64, 88, 184)",
+          "dark": "rgb(174, 188, 255)",
+          "high_contrast": "rgb(64, 88, 184)",
+          "forced_colors": "rgb(255, 255, 255)"
+        }
+      }
+    },
+    "daisy": {
+      "css": {
+        "bytes": 14196,
+        "gzip_bytes": 2840
+      },
+      "js": {
+        "bytes": 192368,
+        "gzip_bytes": 59934
+      },
+      "build_ms": 2443,
+      "theme_markers": 0,
+      "source_map_warnings": [
+        "SOURCEMAP_BROKEN"
+      ],
+      "accessibility": {
+        "keyboard_and_focus": "passed",
+        "axe_violations": 0,
+        "accent_by_mode": {
+          "light": "rgb(64, 88, 184)",
+          "dark": "rgb(174, 188, 255)",
+          "high_contrast": "rgb(64, 88, 184)",
+          "forced_colors": "rgb(255, 255, 255)"
+        }
+      }
+    },
+    "daisy-themes": {
+      "css": {
+        "bytes": 57919,
+        "gzip_bytes": 9611
+      },
+      "js": {
+        "bytes": 192368,
+        "gzip_bytes": 59933
+      },
+      "build_ms": 1819,
+      "theme_markers": 37,
+      "source_map_warnings": [
+        "SOURCEMAP_BROKEN"
+      ]
+    }
+  }
+}

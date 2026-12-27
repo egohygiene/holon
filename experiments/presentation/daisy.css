@@ -1,0 +1,36 @@
+@import "tailwindcss/utilities.css" source(none);
+@source "./disclosure.tsx";
+
+@plugin "daisyui" {
+  themes: false;
+  include: button, card;
+  prefix: "lab-";
+  logs: false;
+}
+
+.lab-card {
+  --color-primary: var(--identity-color-accent);
+  --color-primary-content: var(--identity-color-accent-ink);
+  --color-base-100: var(--identity-color-surface);
+  --color-base-content: var(--identity-color-ink);
+  --radius-box: var(--identity-radius-large);
+  --radius-field: var(--identity-radius-small);
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+  background: var(--color-base-100);
+  color: var(--color-base-content);
+  border: var(--border) solid var(--identity-color-border);
+  align-items: start;
+  padding: 1.5rem;
+  margin-top: 3rem;
+  max-width: 48rem;
+}
+
+/* Host policy must also cover component transitions. */
+@media (prefers-reduced-motion: reduce) {
+  .lab-card, .lab-btn {
+    transition: none;
+    animation: none;
+  }
+}
