@@ -19,6 +19,7 @@ from urllib.request import urlopen
 from holon_contract import load_json, resolve_manifest
 from materialization import build_plan, render_plan, verify_target
 from materialization.common import tree_digest
+from materialization.developer_profiles import PROFILES
 
 ROOT = Path(__file__).resolve().parents[1]
 EXAMPLE = Path("examples/react-vite-site.manifest.json")
@@ -86,10 +87,14 @@ def write_aether_fixture(destination: Path, *, tag: str = "v0.1.0") -> None:
     )
 
 
-def materialize_example(project: Path, target: Path, aether: Path) -> dict[str, Any]:
+def materialize_example(
+    project: Path, target: Path, aether: Path, *, profiles: bool = False
+) -> dict[str, Any]:
     """Resolve and materialize the canonical generic-site example."""
     catalog = load_json(project / "catalog/foundation.json")
     manifest = load_json(project / EXAMPLE)
+    if profiles:
+        manifest["capabilities"]["include"].extend(PROFILES)
     resolved, errors = resolve_manifest(catalog, manifest)
     if errors or resolved is None:
         raise RuntimeError("example manifest is invalid: " + "; ".join(errors))
@@ -234,7 +239,7 @@ def verify_cycle_guard(target: Path) -> None:
         second.unlink(missing_ok=True)
 
 
-def integration_check(project: Path) -> None:
+def integration_check(project: Path, *, profiles: bool = False) -> None:
     """Run the complete clean materialization, build, and preview proof."""
     with tempfile.TemporaryDirectory(prefix="holon-react-vite-") as temporary:
         root = Path(temporary)
@@ -242,7 +247,7 @@ def integration_check(project: Path) -> None:
         target.mkdir()
         aether = root / "aether-dist"
         write_aether_fixture(aether)
-        state = materialize_example(project, target, aether)
+        state = materialize_example(project, target, aether, profiles=profiles)
         run(["pnpm", "install", "--frozen-lockfile", "--ignore-scripts"], cwd=target)
         run(["pnpm", "check"], cwd=target)
         verify_cycle_guard(target)
@@ -265,8 +270,10 @@ def main() -> int:
     """Run the clean-room integration check."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--project", type=Path, default=ROOT)
+    parser.add_argument("--developer-profiles", action="store_true",
+                        help="Include all optional developer profiles in the clean consumer")
     arguments = parser.parse_args()
-    integration_check(arguments.project.expanduser().resolve())
+    integration_check(arguments.project.expanduser().resolve(), profiles=arguments.developer_profiles)
     return 0
 
 

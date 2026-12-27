@@ -45,7 +45,9 @@
     {
       "title": "service",
       "required": ["SERVER_TOKEN"],
-      "propertyNames": { "enum": ["SERVER_TOKEN", "APP_LOCAL_PORT", "RUNTIME_INSTANCE", "PROVIDER_REGION"] }
+      "propertyNames": {
+        "enum": ["SERVER_TOKEN", "APP_LOCAL_PORT", "RUNTIME_INSTANCE", "PROVIDER_REGION"]
+      }
     },
     {
       "title": "test",

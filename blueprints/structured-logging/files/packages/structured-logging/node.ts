@@ -1,13 +1,10 @@
-import { LogLayer } from "loglayer";
 import { PinoTransport } from "@loglayer/transport-pino";
+import { LogLayer } from "loglayer";
 import { pino } from "#server-pino";
-import { diagnostics, type Diagnostics, type Sink } from "./core.ts";
+import { type Diagnostics, diagnostics, type Sink } from "./core.ts";
 
 /** JSON goes to stderr so a CLI can keep stdout machine-readable. */
-export function nodeDiagnostics(
-  surface: "server" | "cli",
-  development = false,
-): Diagnostics {
+export function nodeDiagnostics(surface: "server" | "cli", development = false): Diagnostics {
   const logger = new LogLayer({
     transport: new PinoTransport({ logger: pino({ base: null, level: "debug" }, process.stderr) }),
   });

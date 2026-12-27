@@ -2,14 +2,13 @@
 import { readFileSync } from "node:fs";
 
 const schema = JSON.parse(readFileSync(new URL("./schema.v1.json", import.meta.url), "utf8"));
-const reserved = /^(?:VITE|PUBLIC|NEXT_PUBLIC|REACT_APP|NUXT_PUBLIC|EXPO_PUBLIC|DOTENV|APP|SERVER|RUNTIME|PROVIDER|TEST)_/i;
+const reserved =
+  /^(?:VITE|PUBLIC|NEXT_PUBLIC|REACT_APP|NUXT_PUBLIC|EXPO_PUBLIC|DOTENV|APP|SERVER|RUNTIME|PROVIDER|TEST)_/i;
 
 // Project only the reserved application namespaces from an OS environment.
 // An explicitly supplied record must already be scoped, with no extra names.
 function applicationInputs() {
-  return Object.fromEntries(
-    Object.entries(process.env).filter(([name]) => reserved.test(name))
-  );
+  return Object.fromEntries(Object.entries(process.env).filter(([name]) => reserved.test(name)));
 }
 
 export function check(profile, inputs = applicationInputs()) {
@@ -24,8 +23,10 @@ export function check(profile, inputs = applicationInputs()) {
     }
     const rule = schema.properties[name];
     const value = inputs[name];
-    if (typeof value !== "string" ||
-        (rule.enum ? !rule.enum.includes(value) : !new RegExp(rule.pattern).test(value))) {
+    if (
+      typeof value !== "string" ||
+      (rule.enum ? !rule.enum.includes(value) : !new RegExp(rule.pattern).test(value))
+    ) {
       throw new Error("Invalid environment input. Check schema.v1.json.");
     }
   }

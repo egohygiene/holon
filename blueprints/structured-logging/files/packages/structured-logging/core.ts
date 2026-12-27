@@ -55,8 +55,12 @@ function correlation(span?: Span): Partial<Entry> {
   const traceId = span?.traceId;
   const spanId = span?.spanId;
   if (
-    typeof traceId === "string" && /^[a-f0-9]{32}$/.test(traceId) && !/^0+$/.test(traceId) &&
-    typeof spanId === "string" && /^[a-f0-9]{16}$/.test(spanId) && !/^0+$/.test(spanId)
+    typeof traceId === "string" &&
+    /^[a-f0-9]{32}$/.test(traceId) &&
+    !/^0+$/.test(traceId) &&
+    typeof spanId === "string" &&
+    /^[a-f0-9]{16}$/.test(spanId) &&
+    !/^0+$/.test(spanId)
   ) {
     return { correlationId, traceId, spanId };
   }
@@ -73,7 +77,8 @@ function fields(details: Details): Partial<Entry> {
     safe.durationMs = Math.round(durationMs);
   }
   if (error !== undefined) {
-    safe.errorKind = error instanceof TypeError ? "type" : error instanceof RangeError ? "range" : "other";
+    safe.errorKind =
+      error instanceof TypeError ? "type" : error instanceof RangeError ? "range" : "other";
   }
   return safe;
 }
@@ -111,7 +116,9 @@ export function diagnostics(surface: Surface, sink?: Sink, development = false):
             if (severity === "info" && (surface === "browser" || successes++ % 10 !== 0)) return;
           }
           remaining--;
-          const result = emit(Object.freeze({ surface, event, severity, ...context, ...fields(details) }));
+          const result = emit(
+            Object.freeze({ surface, event, severity, ...context, ...fields(details) }),
+          );
           // A failed observer must not trigger retries, recursive logging or raw fallback output.
           if (result) void result.catch(() => {});
         } catch {

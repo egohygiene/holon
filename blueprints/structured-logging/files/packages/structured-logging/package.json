@@ -4,11 +4,21 @@
   "private": true,
   "type": "module",
   "sideEffects": false,
-  "engines": { "node": ">=24.15.0" },
-  "imports": { "#server-pino": { "browser": null, "node": "pino" } },
+  "engines": {
+    "node": ">=24.15.0"
+  },
+  "imports": {
+    "#server-pino": {
+      "browser": null,
+      "node": "pino"
+    }
+  },
   "exports": {
     "./browser": "./browser.ts",
-    "./node": { "browser": null, "node": "./node.ts" },
+    "./node": {
+      "browser": null,
+      "node": "./node.ts"
+    },
     "./core": "./core.ts"
   },
   "dependencies": {

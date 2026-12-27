@@ -8,6 +8,7 @@ import re
 from typing import Any
 
 from .aether import load_aether_projection_files
+from .developer_profiles import add_profiles
 from .common import (
     BACKUPS_RELATIVE_PATH,
     ENGINE_VERSION,
@@ -225,6 +226,7 @@ def build_desired_files(
                 owner="egohygiene/aether",
                 source=source,
             )
+    add_profiles(resolved_manifest, desired)
     return desired, inputs
 
 
@@ -359,6 +361,8 @@ def build_plan(
     target_path(target, BACKUPS_RELATIVE_PATH, kind="directory")
     state = load_state(target)
     if state is not None:
+        if state["repository"] != resolved_manifest["repository"]:
+            raise MaterializationError("target ownership belongs to a different repository")
         _read_recovery(target, state)
     operations = _build_operations(target, desired, resolved_manifest, state)
     summary: dict[str, int] = {}
