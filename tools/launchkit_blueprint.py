@@ -29,7 +29,7 @@ EXAMPLE_PATHS = (
 )
 EXPECTED_SCHEMA = "holon.launchkit-blueprint/v1"
 EXPECTED_CONTENT_SCHEMA = "holon.launchkit-content/v1"
-EXPECTED_VERSION = "1.0.0"
+EXPECTED_VERSION = "1.0.1"
 EXPECTED_COMMIT = "b51f64e1bd88a01608c1561a2d3240f230de4f46"
 BASE_PARAMETERS = {
     "canonical_url",

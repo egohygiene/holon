@@ -49,7 +49,7 @@
       "outputs": ["quality profiles and task adapters"]
     },
     "site-react-vite": {
-      "version": "1.0.0",
+      "version": "1.0.1",
       "owner": "egohygiene/holon",
       "requires": ["egolint-quality"],
       "conflicts": [],
@@ -70,7 +70,7 @@
       "outputs": ["Zensical documentation, architecture, and legal surface source"]
     },
     "landing-launchkit": {
-      "version": "1.0.0",
+      "version": "1.0.1",
       "owner": "egohygiene/holon",
       "requires": ["architecture-context", "site-react-vite"],
       "conflicts": ["private-no-pages"],

@@ -1,12 +1,12 @@
 {
   "mantle": {
-    "dist_tree_sha256": "0bce7262b0c9f268fa040d3215d8705aa644a15c4fe7f7d7931ee8f995f3eb15",
-    "semantic_html_sha256": "228e4c15c1859404bec20a20c87fe59db474b3de0a2d155c078b3c954da751e6",
+    "dist_tree_sha256": "4f691717e0280d1964d6aa9089610061a3fb3969b8f39de9d0753cac6724159d",
+    "semantic_html_sha256": "cadbc76ee76717e8ed545d8db134cb03ae4727aee7f226ad504e54abc80a9566",
     "stylesheet_sha256": "69bcf26d35696b332378accbd3de3b893fa680e53f3dc046c3cb33f12817739b"
   },
   "optiflow": {
-    "dist_tree_sha256": "dba0080321c36e0687ab4138863bc0a995a06df1c213baf4eff51aac2de2d76d",
-    "semantic_html_sha256": "93769bb2bdab092b188846601cfc80ec519862582c1ac61adbe3830814f10f58",
+    "dist_tree_sha256": "0b5eeafeb680ff19f709a37b3a48181a266458fa338288174ef0dfce72483217",
+    "semantic_html_sha256": "c4f1a5410700b484c8ac91260705385738baf69d967ecf5584fa11d83fca7c61",
     "stylesheet_sha256": "69bcf26d35696b332378accbd3de3b893fa680e53f3dc046c3cb33f12817739b"
   }
 }

@@ -30,7 +30,7 @@ export function Footer({ content }: { content: LaunchKitContent }) {
       </div>
       <div className="footer-legal">
         <small>
-          Materialized from Holon launchkit@1.0.0 · LaunchKit design reference by Evil Martians
+          Materialized from Holon launchkit@1.0.1 · LaunchKit design reference by Evil Martians
         </small>
         <LinkList className="legal-links" links={content.footer.legal} />
       </div>

@@ -93,7 +93,7 @@ export function App({ pathname = window.location.pathname }: AppProps) {
         {content}
       </main>
       <footer className="site-footer">
-        <small>Materialized from Holon blueprint react-vite@1.0.0.</small>
+        <small>Materialized from Holon blueprint react-vite@1.0.1.</small>
       </footer>
     </>
   );

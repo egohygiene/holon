@@ -1,9 +1,11 @@
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import process from "node:process";
 
+const cruiser = join(process.cwd(), "node_modules/dependency-cruiser");
+const { bin } = JSON.parse(readFileSync(join(cruiser, "package.json"), "utf8"));
 const sourceRoot = join(process.cwd(), "src");
 const temporaryRoot = mkdtempSync(join(tmpdir(), "holon-dependencies-"));
 const outputRoot = join(temporaryRoot, "src");
@@ -39,7 +41,7 @@ try {
   execFileSync(
     process.execPath,
     [
-      join(process.cwd(), "node_modules/dependency-cruiser/bin/dependency-cruise.mjs"),
+      join(cruiser, bin.depcruise),
       "--config",
       join(process.cwd(), "dependency-cruiser.cjs"),
       outputRoot,

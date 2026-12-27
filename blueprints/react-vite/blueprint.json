@@ -1,7 +1,7 @@
 {
   "$schema": "../../schemas/react-vite-blueprint.v1.schema.json",
   "schema": "holon.react-vite-blueprint/v1",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "status": "active",
   "capability": "site-react-vite",
   "extends": null,
@@ -18,9 +18,9 @@
     "node": ">=24.15.0",
     "package_manager": "pnpm@11.24.0",
     "react": "19.2.8",
-    "vite": "8.2.2",
+    "vite": "8.4.6",
     "typescript": "7.0.2",
-    "test_runner": "vitest@4.1.11"
+    "test_runner": "vitest@5.1.2"
   },
   "dependencies": {
     "runtime": {
@@ -31,13 +31,13 @@
       "@biomejs/biome": "2.5.9",
       "@types/react": "19.2.18",
       "@types/react-dom": "19.2.5",
-      "@vitejs/plugin-react": "6.1.1",
-      "dependency-cruiser": "18.2.0",
-      "oxlint": "1.79.0",
-      "oxlint-tsgolint": "7.0.2001",
+      "@vitejs/plugin-react": "6.4.0",
+      "dependency-cruiser": "18.9.0",
+      "oxlint": "1.99.0",
+      "oxlint-tsgolint": "7.1.2000",
       "typescript": "7.0.2",
-      "vite": "8.2.2",
-      "vitest": "4.1.11"
+      "vite": "8.4.6",
+      "vitest": "5.1.2"
     },
     "forbidden_baseline": [
       "chalk",
@@ -119,7 +119,7 @@
     },
     {
       "path": "holon.blueprint.json",
-      "sha256": "f29e10f53716b1208f581144426ca82b656fd6cc0e46153705c51595b36a5fb1"
+      "sha256": "4de7d9c3e9ad81f68a0f5ad5a8020a328da601a8913bf16bd91ecb7901f677b5"
     },
     {
       "path": "index.html",
@@ -127,11 +127,11 @@
     },
     {
       "path": "package.json",
-      "sha256": "7ad8877bfc36df90eb1d6621921849261646a105d570a020afdf28fccf4981c8"
+      "sha256": "2f3d83eb830f7ce1e795294a3b0c200d7aa39db220536aa0c8517a57afaf5b3a"
     },
     {
       "path": "pnpm-lock.yaml",
-      "sha256": "31a4509f26dc91a698953b780361f35fe0b3b3fd0414a1001a150d03e81453cf"
+      "sha256": "628b19bd86049552169c2594d1d5efa2aeb5ffc0165d6f15d839e0bc05fcae99"
     },
     {
       "path": "public/robots.txt",
@@ -143,7 +143,7 @@
     },
     {
       "path": "scripts/check-dependency-cycles.mjs",
-      "sha256": "d6c82f85a36eab601c728d6c30f2e9d73263119fdb39dd1173b263126c354894"
+      "sha256": "da0fe944fe1b31710d45d1e8906ea6c2a8dcd487d4de0a8143ae45e7706fb62c"
     },
     {
       "path": "scripts/write-static-fallback.mjs",
@@ -155,7 +155,7 @@
     },
     {
       "path": "src/app.tsx",
-      "sha256": "b6950c5bd3753f4f404e850d319bfe3b4ba4ffb219702bfed03d859d20321a80"
+      "sha256": "15d5f980696f109921c66cdcab13242a9b35942ef28486a888fefad0f4abc77d"
     },
     {
       "path": "src/error-boundary.tsx",

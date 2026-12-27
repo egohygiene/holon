@@ -1,14 +1,14 @@
 {
   "$schema": "../../schemas/launchkit-blueprint.v1.schema.json",
   "schema": "holon.launchkit-blueprint/v1",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "status": "active",
   "capability": "landing-launchkit",
   "extends": {
     "profile": "blueprints/react-vite/blueprint.json",
     "capability": "site-react-vite",
-    "version": "1.0.0",
-    "sha256": "7bf058527fa541240e0cce2f175fa9f2cdc2c1c9d7c14174a9239049fdc66a28"
+    "version": "1.0.1",
+    "sha256": "fb1dca5082f207bcf49ca720f307bd53a8ce2fe666b6b53b1076d2ae9b11e8b2"
   },
   "render_source": "blueprints/react-vite/files",
   "render_overlays": [
@@ -102,7 +102,7 @@
     },
     {
       "path": "holon.blueprint.json",
-      "sha256": "1f77da338f2f1cc3c1cc21da0ad87f2ef1f32b8fd613b4efa55856eb4953f163"
+      "sha256": "f444f240b00b3561837f7a1415d2b85607b91f796225ff9c46d06efe0f2e7fd4"
     },
     {
       "path": "index.html",
@@ -110,7 +110,7 @@
     },
     {
       "path": "package.json",
-      "sha256": "bff06466aa0735ca66554549f956ea51021d6b1fd54bcb005ff20ff6c79baced"
+      "sha256": "07a5dbd9793a31b09848f76837f6493ef79b0cdbe91ff745ec7fdc4115f59877"
     },
     {
       "path": "scripts/check-performance-budget.mjs",
@@ -134,7 +134,7 @@
     },
     {
       "path": "src/launchkit/components/footer.tsx",
-      "sha256": "6f6429a272ac93014c98ae89be3a9fed55fbf9e979e4e679c43cc42e1b730dbd"
+      "sha256": "680d6123567e61d2622ab032d63cee34021beb99b251faaeddb497f6e7353237"
     },
     {
       "path": "src/launchkit/components/header.tsx",
