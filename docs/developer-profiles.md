@@ -59,6 +59,7 @@ python3 tools/holon_materialize.py verify --target "$work/consumer"
 - Disconnect imports, scripts and provider bindings separately. **Before
   removing or rolling back installed hooks**, run
   `python3 .config/holon/hooks/lifecycle.py uninstall` at the consumer root.
+  Removal and rollback check for managed launchers in an ordinary checkout.
   Git launchers live outside the engine's ownership. Check other workstations too.
 - Remove the capability and repeat plan, review, render and verify. To undo
   the most recent render, use

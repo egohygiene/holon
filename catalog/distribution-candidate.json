@@ -47,6 +47,7 @@
     "tools/repository_continuity_profile.py",
     "tools/distribution_candidate.py",
     "tools/qualify_distribution_candidate.py",
+    "examples/developer-profiles.manifest.json",
     "examples/launchkit-mantle.manifest.json",
     "examples/launchkit-optiflow.manifest.json",
     "examples/library.manifest.json",

@@ -61,6 +61,22 @@ class DeveloperProfileTests(unittest.TestCase):
         for path in self.profiles["local-hooks"]["outputs"]:
             self.assertFalse((self.target / path).exists())
 
+    def test_installed_launchers_block_removal_and_rollback(self):
+        self.render(self.plan(self.resolve(["local-hooks"])))
+        hook = self.target / ".git/hooks/commit-msg"
+        hook.parent.mkdir(parents=True)
+        content = b"#!/bin/sh\n# Holon local-hooks v1\nexec python3 .config/holon/hooks/lifecycle.py run commit-msg\n"
+        hook.write_bytes(content)
+        with self.assertRaisesRegex(MaterializationError, "uninstall local hooks"):
+            self.plan(self.resolve(()))
+        with self.assertRaisesRegex(MaterializationError, "uninstall local hooks"):
+            rollback_target(self.target)
+        self.assertEqual(hook.read_bytes(), content)
+        self.assertEqual(verify_target(self.target), [])
+        hook.write_text("#!/bin/sh\n# consumer hook\n")
+        rollback_target(self.target)
+        self.assertIn("consumer hook", hook.read_text())
+
     def test_outputs_are_exact_and_opt_in_for_every_class(self):
         outputs = set()
         for name, profile in self.profiles.items():

@@ -11,6 +11,7 @@ from .common import (
     is_preserved,
     read_regular_file,
     target_path,
+    validate_path_components,
 )
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -50,4 +51,30 @@ def add_profiles(resolved: dict[str, Any], desired: dict[str, dict[str, Any]]) -
                 desired, relative, content,
                 owner="egohygiene/holon",
                 source=f"holon:{name}@{profile['version']}:{relative}",
+            )
+
+
+def check_hook_removal(target: Path, operations: list[dict[str, Any]], *, rollback: bool = False) -> None:
+    """Avoid breaking Git when uninstalling an active profile in a dedicated checkout."""
+    removal = "create" if rollback else "delete"
+    if not any(item["action"] == removal and item["path"] == ".config/holon/hooks/lifecycle.py"
+               for item in operations):
+        return
+    # The installer only supports ordinary, single-worktree .git directories.
+    # Never run Git, follow alternate Git directories or change a hook here.
+    git = target / ".git"
+    if git.is_symlink() or not git.is_dir():
+        return
+    validate_path_components(git / "hooks", kind="directory")
+    for event in ("pre-commit", "commit-msg", "pre-push"):
+        path = git / "hooks" / event
+        if path.is_symlink():
+            continue  # Foreign hooks cannot have been installed by this profile.
+        validate_path_components(path, kind="file")
+        if not path.exists() or path.stat().st_size > 4096:
+            continue
+        if read_regular_file(path).startswith(b"#!/bin/sh\n# Holon local-hooks v1\n"):
+            raise MaterializationError(
+                "uninstall local hooks before removal with "
+                "python3 .config/holon/hooks/lifecycle.py uninstall"
             )
