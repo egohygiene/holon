@@ -1,0 +1,698 @@
+{
+  "platform": [
+    "Linux",
+    "x86_64"
+  ],
+  "tools": {
+    "node": "v24.19.0",
+    "pnpm": "11.24.0",
+    "bun": "1.5.0",
+    "task": "3.54.0"
+  },
+  "chromium": "151.0.7922.173",
+  "baseline": {
+    "lock_sha256": "628b19bd86049552169c2594d1d5efa2aeb5ffc0165d6f15d839e0bc05fcae99",
+    "dependencies": {
+      "@biomejs/biome": "2.5.9",
+      "@types/react": "19.2.18",
+      "@types/react-dom": "19.2.5",
+      "@vitejs/plugin-react": "6.4.0",
+      "dependency-cruiser": "18.9.0",
+      "oxlint": "1.99.0",
+      "oxlint-tsgolint": "7.1.2000",
+      "typescript": "7.0.2",
+      "vite": "8.4.6",
+      "vitest": "5.1.2"
+    },
+    "cold_install": {
+      "argv": [
+        "pnpm",
+        "install",
+        "--frozen-lockfile",
+        "--ignore-scripts"
+      ],
+      "exit": 0,
+      "ms": 6020.78,
+      "max_rss_kib": 673172
+    },
+    "cache_bytes": 248108577,
+    "installed_bytes": 207529789,
+    "restore_ms": 225.44,
+    "restored_install": {
+      "argv": [
+        "pnpm",
+        "install",
+        "--frozen-lockfile",
+        "--ignore-scripts",
+        "--offline"
+      ],
+      "exit": 0,
+      "ms": 832.56,
+      "max_rss_kib": 206464
+    },
+    "warm_install": {
+      "argv": [
+        "pnpm",
+        "install",
+        "--frozen-lockfile",
+        "--ignore-scripts"
+      ],
+      "exit": 0,
+      "ms": 482.25,
+      "max_rss_kib": 119480
+    },
+    "first": {
+      "startup_ms": 425.69,
+      "hmr_ms": 79.9,
+      "reload": false,
+      "assets": {
+        "index-Cydhw87B.css": {
+          "bytes": 3126,
+          "gzip": 1112,
+          "sha256": "1695e9b2524f90cfae7f5aa3b6f7578541b3bcc147db187a5d6edfcb0c8dd3ee"
+        },
+        "index-nh48DNIw.js": {
+          "bytes": 191999,
+          "gzip": 59790,
+          "sha256": "2520af36c2125bf60341593a6785431b8b8e165e30806be2528f94cf413222e0"
+        },
+        "index-nh48DNIw.js.map": {
+          "bytes": 914713,
+          "gzip": 203356,
+          "sha256": "fb49371b705ad01d9d9d0cdedb3c2f39595fc8bb903a68c6eb477883602d5218"
+        }
+      }
+    },
+    "first_build": {
+      "argv": [
+        "pnpm",
+        "run",
+        "build"
+      ],
+      "exit": 0,
+      "ms": 1004.53,
+      "max_rss_kib": 169080
+    },
+    "repeat": {
+      "startup_ms": 471.21,
+      "hmr_ms": 85.88,
+      "reload": false,
+      "assets": {
+        "index-Cydhw87B.css": {
+          "bytes": 3126,
+          "gzip": 1112,
+          "sha256": "1695e9b2524f90cfae7f5aa3b6f7578541b3bcc147db187a5d6edfcb0c8dd3ee"
+        },
+        "index-nh48DNIw.js": {
+          "bytes": 191999,
+          "gzip": 59790,
+          "sha256": "2520af36c2125bf60341593a6785431b8b8e165e30806be2528f94cf413222e0"
+        },
+        "index-nh48DNIw.js.map": {
+          "bytes": 914713,
+          "gzip": 203356,
+          "sha256": "fb49371b705ad01d9d9d0cdedb3c2f39595fc8bb903a68c6eb477883602d5218"
+        }
+      }
+    },
+    "repeat_build": {
+      "argv": [
+        "pnpm",
+        "run",
+        "build"
+      ],
+      "exit": 0,
+      "ms": 1018.74,
+      "max_rss_kib": 168536
+    },
+    "lint": {
+      "argv": [
+        "pnpm",
+        "run",
+        "lint"
+      ],
+      "exit": 0,
+      "ms": 1639.34,
+      "max_rss_kib": 118356
+    },
+    "typecheck": {
+      "argv": [
+        "pnpm",
+        "run",
+        "typecheck"
+      ],
+      "exit": 0,
+      "ms": 836.32,
+      "max_rss_kib": 119048
+    },
+    "test": {
+      "argv": [
+        "pnpm",
+        "run",
+        "test"
+      ],
+      "exit": 0,
+      "ms": 1311.7,
+      "max_rss_kib": 130392
+    },
+    "format": {
+      "argv": [
+        "node_modules/.bin/biome",
+        "format",
+        "src",
+        "scripts"
+      ],
+      "exit": 0,
+      "ms": 80.28,
+      "max_rss_kib": 32688
+    },
+    "worker": {
+      "argv": [
+        "pnpm",
+        "run",
+        "build"
+      ],
+      "exit": 0,
+      "ms": 1111.47,
+      "max_rss_kib": 164844
+    }
+  },
+  "candidate": {
+    "lock_sha256": "eb9b1eab8c00afb133a384adce8441fccebda5badadbcdf07b3d551a375df949",
+    "dependencies": {
+      "@biomejs/biome": "2.5.9",
+      "@types/react": "19.2.18",
+      "@types/react-dom": "19.2.5",
+      "@vitejs/plugin-react": "6.4.0",
+      "dependency-cruiser": "18.9.0",
+      "oxlint": "1.99.0",
+      "oxlint-tsgolint": "7.1.2000",
+      "typescript": "7.0.2",
+      "vite": "8.4.6",
+      "vitest": "5.1.2",
+      "oxfmt": "0.84.0"
+    },
+    "cold_install": {
+      "argv": [
+        "pnpm",
+        "install",
+        "--frozen-lockfile",
+        "--ignore-scripts"
+      ],
+      "exit": 0,
+      "ms": 5569.7,
+      "max_rss_kib": 665444
+    },
+    "cache_bytes": 269023264,
+    "installed_bytes": 227334364,
+    "restore_ms": 231.88,
+    "restored_install": {
+      "argv": [
+        "pnpm",
+        "install",
+        "--frozen-lockfile",
+        "--ignore-scripts",
+        "--offline"
+      ],
+      "exit": 0,
+      "ms": 814.71,
+      "max_rss_kib": 207728
+    },
+    "warm_install": {
+      "argv": [
+        "pnpm",
+        "install",
+        "--frozen-lockfile",
+        "--ignore-scripts"
+      ],
+      "exit": 0,
+      "ms": 493.42,
+      "max_rss_kib": 119640
+    },
+    "first": {
+      "startup_ms": 510.64,
+      "hmr_ms": 80.36,
+      "reload": false,
+      "assets": {
+        "index-Cydhw87B.css": {
+          "bytes": 3126,
+          "gzip": 1112,
+          "sha256": "1695e9b2524f90cfae7f5aa3b6f7578541b3bcc147db187a5d6edfcb0c8dd3ee"
+        },
+        "index-nh48DNIw.js": {
+          "bytes": 191999,
+          "gzip": 59790,
+          "sha256": "2520af36c2125bf60341593a6785431b8b8e165e30806be2528f94cf413222e0"
+        },
+        "index-nh48DNIw.js.map": {
+          "bytes": 914713,
+          "gzip": 203356,
+          "sha256": "fb49371b705ad01d9d9d0cdedb3c2f39595fc8bb903a68c6eb477883602d5218"
+        }
+      }
+    },
+    "first_build": {
+      "argv": [
+        "pnpm",
+        "run",
+        "build"
+      ],
+      "exit": 0,
+      "ms": 840.04,
+      "max_rss_kib": 169100
+    },
+    "repeat": {
+      "startup_ms": 412.21,
+      "hmr_ms": 84.34,
+      "reload": false,
+      "assets": {
+        "index-Cydhw87B.css": {
+          "bytes": 3126,
+          "gzip": 1112,
+          "sha256": "1695e9b2524f90cfae7f5aa3b6f7578541b3bcc147db187a5d6edfcb0c8dd3ee"
+        },
+        "index-nh48DNIw.js": {
+          "bytes": 191999,
+          "gzip": 59790,
+          "sha256": "2520af36c2125bf60341593a6785431b8b8e165e30806be2528f94cf413222e0"
+        },
+        "index-nh48DNIw.js.map": {
+          "bytes": 914713,
+          "gzip": 203356,
+          "sha256": "fb49371b705ad01d9d9d0cdedb3c2f39595fc8bb903a68c6eb477883602d5218"
+        }
+      }
+    },
+    "repeat_build": {
+      "argv": [
+        "pnpm",
+        "run",
+        "build"
+      ],
+      "exit": 0,
+      "ms": 1014.67,
+      "max_rss_kib": 165108
+    },
+    "lint": {
+      "argv": [
+        "pnpm",
+        "run",
+        "lint"
+      ],
+      "exit": 0,
+      "ms": 1352.54,
+      "max_rss_kib": 120072
+    },
+    "typecheck": {
+      "argv": [
+        "pnpm",
+        "run",
+        "typecheck"
+      ],
+      "exit": 0,
+      "ms": 855.15,
+      "max_rss_kib": 118844
+    },
+    "test": {
+      "argv": [
+        "pnpm",
+        "run",
+        "test"
+      ],
+      "exit": 0,
+      "ms": 1136.21,
+      "max_rss_kib": 131576
+    },
+    "format": {
+      "argv": [
+        "node_modules/.bin/biome",
+        "format",
+        "src",
+        "scripts"
+      ],
+      "exit": 0,
+      "ms": 67.82,
+      "max_rss_kib": 32944
+    },
+    "oxfmt": {
+      "argv": [
+        "node_modules/.bin/oxfmt",
+        "--check",
+        "src",
+        "scripts"
+      ],
+      "exit": 1,
+      "ms": 66.65,
+      "max_rss_kib": 71552
+    },
+    "worker": {
+      "argv": [
+        "pnpm",
+        "run",
+        "build"
+      ],
+      "exit": 0,
+      "ms": 1047.34,
+      "max_rss_kib": 162960
+    }
+  },
+  "bun": {
+    "lock_sha256": "b51eacef6fd3ae4cbf9eec1a1e53bdae34d552e2890e55b7f1cc6f9f3918c801",
+    "dependencies": {
+      "@biomejs/biome": "2.5.9",
+      "@types/react": "19.2.18",
+      "@types/react-dom": "19.2.5",
+      "@vitejs/plugin-react": "6.4.0",
+      "dependency-cruiser": "18.9.0",
+      "oxlint": "1.99.0",
+      "oxlint-tsgolint": "7.1.2000",
+      "typescript": "7.0.2",
+      "vite": "8.4.6",
+      "vitest": "5.1.2"
+    },
+    "cold_install": {
+      "argv": [
+        "bun",
+        "install",
+        "--frozen-lockfile",
+        "--ignore-scripts",
+        "--linker",
+        "isolated"
+      ],
+      "exit": 0,
+      "ms": 2445.6,
+      "max_rss_kib": 32944
+    },
+    "cache_bytes": 206347433,
+    "installed_bytes": 206347433,
+    "restore_ms": 211.82,
+    "restored_install": {
+      "argv": [
+        "bun",
+        "install",
+        "--frozen-lockfile",
+        "--ignore-scripts",
+        "--linker",
+        "isolated"
+      ],
+      "exit": 0,
+      "ms": 16.85,
+      "max_rss_kib": 33072
+    },
+    "warm_install": {
+      "argv": [
+        "bun",
+        "install",
+        "--frozen-lockfile",
+        "--ignore-scripts",
+        "--linker",
+        "isolated"
+      ],
+      "exit": 0,
+      "ms": 10.95,
+      "max_rss_kib": 33072
+    },
+    "first": {
+      "startup_ms": 407.03,
+      "hmr_ms": 81.25,
+      "reload": false,
+      "assets": {
+        "index-Cydhw87B.css": {
+          "bytes": 3126,
+          "gzip": 1112,
+          "sha256": "1695e9b2524f90cfae7f5aa3b6f7578541b3bcc147db187a5d6edfcb0c8dd3ee"
+        },
+        "index-nh48DNIw.js": {
+          "bytes": 191999,
+          "gzip": 59790,
+          "sha256": "2520af36c2125bf60341593a6785431b8b8e165e30806be2528f94cf413222e0"
+        },
+        "index-nh48DNIw.js.map": {
+          "bytes": 914719,
+          "gzip": 203374,
+          "sha256": "e248b3dac0181d1f88946d02fc1cbc8e6b013c6147da25fda27176e764fbb11e"
+        }
+      }
+    },
+    "first_build": {
+      "argv": [
+        "bun",
+        "run",
+        "build"
+      ],
+      "exit": 0,
+      "ms": 501.27,
+      "max_rss_kib": 173832
+    },
+    "repeat": {
+      "startup_ms": 240.03,
+      "hmr_ms": 80.81,
+      "reload": false,
+      "assets": {
+        "index-Cydhw87B.css": {
+          "bytes": 3126,
+          "gzip": 1112,
+          "sha256": "1695e9b2524f90cfae7f5aa3b6f7578541b3bcc147db187a5d6edfcb0c8dd3ee"
+        },
+        "index-nh48DNIw.js": {
+          "bytes": 191999,
+          "gzip": 59790,
+          "sha256": "2520af36c2125bf60341593a6785431b8b8e165e30806be2528f94cf413222e0"
+        },
+        "index-nh48DNIw.js.map": {
+          "bytes": 914719,
+          "gzip": 203374,
+          "sha256": "e248b3dac0181d1f88946d02fc1cbc8e6b013c6147da25fda27176e764fbb11e"
+        }
+      }
+    },
+    "repeat_build": {
+      "argv": [
+        "bun",
+        "run",
+        "build"
+      ],
+      "exit": 0,
+      "ms": 366.79,
+      "max_rss_kib": 166604
+    },
+    "lint": {
+      "argv": [
+        "bun",
+        "run",
+        "lint"
+      ],
+      "exit": 0,
+      "ms": 707.35,
+      "max_rss_kib": 78772
+    },
+    "typecheck": {
+      "argv": [
+        "bun",
+        "run",
+        "typecheck"
+      ],
+      "exit": 0,
+      "ms": 298.14,
+      "max_rss_kib": 89176
+    },
+    "test": {
+      "argv": [
+        "bun",
+        "run",
+        "test"
+      ],
+      "exit": 0,
+      "ms": 625.28,
+      "max_rss_kib": 131988
+    },
+    "format": {
+      "argv": [
+        "node_modules/.bin/biome",
+        "format",
+        "src",
+        "scripts"
+      ],
+      "exit": 0,
+      "ms": 62.09,
+      "max_rss_kib": 33072
+    },
+    "bun_test": {
+      "argv": [
+        "bun",
+        "test",
+        "src/app.test.tsx"
+      ],
+      "exit": 0,
+      "ms": 41.73,
+      "max_rss_kib": 34368
+    },
+    "bun_vite": {
+      "argv": [
+        "bun",
+        "node_modules/vite/bin/vite.js",
+        "build"
+      ],
+      "exit": 0,
+      "ms": 272.2,
+      "max_rss_kib": 170320
+    },
+    "bun_bundle": {
+      "argv": [
+        "bun",
+        "build",
+        "src/main.tsx",
+        "--outdir",
+        "bundle",
+        "--minify",
+        "--sourcemap=external"
+      ],
+      "exit": 0,
+      "ms": 31.9,
+      "max_rss_kib": 33072
+    },
+    "bundle_outputs": {
+      "main.css": 3007,
+      "main.css.map": 4464,
+      "main.js": 185719,
+      "main.js.map": 913769
+    },
+    "worker": {
+      "argv": [
+        "bun",
+        "run",
+        "build"
+      ],
+      "exit": 0,
+      "ms": 444.81,
+      "max_rss_kib": 164368
+    }
+  },
+  "pnpm_workspace": {
+    "install": {
+      "argv": [
+        "pnpm",
+        "install",
+        "--ignore-scripts",
+        "--no-frozen-lockfile"
+      ],
+      "exit": 0,
+      "ms": 767.48,
+      "max_rss_kib": 159068
+    },
+    "lifecycle_suppressed": true,
+    "task": {
+      "argv": [
+        "task",
+        "smoke"
+      ],
+      "exit": 0,
+      "ms": 951.25,
+      "max_rss_kib": 112908
+    },
+    "server": {
+      "argv": [
+        "node",
+        "packages/cli/index.mjs"
+      ],
+      "exit": 0,
+      "ms": 102.77,
+      "max_rss_kib": 42632
+    },
+    "typescript": {
+      "argv": [
+        "node",
+        "packages/cli/types.ts"
+      ],
+      "exit": 0,
+      "ms": 76.69,
+      "max_rss_kib": 44108
+    },
+    "mapped_error": {
+      "argv": [
+        "node",
+        "--enable-source-maps",
+        "packages/cli/error.ts"
+      ],
+      "exit": 1,
+      "ms": 71.82,
+      "max_rss_kib": 45004,
+      "mapped_line": true
+    }
+  },
+  "bun_workspace": {
+    "install": {
+      "argv": [
+        "bun",
+        "install",
+        "--ignore-scripts",
+        "--linker",
+        "isolated"
+      ],
+      "exit": 0,
+      "ms": 10.68,
+      "max_rss_kib": 33072
+    },
+    "lifecycle_suppressed": true,
+    "task": {
+      "argv": [
+        "task",
+        "smoke"
+      ],
+      "exit": 0,
+      "ms": 300.7,
+      "max_rss_kib": 48280
+    },
+    "server": {
+      "argv": [
+        "bun",
+        "packages/cli/index.mjs"
+      ],
+      "exit": 0,
+      "ms": 31.09,
+      "max_rss_kib": 33072
+    },
+    "typescript": {
+      "argv": [
+        "bun",
+        "packages/cli/types.ts"
+      ],
+      "exit": 0,
+      "ms": 5.51,
+      "max_rss_kib": 33072
+    },
+    "mapped_error": {
+      "argv": [
+        "bun",
+        "--enable-source-maps",
+        "packages/cli/error.ts"
+      ],
+      "exit": 1,
+      "ms": 5.65,
+      "max_rss_kib": 33072,
+      "mapped_line": true
+    }
+  },
+  "rollback": {
+    "restore": {
+      "argv": [
+        "pnpm",
+        "install",
+        "--ignore-scripts",
+        "--frozen-lockfile"
+      ],
+      "exit": 0,
+      "ms": 1020.22,
+      "max_rss_kib": 206060
+    },
+    "check": {
+      "argv": [
+        "pnpm",
+        "check"
+      ],
+      "exit": 0,
+      "ms": 6100.98,
+      "max_rss_kib": 168268
+    }
+  }
+}
