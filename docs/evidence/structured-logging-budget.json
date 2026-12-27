@@ -46,8 +46,8 @@
   ],
   "mode": "blocking",
   "revisions": {
-    "baseline": "2bb473f42f0048e52faa83a28ab3d7ffc010250d",
-    "current": "2bb473f42f0048e52faa83a28ab3d7ffc010250d"
+    "baseline": "3f7b3c42bd829aebc96b8f94eee84464954a644e",
+    "current": "3f7b3c42bd829aebc96b8f94eee84464954a644e"
   },
   "schema": "egohygiene.relay.artifact-budget-report/v1",
   "sources": {

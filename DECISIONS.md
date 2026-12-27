@@ -49,6 +49,8 @@ Do not rewrite historical context to fit current understanding. Amend a record f
 - ADR-0010: Reconcile continuity through block-scoped ownership and reviewed migration
 - ADR-0011: Adopt layered ignore compositions through explicit local ownership evidence
 - ADR-0012: Compose portable organization declarations into read-only native source plans (proposed)
+- ADR-0013: Offer Lefthook as a local adapter for canonical checks (proposed)
+- ADR-0014: Keep application bindings native and opt in to scoped checks (proposed)
 
 ## ADR-0001: Model repository classes as manifests
 

@@ -115,14 +115,14 @@ The [Relay report](evidence/structured-logging-budget.json) compares the same
 static page built twice. The enabled sink added 1,437 raw bytes, from 189,606 to
 191,043, below the fixture's 4,096-byte increase limit. Neither build included
 LogLayer or Pino. Relay measured filesystem bytes. A separate local microbenchmark
-observed median costs of 0.037 µs for silence, 0.569 µs for the allowlist with an
-empty sink and 5.582 µs for LogLayer/Pino writing to a local file. The trial timed
+observed median costs of 0.034 µs for silence, 0.251 µs for the allowlist with an
+empty sink and 6.207 µs for LogLayer/Pino writing to a local file. The trial timed
 30 batches of 100 error events after one warmup, excluding logger creation. These
 observations depend on machine and sink and carry no latency guarantee.
 
-The report binds both variants to Holon source `2bb473f42f0048e52faa83a28ab3d7ffc010250d`
+The report binds both variants to Holon source `3f7b3c42bd829aebc96b8f94eee84464954a644e`
 and uses Relay `b4a88db20bc26f9ddefbee174baa8162cbe94ff2`. To compare inputs after
 history changes, use `git rev-parse HEAD:blueprints/structured-logging` and
 `git rev-parse HEAD:tests/fixtures/structured-logging`. Their measured tree IDs
-were `dde456c9cf695ed3f5c76fe6831c7aee778c0b7c` and
+were `929b7fade6b613f79e1abe14b839599e088185dd` and
 `347509bd8243b48bf8c9d4388d0222eb302cf2d3` respectively.
