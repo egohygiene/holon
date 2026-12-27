@@ -1,0 +1,29 @@
+{
+  "operations": [
+    {
+      "action": "update",
+      "backup_path": "files/.holon/resolved-manifest.v1.json",
+      "expected_after_sha256": "88cb4e9ebe257c192c25a48acfdc0d09f37e32d1030ffe9da6ce5fdda0609bcd",
+      "path": ".holon/resolved-manifest.v1.json",
+      "previous_sha256": "9c42e940dac7584a4ab1663eafc45004d640acce4d39968135dec1c0956be994"
+    },
+    {
+      "action": "update",
+      "backup_path": "files/ORIENTATION.md",
+      "expected_after_sha256": "1f4bb1effd0b2e9e606d057a96ae7149cace508f7960e539909041b28c3502b6",
+      "path": "ORIENTATION.md",
+      "previous_sha256": "4bed21776a8c78003fcef8039a741a13a8e5a143ec478116bacc14235a873f52"
+    },
+    {
+      "action": "update",
+      "backup_path": "files/repository-card.v1.json",
+      "expected_after_sha256": "6ad353dc3686549d602a464b9b6bef8417c034009fc29459ff18ac0c0ffdb7eb",
+      "path": "repository-card.v1.json",
+      "previous_sha256": "b069a232fd845886f06868580c811cca6136cd6013333dd2431a4abe2cefc839"
+    }
+  ],
+  "plan_id": "c3d82f261a747d5914dc33f4d6e8590eb874174a46c0c9a8677d40590b0f4e7c",
+  "prior_state_present": true,
+  "repository": "egohygiene/holon",
+  "schema_version": "holon.materialization-rollback/v1"
+}

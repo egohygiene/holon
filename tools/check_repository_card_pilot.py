@@ -25,6 +25,7 @@ import time
 
 ROOT = Path(__file__).resolve().parents[1]
 BASELINE = "569262f64373e73a4caca766a244e0922d95fc0c"
+PILOT_INPUT = ROOT / "tests/fixtures/repository-card/frozen-2026-12-06.json"
 METHOD = ROOT / "docs/evidence/2026-12-06-repository-card-pilot-method.md"
 BEFORE_INPUTS = (
     "README.md", "ARCHITECTURE.md", "requirements-test.txt",
@@ -383,7 +384,7 @@ def run_pilot(source_path: Path, now: str) -> dict:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--source", type=Path, default=ROOT / "examples/holon-repository-card.v1.json")
+    parser.add_argument("--source", type=Path, default=PILOT_INPUT)
     parser.add_argument("--now", required=True, help="Explicit RFC3339 evidence-evaluation clock")
     parser.add_argument("--output", type=Path, required=True)
     arguments = parser.parse_args()

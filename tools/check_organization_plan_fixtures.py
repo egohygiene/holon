@@ -235,8 +235,8 @@ def qualify(hygiene_source: Path, *, as_of: str, include_orientation_golden=True
         require(renamed == plans[base], "runtime root names changed portable plan identity")
     golden = None
     if include_orientation_golden:
-        from check_repository_card_pilot import run_pilot
-        receipt = run_pilot(ROOT / "examples/holon-repository-card.v1.json", as_of)
+        from check_repository_card_pilot import PILOT_INPUT, run_pilot
+        receipt = run_pilot(PILOT_INPUT, as_of)
         golden = {"scope": "existing orientation-only adapter on actual frozen public Holon exports; not organization/full-foundation adoption",
                   "baseline_revision": receipt["baseline_revision"], "method_sha256": receipt["method_sha256"],
                   "lifecycle": receipt["lifecycle"], "maintenance": receipt["maintenance"],
