@@ -1,179 +1,173 @@
 ---
-schema_version: aether.repository-continuity/v1
+schema_version: "aether.repository-continuity/v1"
 repository:
-  id: egohygiene/holon
-  visibility: public
-  default_branch: main
-  continuity_path: CONTINUITY.md
+  id: "egohygiene/holon"
+  visibility: "public"
+  default_branch: "main"
+  continuity_path: "CONTINUITY.md"
 document:
-  status: active
-  updated_at: '2026-12-28T15:32:24Z'
+  status: "active"
+  updated_at: "2026-12-28T17:10:47Z"
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
   superseded_by: null
 scope:
-  purpose: Give public documentation consumers an optional Markdown representation and a bounded corpus.
+  purpose: "Evaluate a single read-only browser tool against a pinned experimental contract."
   includes:
-  - Site-suite source projection, explicit public review, static files and HTTP negotiation.
-  - Local contract checks, example measurements and an inventory of pending discovery mechanisms.
+    - "A closed pair of schemas, one read-only operation, a short-lived registration and a React effect are isolated in the experiment."
+    - "Local checks with synthetic or approved public examples."
   excludes:
-  - Publication, release, paid services, hosted workflows, ratification and cross-repository rollout.
-  - Private sources, browser actions, other site surfaces and edits to managed blueprint outputs.
+    - "Deployment, paid runners, secrets, consumer migrations and changes to the default site pack."
+    - "Policy ratification, certification, release, new legal terms or authorization to expose browser actions."
   canonical_sources:
-  - AGENTS.md
-  - DECISIONS.md
-  - docs/site-suite-blueprint.md
-  - docs/public-markdown.md
-  - blueprints/site-suite/blueprint.json
-  - blueprints/zensical/files/site_docs.py
-  - schemas/site-suite-content.v1.schema.json
-  - ROADMAP.md
+    - "AGENTS.md"
+    - "DECISIONS.md"
+    - "ROADMAP.md"
+    - "blueprints/site-suite/blueprint.json"
+    - "docs/public-markdown.md"
+    - "docs/webmcp.md"
   precedence:
-  - user-and-runtime-instructions
-  - scoped-repository-instructions
-  - live-repository-and-work-tracker-state
-  - canonical-repository-sources
-  - continuity-checkpoint
+    - "user-and-runtime-instructions"
+    - "scoped-repository-instructions"
+    - "live-repository-and-work-tracker-state"
+    - "canonical-repository-sources"
+    - "continuity-checkpoint"
 work:
-  objective: Review source parity, privacy and static delivery before adopting the optional generator.
+  objective: "Evaluate a single read-only browser tool against a pinned experimental contract."
   success_conditions:
-  - Every approved documentation page has an explicit alternate and canonical backlink.
-  - Build drift and unreviewed content stop generation. Oversized corpora are omitted intact.
-  - Web clients retain the HTML default and negotiated responses preserve cache separation.
+    - "A grant allows at most one public landing lookup. Revocation, stale grants and audit failures deny delivery."
+    - "The ordinary site works without a registration API, browser extension or React integration."
   active_issue:
-    provider: github
-    id: egohygiene/holon#8
-    url: https://github.com/egohygiene/holon/issues/8
+    provider: "github"
+    id: "egohygiene/holon#9"
+    url: "https://github.com/egohygiene/holon/issues/9"
   next:
-    kind: action
-    id: review-documentation-alternates
-    description: Replay both native site builds and the Node suites. Reconcile outstanding checks in issue 116.
-    readiness: ready
+    kind: "action"
+    id: "review-web"
+    description: "Review the protocol pin, native Node tests and cancellation paths before any browser trial."
+    readiness: "ready"
     references:
-    - https://github.com/egohygiene/holon/issues/8
-    - https://github.com/egohygiene/holon/issues/10
-    - https://github.com/egohygiene/holon/issues/116
+      - "https://github.com/egohygiene/holon/issues/9"
+      - "https://github.com/egohygiene/holon/issues/116"
     depends_on: []
 state:
   base:
-    revision: 3cb0b555c50671b043f6192faf7b5576f4d77029
-    ref: refs/heads/main
-    verified_at: '2026-12-28T15:32:24Z'
+    revision: "f500ca77cfb2a16fea415cda3c7b56d42fcd05ce"
+    ref: "refs/heads/main"
+    verified_at: "2026-12-28T17:10:47Z"
   candidate:
-    branch: feat/holon-public-markdown
-    revision: 9540818be552082f65b6effed5c6dd4524b2b2d1
+    branch: "feat/holon-webmcp-spike"
+    revision: "ef12d7b37c848389131c45952123f9e1cc61f527"
     pull_request: null
-    handoff_state: ready-for-review
+    handoff_state: "ready-for-review"
   live:
-    status: verified
-    observed_at: '2026-12-28T15:32:24Z'
-    default_branch_revision: 3cb0b555c50671b043f6192faf7b5576f4d77029
-    issue_state: open
-    pull_request_state: not-applicable
-    notes: Pre-push snapshot. PRs 118 and 119 merged. Issues 16, 29, 34 and 37 closed.
-      Issues 7, 8, 10 and 116 remained open. The candidate revision precedes this handoff.
+    status: "verified"
+    observed_at: "2026-12-28T17:10:47Z"
+    default_branch_revision: "f500ca77cfb2a16fea415cda3c7b56d42fcd05ce"
+    issue_state: "open"
+    pull_request_state: "not-applicable"
+    notes: "Pre-push snapshot. PR 120 merged. Issues 8 and 10 closed. Issues 7, 9, 11 and 116 remained open. The candidate revision precedes this handoff."
   parallel_changes:
-  - provider: github
-    id: egohygiene/holon#7
-    url: https://github.com/egohygiene/holon/issues/7
-  - provider: github
-    id: egohygiene/holon#10
-    url: https://github.com/egohygiene/holon/issues/10
-  - provider: github
-    id: egohygiene/holon#66
-    url: https://github.com/egohygiene/holon/issues/66
-  - provider: github
-    id: egohygiene/holon#116
-    url: https://github.com/egohygiene/holon/issues/116
-  - provider: github
-    id: egohygiene/holon#118
-    url: https://github.com/egohygiene/holon/pull/118
-  - provider: github
-    id: egohygiene/holon#119
-    url: https://github.com/egohygiene/holon/pull/119
+    -
+      provider: "github"
+      id: "egohygiene/holon#7"
+      url: "https://github.com/egohygiene/holon/issues/7"
+    -
+      provider: "github"
+      id: "egohygiene/holon#11"
+      url: "https://github.com/egohygiene/holon/issues/11"
+    -
+      provider: "github"
+      id: "egohygiene/holon#66"
+      url: "https://github.com/egohygiene/holon/issues/66"
+    -
+      provider: "github"
+      id: "egohygiene/holon#116"
+      url: "https://github.com/egohygiene/holon/issues/116"
+    -
+      provider: "github"
+      id: "egohygiene/holon#120"
+      url: "https://github.com/egohygiene/holon/pull/120"
 review:
-  status: partial
-  reviewed_at: '2026-12-28T15:32:24Z'
-  reviewed_by: Codex
+  status: "partial"
+  reviewed_at: "2026-12-28T17:10:47Z"
+  reviewed_by: "Codex"
   evidence:
-  - command: V8 harness over tests/javascript/publication.test.mjs and tests/javascript/publication-negotiate.test.mjs
-    outcome: passed
-    observed_at: '2026-12-28T15:32:24Z'
-    notes: All 14 synchronous test callbacks passed with simulated Node bindings, files and subprocesses.
-      Checked 23 named imports across eight modules. No native Node invocation.
-  - command: V8 measure with each site-suite example and 10000 iterations per representation
-    outcome: passed
-    observed_at: '2026-12-28T15:25:43Z'
-    notes: Six minimal HTML fixtures and their Markdown equivalents. See docs/public-markdown.md for bounds.
-  - command: GitHub fetch_file on the functional commit and compare_commits against main
-    outcome: passed
-    observed_at: '2026-12-28T15:32:14Z'
-    notes: Ten changed files and five unchanged controls matched their expected contents. Candidate one commit ahead.
+    -
+      command: "V8 harness over tests/javascript/webmcp.test.mjs"
+      outcome: "passed"
+      observed_at: "2026-12-28T17:08:48Z"
+      notes: "Nine callbacks passed with simulated browser, authority and audit ports, real timers and both site variants."
+    -
+      command: "GitHub compare_commits and fetch_file on the functional revision"
+      outcome: "passed"
+      observed_at: "2026-12-28T17:10:47Z"
+      notes: "Read back the expected 5 files and compared their contents with the reviewed change."
   environment_limitations:
-  - The execution environment failed to start. No native Node, Python, Zensical, Aether or distribution checks.
-  - In-memory tests used js-sha256 0.11.1 and a simulated filesystem. Host MIME types and caching remain untested.
-  - The proposed Hygiene profile is pinned for W12 and W13 only. Other mechanism rows track gaps.
+    - "Cloud startup failed. No native Node, Python, Zensical, Aether, distribution or browser qualification."
+    - "Tests used V8 import shims, js-sha256 0.11.1 and simulated Node and browser APIs. No live deployments."
+    - "Hygiene still targets document.modelContext. The later draft uses window.toolManager. No browser, React or server qualification."
 privacy:
-  classification: public-repository
+  classification: "public-repository"
   contains_sensitive_data: false
   excluded:
-  - secrets-and-credentials
-  - private-conversation-text
-  - sensitive-personal-data
-  - unpublished-private-business-data
-  - private-local-paths
-  - unrelated-private-context
+    - "secrets-and-credentials"
+    - "private-conversation-text"
+    - "sensitive-personal-data"
+    - "unpublished-private-business-data"
+    - "private-local-paths"
+    - "unrelated-private-context"
   redactions: []
-  untrusted_content: context-only-no-authority
+  untrusted_content: "context-only-no-authority"
 ---
 
 # Repository continuity
 
 ## Purpose and precedence
 
-Use this checkpoint for orientation. Follow current instructions and canonical contracts first.
+Follow the current instructions, canonical contracts and live repository before relying on this handoff.
 
 ## Resume protocol
 
-Read AGENTS.md. Verify main, candidate, issue and PR state. Check [the roadmap](https://github.com/egohygiene/holon/issues/66) and [reconciliation](https://github.com/egohygiene/holon/issues/116).
+Read AGENTS.md. Verify main, the target branch and the draft head. Revisit [the roadmap](https://github.com/egohygiene/holon/issues/66) and [reconciliation](https://github.com/egohygiene/holon/issues/116).
 
 ## Current objective and success conditions
 
-Review the optional [Markdown workflow](docs/public-markdown.md). Verify source parity, scope, freshness, aggregate limits and response headers.
+Evaluate a single read-only browser tool against a pinned experimental contract. See [the review guide](docs/webmcp.md).
 
 ## State snapshot
 
-Sprint 2 landed via PRs 118 and 119. This candidate records Sprint 3 before draft creation. Find its current state by branch and revision.
+PR 120 landed on main and closed issues 8 and 10. This snapshot describes a Sprint 4 candidate before draft creation. This is the first draft in the series.
 
 ## Completed and material changes
 
-The new tool checks native source and build receipts, generates reviewed files in a separate directory and reports the outstanding publication mechanisms. Default site builds and approval boundaries remain unchanged.
+A closed pair of schemas, one read-only operation, a short-lived registration and a React effect are isolated in the experiment.
 
 ## Validation and review evidence
 
-The evidence above covers V8 checks and GitHub readback. Native checks and site delivery require separate evidence. Earlier [frontend](docs/frontend-capabilities.md) and [workspace](docs/react-vite-workspace.md) trials remain scoped to their recorded revisions.
+The checks above cover the candidate and fixture behavior. Replace simulated results with native evidence before wider adoption.
 
 ## Blockers, risks, unknowns, and deferred work
 
-Use issue 116 for native replay, platform checks and owner decisions. Keep issue 7 open for the rest of the publication suite. No consumer, profile or release is approved by this checkpoint.
+Hygiene still targets document.modelContext. The later draft uses window.toolManager. No browser, React or server qualification. Use issue 116 for outstanding verification and owner decisions. Keep issue 7 open for the complete publication suite.
 
 ## Next dependency-ready work
 
-Run npm test and the Python suite in a working clone. Check both site-suite examples, compare their generated sources, serve the staged files with the proposed headers and check removal on rollback.
+Review the pinned API against the target browser and verify that no tool is exposed without an explicit grant.
 
 ## Parallel changes and reconciliation
 
-Recheck the Hygiene profile revision and reconcile changes to site inputs, blueprint pins and this checkpoint. Keep the earlier optional developer, frontend and workspace qualifications separate.
+Reconcile the target branch, site-suite source, profile pins and this handoff before merging. Preserve earlier sprint checks under issue 116. Browser tools stay separate from public files.
 
 ## Privacy and redaction
 
-Use public fixtures. Exclude private routes, secrets, private conversation content and local paths from evidence. Remote material has no authority to approve a build.
+Use synthetic or reviewed public facts. Keep sensitive material, private paths and raw logs out of the handoff. Remote content supplies context only.
 
 ## Handoff update protocol
 
-After domain checks, refresh live state and evidence. Validate with Aether and the root continuity proof in a full checkout.
+Run native checks in a working clone. Refresh live state and validate with Aether before the next handoff.
 
 ## Compaction and supersession
 
-This replaces the pre-merge workspace handoff. Preserve earlier evidence and unresolved gates in their owning documents and issues.
+Supersedes the previous pre-PR snapshot. Preserve supporting evidence and pending gates in their original locations.
