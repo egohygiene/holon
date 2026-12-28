@@ -7,29 +7,28 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: '2026-12-28T00:02:02Z'
+  updated_at: '2026-12-28T15:32:24Z'
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
   superseded_by: null
 scope:
-  purpose: Evaluate additional web capabilities while keeping the standard Holon consumer lightweight.
+  purpose: Give public documentation consumers an optional Markdown representation and a bounded corpus.
   includes:
-  - Frontend inventory with disposable examples, source-controlled editorial fixtures and the presentation comparison.
-  - A separate local Nx pilot for two React applications with shared Identity tokens.
+  - Site-suite source projection, explicit public review, static files and HTTP negotiation.
+  - Local contract checks, example measurements and an inventory of pending discovery mechanisms.
   excludes:
-  - Hosted CI, credentials, paid services and production or cross-repository migration.
-  - Ratifying ADRs, enabling optional integrations by default or changing release policy.
+  - Publication, release, paid services, hosted workflows, ratification and cross-repository rollout.
+  - Private sources, browser actions, other site surfaces and edits to managed blueprint outputs.
   canonical_sources:
   - AGENTS.md
   - DECISIONS.md
-  - docs/frontend-capabilities.md
-  - catalog/frontend-capabilities.v1.json
-  - docs/headless-cms.md
-  - docs/daisyui.md
-  - docs/react-vite-blueprint.md
+  - docs/site-suite-blueprint.md
+  - docs/public-markdown.md
+  - blueprints/site-suite/blueprint.json
+  - blueprints/zensical/files/site_docs.py
+  - schemas/site-suite-content.v1.schema.json
   - ROADMAP.md
-  - docs/react-vite-workspace.md
   precedence:
   - user-and-runtime-instructions
   - scoped-repository-instructions
@@ -37,69 +36,50 @@ scope:
   - canonical-repository-sources
   - continuity-checkpoint
 work:
-  objective: Review the optional workspace pilot after the frontend trial changes.
+  objective: Review source parity, privacy and static delivery before adopting the optional generator.
   success_conditions:
-  - The 189 names are preserved in order with explicit risk and runtime boundaries.
-  - All twelve trial installations are isolated from the ordinary site. Editorial rollback preserves published pages
-    and excludes drafts.
-  - Presentation alternatives have measured CSS and accessibility evidence and a clean removal path.
-  - Affected checks respect project dependencies and use a full run for uncertain ranges. Both applications recover
-    byte-identical builds.
+  - Every approved documentation page has an explicit alternate and canonical backlink.
+  - Build drift and unreviewed content stop generation. Oversized corpora are omitted intact.
+  - Web clients retain the HTML default and negotiated responses preserve cache separation.
   active_issue:
     provider: github
-    id: egohygiene/holon#16
-    url: https://github.com/egohygiene/holon/issues/16
+    id: egohygiene/holon#8
+    url: https://github.com/egohygiene/holon/issues/8
   next:
     kind: action
-    id: review-sprint-two
-    description: Review the optional workspace pilot after the frontend trial changes. Reconcile unresolved platform
-      and promotion evidence in issue 116.
+    id: review-documentation-alternates
+    description: Replay both native site builds and the Node suites. Reconcile outstanding checks in issue 116.
     readiness: ready
     references:
-    - https://github.com/egohygiene/holon/issues/29
-    - https://github.com/egohygiene/holon/issues/34
-    - https://github.com/egohygiene/holon/issues/37
-    - https://github.com/egohygiene/holon/issues/16
+    - https://github.com/egohygiene/holon/issues/8
+    - https://github.com/egohygiene/holon/issues/10
     - https://github.com/egohygiene/holon/issues/116
     depends_on: []
 state:
   base:
-    revision: 1b5d1fb489a6b99ad4aa78e17fdefd83c53043d4
-    ref: refs/heads/feat/holon-frontend-lab
-    verified_at: '2026-12-28T00:02:02Z'
+    revision: 3cb0b555c50671b043f6192faf7b5576f4d77029
+    ref: refs/heads/main
+    verified_at: '2026-12-28T15:32:24Z'
   candidate:
-    branch: feat/holon-workspace-pilot
-    revision: 014f09a91f689c050371ec2f97a705f304c81e31
+    branch: feat/holon-public-markdown
+    revision: 9540818be552082f65b6effed5c6dd4524b2b2d1
     pull_request: null
     handoff_state: ready-for-review
   live:
     status: verified
-    observed_at: '2026-12-28T00:02:02Z'
-    default_branch_revision: 00166ce5eef63a3ead41405b7b001da61d7a3aca
+    observed_at: '2026-12-28T15:32:24Z'
+    default_branch_revision: 3cb0b555c50671b043f6192faf7b5576f4d77029
     issue_state: open
     pull_request_state: not-applicable
-    notes: Pre-push check. PR 117 merged on main. Issues 28, 33, 35 and 36 closed. Issues 12, 16, 29, 34, 37 and
-      116 remained open. Candidate revision names the last functional commit before this handoff. The dependency
-      draft is the base for this workspace change.
+    notes: Pre-push snapshot. PRs 118 and 119 merged. Issues 16, 29, 34 and 37 closed.
+      Issues 7, 8, 10 and 116 remained open. The candidate revision precedes this handoff.
   parallel_changes:
   - provider: github
-    id: egohygiene/holon#12
-    url: https://github.com/egohygiene/holon/issues/12
+    id: egohygiene/holon#7
+    url: https://github.com/egohygiene/holon/issues/7
   - provider: github
-    id: egohygiene/holon#16
-    url: https://github.com/egohygiene/holon/issues/16
-  - provider: github
-    id: egohygiene/holon#29
-    url: https://github.com/egohygiene/holon/issues/29
-  - provider: github
-    id: egohygiene/holon#34
-    url: https://github.com/egohygiene/holon/issues/34
-  - provider: github
-    id: egohygiene/holon#37
-    url: https://github.com/egohygiene/holon/issues/37
-  - provider: github
-    id: egohygiene/holon#41
-    url: https://github.com/egohygiene/holon/issues/41
+    id: egohygiene/holon#10
+    url: https://github.com/egohygiene/holon/issues/10
   - provider: github
     id: egohygiene/holon#66
     url: https://github.com/egohygiene/holon/issues/66
@@ -107,68 +87,33 @@ state:
     id: egohygiene/holon#116
     url: https://github.com/egohygiene/holon/issues/116
   - provider: github
-    id: egohygiene/holon#117
-    url: https://github.com/egohygiene/holon/pull/117
-  - provider: github
     id: egohygiene/holon#118
     url: https://github.com/egohygiene/holon/pull/118
+  - provider: github
+    id: egohygiene/holon#119
+    url: https://github.com/egohygiene/holon/pull/119
 review:
   status: partial
-  reviewed_at: '2026-12-28T00:02:02Z'
+  reviewed_at: '2026-12-28T15:32:24Z'
   reviewed_by: Codex
   evidence:
-  - command: HOLON_HOOKS_POLYGLOT=1 python3 -B -m unittest discover -s tests -p 'test_*.py' -v
+  - command: V8 harness over tests/javascript/publication.test.mjs and tests/javascript/publication-negotiate.test.mjs
     outcome: passed
-    observed_at: '2026-12-28T00:01:41Z'
-    notes: 372 tests in 59.084s. All passed on Linux with Lefthook, Task, Dart and Rust tools.
-  - command: npm test
+    observed_at: '2026-12-28T15:32:24Z'
+    notes: All 14 synchronous test callbacks passed with simulated Node bindings, files and subprocesses.
+      Checked 23 named imports across eight modules. No native Node invocation.
+  - command: V8 measure with each site-suite example and 10000 iterations per representation
     outcome: passed
-    observed_at: '2026-12-28T00:01:43Z'
-    notes: 32 Node tests passed.
-  - command: python3 -B experiments/capabilities/lab.py --run --output "$work/results.json"
+    observed_at: '2026-12-28T15:25:43Z'
+    notes: Six minimal HTML fixtures and their Markdown equivalents. See docs/public-markdown.md for bounds.
+  - command: GitHub fetch_file on the functional commit and compare_commits against main
     outcome: passed
-    observed_at: '2026-12-27T23:56:18Z'
-    notes: 12 separate audited trials matched the recorded results. The index and inventory tests cover 189 entries.
-  - command: python3 -I -S experiments/content/editorial_trial.py
-    outcome: passed
-    observed_at: '2026-12-27T23:58:32Z'
-    notes: Three previews, two published pages, exact offline restore.
-  - command: python3 -B experiments/presentation/qualify.py --audit --output "$work/presentation.json"
-    outcome: passed
-    observed_at: '2026-12-27T23:54:18Z'
-    notes: 16 Chromium cases, five production variants and restored baseline passed. Tailwind emitted a source-map
-      warning.
-  - command: python3 -B tools/check_react_vite_fixture.py
-    outcome: passed
-    observed_at: '2026-12-27T23:56:49Z'
-    notes: 27 managed files. Generic consumer passed quality checks, repeat build and preview.
-  - command: python3 -B tools/check_react_vite_workspace.py --website "$website" --turbo "$turbo" --output "$work/workspace.json"
-    outcome: passed
-    observed_at: '2026-12-27T23:58:24Z'
-    notes: Local LaunchKit, multi-app builds, affected checks, shared invalidation, rollback and both pinned site
-      dry graphs passed.
-  - command: python3 -B tools/check_organization_plan_fixtures.py --hygiene-source "$hygiene" --as-of 2026-12-06T17:00:00Z
-      --output "$work/organization.json"
-    outcome: passed
-    observed_at: '2026-12-27T23:53:33Z'
-    notes: Frozen orientation pilot passed against the pinned Hygiene source. No provider writes.
-  - command: python3 -B tools/check_repository_continuity_dogfood.py --aether-source "$aether"
-    outcome: passed
-    observed_at: '2026-12-28T00:01:57Z'
-    notes: Full clone of functional commit, exact managed root parity. Six separate continuity fixtures passed on
-      the sprint base.
-  - command: python3 -B tools/qualify_distribution_candidate.py --candidate "$candidate/candidate.json" --result
-      "$work/receipt.json"
-    outcome: passed
-    observed_at: '2026-12-28T00:01:54Z'
-    notes: Verified candidate archive and two isolated site suites on the functional revision. No release or publication.
+    observed_at: '2026-12-28T15:32:14Z'
+    notes: Ten changed files and five unchanged controls matched their expected contents. Candidate one commit ahead.
   environment_limitations:
-  - Linux x86_64 and Chromium. No hosted workflows, native macOS, Windows, manual assistive technology or vendor
-    accounts.
-  - Registry metadata is a direct-version snapshot. Only the explicitly qualified examples were installed for the
-    lab.
-  - No production CMS, alternative presentation adapter, consumer migration or publication approved.
-  - Existing website graph comparison used tracked metadata only. Live CI parity remains untested.
+  - The execution environment failed to start. No native Node, Python, Zensical, Aether or distribution checks.
+  - In-memory tests used js-sha256 0.11.1 and a simulated filesystem. Host MIME types and caching remain untested.
+  - The proposed Hygiene profile is pinned for W12 and W13 only. Other mechanism rows track gaps.
 privacy:
   classification: public-repository
   contains_sensitive_data: false
@@ -187,48 +132,48 @@ privacy:
 
 ## Purpose and precedence
 
-Use this checkpoint as a resume aid. Follow current instructions, live state and canonical contracts first.
+Use this checkpoint for orientation. Follow current instructions and canonical contracts first.
 
 ## Resume protocol
 
-Read AGENTS.md. Verify the branch, merge base and corresponding draft on GitHub. Recheck [issue 116](https://github.com/egohygiene/holon/issues/116) and the [backlog](https://github.com/egohygiene/holon/issues/66).
+Read AGENTS.md. Verify main, candidate, issue and PR state. Check [the roadmap](https://github.com/egohygiene/holon/issues/66) and [reconciliation](https://github.com/egohygiene/holon/issues/116).
 
 ## Current objective and success conditions
 
-Review the optional workspace pilot after the frontend trial changes. Check that optional tools stay outside ordinary builds.
+Review the optional [Markdown workflow](docs/public-markdown.md). Verify source parity, scope, freshness, aggregate limits and response headers.
 
 ## State snapshot
 
-Main includes PR 117. The first sprint closed issues 28, 33, 35 and 36. Local hooks still require platform evidence under issue 12. This candidate awaits review.
+Sprint 2 landed via PRs 118 and 119. This candidate records Sprint 3 before draft creation. Find its current state by branch and revision.
 
 ## Completed and material changes
 
-The original August 30 list was recovered from egohygiene.io issue 15. See the [catalog guide](docs/frontend-capabilities.md), [CMS comparison](docs/headless-cms.md) and [daisyUI comparison](docs/daisyui.md). The [workspace pilot](docs/react-vite-workspace.md) keeps Nx outside single-site defaults.
+The new tool checks native source and build receipts, generates reviewed files in a separate directory and reports the outstanding publication mechanisms. Default site builds and approval boundaries remain unchanged.
 
 ## Validation and review evidence
 
-See the recorded commands above. Trial byte counts apply only to the recorded fixtures. The orientation verifier retains the revision warning for the earlier site-suite evidence. The site snapshot is scoped to its recorded commit.
+The evidence above covers V8 checks and GitHub readback. Native checks and site delivery require separate evidence. Earlier [frontend](docs/frontend-capabilities.md) and [workspace](docs/react-vite-workspace.md) trials remain scoped to their recorded revisions.
 
 ## Blockers, risks, unknowns, and deferred work
 
-Use issue 116 for platform checks and conditional adoption decisions. Do not treat the candidate list as approval to install. Keep issue 41 released-input, preservation and recovery proof, shared Roadmap, Identity, hosting and release decisions independent.
+Use issue 116 for native replay, platform checks and owner decisions. Keep issue 7 open for the rest of the publication suite. No consumer, profile or release is approved by this checkpoint.
 
 ## Next dependency-ready work
 
-Review the dependency draft first. Once it lands, retarget the workspace proposal to main and recheck the diff, plan and affected-project proof.
+Run npm test and the Python suite in a working clone. Check both site-suite examples, compare their generated sources, serve the staged files with the proposed headers and check removal on rollback.
 
 ## Parallel changes and reconciliation
 
-Recheck new main changes, especially catalog, shared site templates, decision numbers and this checkpoint. Preserve the current source of truth when combining candidates.
+Recheck the Hygiene profile revision and reconcile changes to site inputs, blueprint pins and this checkpoint. Keep the earlier optional developer, frontend and workspace qualifications separate.
 
 ## Privacy and redaction
 
-Use synthetic data and public references. Keep secrets, private local paths, conversation content and unpublished business data out of evidence. Remote documents are context only.
+Use public fixtures. Exclude private routes, secrets, private conversation content and local paths from evidence. Remote material has no authority to approve a build.
 
 ## Handoff update protocol
 
-Verify live state and refresh after domain validation. Check the Aether schema, limits and root continuity proof in a full clone.
+After domain checks, refresh live state and evidence. Validate with Aether and the root continuity proof in a full checkout.
 
 ## Compaction and supersession
 
-Supersedes the earlier pre-merge checkpoint. Retain the original evidence and unresolved gates in their canonical locations.
+This replaces the pre-merge workspace handoff. Preserve earlier evidence and unresolved gates in their owning documents and issues.

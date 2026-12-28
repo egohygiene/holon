@@ -203,8 +203,10 @@ routes from a live local server. Reviewed tree digests live in
 | Reconciliation | Pace | Leaves fleet application and reconciliation outside materialization |
 | Visibility evidence | Observatory | Leaves collection, normalization, and visibility outside the renderer |
 
-Agent-Ready Web issues #7 through #10 remain contract-pending. This blueprint
-does not speculate about those outputs.
+The Agent-Ready Web composition slot remains contract-pending. After a
+successful site build, try the [optional Markdown publication tool](public-markdown.md)
+for issues #7, #8 and #10. It checks the build receipt and stages separate files
+for review. The standard artifact and WebMCP scope (#9) stay independent.
 
 Identity issues #56 and #57 are downstream architecture decision and
 dogfooding work. Antidote adopts the proven profiles only after that boundary
