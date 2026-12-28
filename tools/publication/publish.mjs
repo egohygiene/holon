@@ -1,3 +1,4 @@
+import { tdmFile } from "./authority.mjs";
 import { discovery } from "./discovery.mjs";
 import { coverage } from "./coverage.mjs";
 import { checkText, requireValue, sha256 } from "./source.mjs";
@@ -99,6 +100,17 @@ function prepare(site, policy) {
   if (extra.digest) {
     evidence.discoverySha256 = extra.digest;
     evidence.discovery = extra.outcomes;
+    const { controls } = extra;
+    if (controls.indexNow) evidence.indexNow = controls.indexNow;
+    if (controls.redirects) evidence.redirects = controls.redirects;
+    if (controls.tdm) {
+      evidence.tdm = controls.tdm;
+      if (controls.tdm.delivery === "headers") {
+        for (const row of evidence.routes) {
+          if (row.kind === "markdown") row.tdm = controls.tdm.headers;
+        }
+      }
+    }
     const { origin } = address(site.base);
     const feedLinks = extra.files.filter(({ id }) => ["W07", "W08", "W09"].includes(id))
       .map(({ path, type }) => "<" + origin + path + '>; rel="alternate"; type="' + type + '"');
@@ -153,6 +165,20 @@ export function publish(site, policy) {
   const reason = !sections.length ? "no-eligible-pages" : !originRoot ? "no-origin-authority" :
     bytes(corpus) > maxBytes ? "over-budget" : null;
   if (!reason) emit("/llms-full.txt", corpus);
+  if (review.tdm) {
+    const paths = review.routes.filter((row) => row.kind === "markdown")
+      .flatMap((row) => [mount + row.path, mount + row.path + "index.md"]);
+    if (!reason) paths.push("/llms-full.txt");
+    if (review.tdm.delivery === "well-known") {
+      emit("/.well-known/tdmrep.json", tdmFile(paths, review.tdm.headers), null, "application/json");
+    } else {
+      for (const path of paths) Object.assign(headers[path], review.tdm.headers);
+    }
+  }
+  if (headers["/.well-known/api-catalog"]) {
+    headers["/.well-known/api-catalog"]["Content-Type"] =
+      'application/linkset+json; profile="https://www.rfc-editor.org/info/rfc9727"';
+  }
   const aggregate = { mode: reason ? "absent" : "aggregate", reason, bytes: bytes(corpus), maxBytes };
   const alternatives = { eligible: sections.length, rendered: review.routes.length };
   const manifest = {
@@ -172,6 +198,11 @@ export function staticHeaders(manifest) {
       .join("\n") + "\n").join("\n");
 }
 
+export function staticRedirects(manifest) {
+  return (manifest.redirects ?? []).map(({ from, to, status }) =>
+    from + " " + to + " " + status + "\n").join("");
+}
+
 // Recompute from the same inputs, including the approval, on every verification.
 export function verify(site, policy, candidate, asOf = undefined) {
   const expected = publish(site, policy);
@@ -179,6 +210,15 @@ export function verify(site, policy, candidate, asOf = undefined) {
     const time = Date.parse(asOf);
     requireValue(time >= Date.parse(policy.generatedAt) &&
       time < Date.parse(policy.discovery.security.expires), "Security contact expired or outside review window");
+  }
+  if (asOf !== undefined && policy.discovery) {
+    const { trust, entities, tdm, apiCatalog } = policy.discovery;
+    const reviews = [trust, entities, tdm, apiCatalog, ...(trust?.facts ?? []).map((f) => f.counterpart)];
+    const time = Date.parse(asOf);
+    for (const record of reviews.filter(Boolean)) {
+      requireValue(time >= Date.parse(policy.generatedAt) && time < Date.parse(record.expires),
+        "Publisher review expired or outside review window");
+    }
   }
   requireValue(JSON.stringify(candidate.manifest) === JSON.stringify(expected.manifest),
     "Manifest, coverage or header drift");

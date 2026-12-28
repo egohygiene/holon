@@ -1,27 +1,13 @@
+import { apiCatalog, reservation, trustText } from "./authority.mjs";
+import { entityMap } from "./entities.mjs";
+import { fields, metadata } from "./facts.mjs";
+import { indexNow } from "./indexnow.mjs";
 import { feeds } from "./feeds.mjs";
 import { humans } from "./humans.mjs";
 import { requireValue, sha256 } from "./source.mjs";
 
-const optional = ["sitemap", "crawl", "index", "updates", "humans", "security", "ads", "appAds"];
-
-function fields(value, required, allowed = []) {
-  const names = [...required, ...allowed];
-  requireValue(value && typeof value === "object" && !Array.isArray(value) &&
-    required.every((name) => Object.hasOwn(value, name)) &&
-    Object.keys(value).every((name) => names.includes(name)), "Unexpected discovery fields");
-}
-
-// Restrict v1 to prose already visible at the start of the reviewed source.
-// No alternative descriptions, publication dates inferred from Git, or page scraping.
-function metadata(pages, path) {
-  const page = pages.get(path);
-  requireValue(page?.kind === "markdown", "Expected an eligible public documentation path");
-  const [heading, summary] = page.markdown.slice(0, -1).split("\n\n", 2);
-  requireValue(/^# [^#\n]/.test(heading) && summary &&
-    !/[\p{Cc}<>\[\]\\*_\x60]/u.test(heading + summary) && !summary.startsWith("#"),
-    "Expected plain title and summary for discovery");
-  return { title: heading.slice(2), summary };
-}
+const optional = ["sitemap", "crawl", "index", "updates", "humans", "security", "ads", "appAds",
+  "trust", "entities", "tdm", "indexNow", "apiCatalog"];
 
 function sitemap(routes) {
   requireValue(routes.length && routes.length <= 50000 &&
@@ -150,8 +136,38 @@ export function discovery(site, policy, routes, { origin, mount }) {
       outcomes[id] = { status: "not_applicable", evidence: { reviewed: true } };
     }
   }
+  const context = { pages, selected, site, base: site.base, generatedAt: policy.generatedAt, origin };
+  const controls = {};
+  if (Object.hasOwn(options, "trust")) {
+    const text = trustText(options.trust, context);
+    add("W15", ".well-known/trust.txt", "text/plain", text, "origin");
+    controls.redirects = [{ from: "/trust.txt", to: "/.well-known/trust.txt", status: 301 }];
+  }
+  if (Object.hasOwn(options, "entities")) {
+    const result = entityMap(options.entities, context);
+    add("W16", "entitymap.json", "application/json", result.json, "origin");
+    add("W17", "entitymap.html", "text/html", result.html, "origin");
+    const robotsFile = files.find((file) => file.id === "W01");
+    if (robotsFile) robotsFile.body += "\nEntityMap: " + origin + "/entitymap.json\n";
+  }
+  if (Object.hasOwn(options, "tdm")) {
+    const { delivery } = options.tdm;
+    requireValue(delivery !== "well-known" || policy.originRoot, "Origin authority required for W18");
+    controls.tdm = { delivery, headers: reservation(options.tdm, context) };
+    outcomes.W18 = { status: "generated", evidence: { delivery } };
+  }
+  if (Object.hasOwn(options, "indexNow")) {
+    const { path, body, plan } = indexNow(options.indexNow, { base: site.base, routes });
+    add("W19", path.slice(1), "text/plain", body, "origin");
+    controls.indexNow = plan;
+    outcomes.W19.status = "dry-run";
+  }
+  if (Object.hasOwn(options, "apiCatalog")) {
+    add("W21", ".well-known/api-catalog", "application/linkset+json",
+      apiCatalog(options.apiCatalog, context), "origin");
+  }
   return {
-    files, outcomes,
+    files, outcomes, controls,
     digest: sha256(JSON.stringify({
       options,
       contents: files.map(({ path, type, body }) => [path, type, sha256(body)]),

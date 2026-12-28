@@ -1,6 +1,6 @@
 import { existsSync, realpathSync, lstatSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { basename, dirname, join, relative, resolve, sep } from "node:path";
-import { inspect, publish, staticHeaders, verify } from "./publish.mjs";
+import { inspect, publish, staticHeaders, staticRedirects, verify } from "./publish.mjs";
 import { requireValue, siteSuite } from "./source.mjs";
 import { measure } from "./measure.mjs";
 
@@ -54,14 +54,19 @@ function stage({ manifest, files }) {
     writeFileSync(target, body, { flag: "wx" });
   }
   writeFileSync(join(dest, "_headers"), staticHeaders(manifest), { flag: "wx" });
+  if (manifest.redirects) writeFileSync(join(dest, "_redirects"), staticRedirects(manifest), { flag: "wx" });
   writeFileSync(join(dest, "manifest.json"), JSON.stringify(manifest, null, 2) + "\n", { flag: "wx" });
 }
 
 function readStage() {
   const manifest = JSON.parse(read(join(output, "manifest.json")));
   requireValue(read(join(output, "_headers")) === staticHeaders(manifest), "Static header drift");
+  if (manifest.redirects) {
+    requireValue(read(join(output, "_redirects")) === staticRedirects(manifest), "Static redirect drift");
+  }
   const files = {};
   for (const path of walk(output)) {
+    if (manifest.redirects && path === "_redirects") continue;
     if (path === "manifest.json" || path === "_headers") continue;
     requireValue(path.startsWith("public/"), "Unexpected file in staging directory");
     files[path.slice("public".length)] = read(join(output, path));
@@ -77,6 +82,8 @@ if (policy.discovery) {
     sitemap: ["sitemap.xml"], index: ["llms.txt"], updates: ["feed.xml", "atom.xml", "feed.json"],
     crawl: ["robots.txt"], humans: ["humans.txt"], security: [".well-known/security.txt"],
     ads: ["ads.txt"], appAds: ["app-ads.txt"],
+    trust: ["trust.txt", ".well-known/trust.txt"], entities: ["entitymap.json", "entitymap.html"],
+    apiCatalog: [".well-known/api-catalog"], tdm: [".well-known/tdmrep.json"],
   };
   for (const [option, names] of Object.entries(reserved)) {
     if (!Object.hasOwn(policy.discovery, option)) continue;
@@ -94,6 +101,11 @@ const site = siteSuite({
   readGenerated: (slug) => read(join(root, "site-docs", ".generated", "docs", slug + ".md")),
   html: rendered(),
 });
+if (policy.discovery?.indexNow) {
+  // Resolve the path only after validating the host key and ledger.
+  const path = inspect(site, policy).discovery.W19.evidence.path;
+  requireValue(!existsSync(join(root, "dist", path.slice(1))), "Existing IndexNow file in dist");
+}
 if (command === "inspect") {
   console.log(JSON.stringify(inspect(site, policy), null, 2));
 } else if (command === "measure") {
