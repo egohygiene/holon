@@ -7,15 +7,15 @@ repository:
   continuity_path: "CONTINUITY.md"
 document:
   status: "active"
-  updated_at: "2026-12-28T17:39:38Z"
+  updated_at: "2026-12-28T17:43:39Z"
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
   superseded_by: null
 scope:
-  purpose: "Connect verified site assets to documentation metadata, web manifests and staged HTML."
+  purpose: "Compare separate static framework pilots with a React/Vite reference using shared public inputs."
   includes:
-    - "Added source-backed page metadata, verified icon references and a scoped manifest in an opt-in HTML overlay."
+    - "Added React/Vite, Astro and SvelteKit pilots with matching publication overlays and an isolated SvelteKit Node health probe."
     - "Local checks with synthetic or approved public examples."
   excludes:
     - "Deployment, paid runners, secrets, consumer migrations and changes to the default site pack."
@@ -28,6 +28,7 @@ scope:
     - "docs/public-markdown.md"
     - "docs/publisher-controls.md"
     - "docs/site-manifest.md"
+    - "docs/framework-adapters.md"
   precedence:
     - "user-and-runtime-instructions"
     - "scoped-repository-instructions"
@@ -35,41 +36,45 @@ scope:
     - "canonical-repository-sources"
     - "continuity-checkpoint"
 work:
-  objective: "Connect verified site assets to documentation metadata, web manifests and staged HTML."
+  objective: "Compare separate static framework pilots with a React/Vite reference using shared public inputs."
   success_conditions:
-    - "Use verified canonical pages and real asset bytes."
-    - "Require a new review when bytes or publication options change."
+    - "Use one shared contract for three isolated pilot trees."
+    - "Exercise equivalent publication and rejection behavior without changing production blueprints."
   active_issue:
     provider: "github"
-    id: "egohygiene/holon#7"
-    url: "https://github.com/egohygiene/holon/issues/7"
+    id: "egohygiene/holon#38"
+    url: "https://github.com/egohygiene/holon/issues/38"
   next:
     kind: "action"
-    id: "review-assets"
-    description: "Review staged pages and existing site assets before merging the second draft."
+    id: "review-frameworks"
+    description: "Review the framework matrix and run the isolated builds in issue 116."
     readiness: "ready"
     references:
-      - "https://github.com/egohygiene/holon/issues/7"
+      - "https://github.com/egohygiene/holon/issues/38"
       - "https://github.com/egohygiene/holon/issues/116"
     depends_on: []
 state:
   base:
-    revision: "8c1c1664e94f38cb46008e66d3c901499037422e"
-    ref: "refs/heads/feat/sprint-5-publisher-controls"
-    verified_at: "2026-12-28T17:39:38Z"
+    revision: "dfcf43b0e5c23c3581bc28447ae4f740880dd393"
+    ref: "refs/heads/feat/sprint-5-site-metadata"
+    verified_at: "2026-12-28T17:43:39Z"
   candidate:
-    branch: "feat/sprint-5-site-metadata"
-    revision: "ae40900182d456a6e3a8103948d506ebcbec8d97"
+    branch: "feat/sprint-5-framework-pilots"
+    revision: "936b20abf235aa7428c2f01d25b9172510fad222"
     pull_request: null
     handoff_state: "ready-for-review"
   live:
     status: "verified"
-    observed_at: "2026-12-28T17:39:38Z"
+    observed_at: "2026-12-28T17:43:39Z"
     default_branch_revision: "77ec2f42468722e38061f1067dc00656399e1223"
     issue_state: "open"
     pull_request_state: "not-applicable"
     notes: "Pre-push snapshot. PRs 121–123 merged in sequence. Issue 9 closed. Issues 7, 11, 38 and 116 remained open. The candidate revision precedes this handoff."
   parallel_changes:
+    -
+      provider: "github"
+      id: "egohygiene/holon#7"
+      url: "https://github.com/egohygiene/holon/issues/7"
     -
       provider: "github"
       id: "egohygiene/holon#9"
@@ -78,10 +83,6 @@ state:
       provider: "github"
       id: "egohygiene/holon#11"
       url: "https://github.com/egohygiene/holon/issues/11"
-    -
-      provider: "github"
-      id: "egohygiene/holon#38"
-      url: "https://github.com/egohygiene/holon/issues/38"
     -
       provider: "github"
       id: "egohygiene/holon#66"
@@ -106,25 +107,29 @@ state:
       provider: "github"
       id: "egohygiene/holon#124"
       url: "https://github.com/egohygiene/holon/pull/124"
+    -
+      provider: "github"
+      id: "egohygiene/holon#125"
+      url: "https://github.com/egohygiene/holon/pull/125"
 review:
   status: "partial"
-  reviewed_at: "2026-12-28T17:39:38Z"
+  reviewed_at: "2026-12-28T17:43:39Z"
   reviewed_by: "Codex"
   evidence:
     -
-      command: "V8 harness over tests/javascript/publication*.test.mjs and tests/javascript/webmcp.test.mjs"
+      command: "V8 harness over tests/javascript/publication*.test.mjs, tests/javascript/frameworks.test.mjs and tests/javascript/webmcp.test.mjs"
       outcome: "passed"
-      observed_at: "2026-12-28T17:39:28Z"
-      notes: "56 test callbacks passed, including 19 simulated CLI calls, a same-size asset substitution and delivered HTML checks. The PNG shim handles the stored-DEFLATE fixture only."
+      observed_at: "2026-12-28T17:43:30Z"
+      notes: "62 test callbacks passed, including 28 simulated CLI calls. The framework verifier used controlled HTML, mock files and stored-DEFLATE PNGs. I also parsed generated JS with module bindings removed for two mounts."
     -
       command: "GitHub compare_commits and fetch_file on the functional revision"
       outcome: "passed"
-      observed_at: "2026-12-28T17:39:38Z"
-      notes: "Read back the expected 13 files and compared their contents with the reviewed change."
+      observed_at: "2026-12-28T17:43:39Z"
+      notes: "Read back the expected 9 files and compared their contents with the reviewed change."
   environment_limitations:
     - "Cloud startup failed. No native Node, Python, Zensical, Aether, distribution or browser qualification."
     - "Tests used V8 import shims, js-sha256 0.11.1 and simulated Node and browser APIs. No live deployments."
-    - "Native PNG decoding, final HTML, application links, accessibility, consumer asset consent and browser delivery still need verification."
+    - "Dependencies, native framework builds, type checks, previews, budgets and browser accessibility checks still need qualification."
 privacy:
   classification: "public-repository"
   contains_sensitive_data: false
@@ -151,15 +156,15 @@ Read AGENTS.md. Verify main, the target branch and the draft head. Revisit [the 
 
 ## Current objective and success conditions
 
-Connect verified site assets to documentation metadata, web manifests and staged HTML. See [the review guide](docs/site-manifest.md).
+Compare separate static framework pilots with a React/Vite reference using shared public inputs. See [the review guide](docs/framework-adapters.md).
 
 ## State snapshot
 
-PRs 121–123 landed on main and issue 9 closed. This snapshot describes a Sprint 5 candidate before draft creation. The preceding draft is [PR 124](https://github.com/egohygiene/holon/pull/124). Recheck the target after it merges.
+PRs 121–123 landed on main and issue 9 closed. This snapshot describes a Sprint 5 candidate before draft creation. The preceding draft is [PR 125](https://github.com/egohygiene/holon/pull/125). Recheck the target after it merges.
 
 ## Completed and material changes
 
-Added optional trust, EntityMap, TDM, IndexNow dry run and public API catalog support with review and expiry checks. Added source-backed page metadata, verified icon references and a scoped manifest in an opt-in HTML overlay.
+Added optional trust, EntityMap, TDM, IndexNow dry run and public API catalog support with review and expiry checks. Added source-backed page metadata, verified icon references and a scoped manifest in an opt-in HTML overlay. Added React/Vite, Astro and SvelteKit pilots with matching publication overlays and an isolated SvelteKit Node health probe.
 
 ## Validation and review evidence
 
@@ -167,11 +172,11 @@ The checks above cover the candidate and fixture behavior. Replace simulated res
 
 ## Blockers, risks, unknowns, and deferred work
 
-Native PNG decoding, final HTML, application links, accessibility, consumer asset consent and browser delivery still need verification. Use issue 116 for outstanding verification and owner decisions. Keep issue 38 open for native builds and issue 7 open for the complete publication suite.
+Dependencies, native framework builds, type checks, previews, budgets and browser accessibility checks still need qualification. Use issue 116 for outstanding verification and owner decisions. Keep issue 38 open for native builds and issue 7 open for the complete publication suite.
 
 ## Next dependency-ready work
 
-Build the native fixtures with approved PNGs, inspect the overlay and test browser discovery.
+Run native framework checks and compare verified static output at both root and nested mounts.
 
 ## Parallel changes and reconciliation
 
