@@ -7,15 +7,15 @@ repository:
   continuity_path: "CONTINUITY.md"
 document:
   status: "active"
-  updated_at: "2026-12-28T17:11:06Z"
+  updated_at: "2026-12-28T17:11:21Z"
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
   superseded_by: null
 scope:
-  purpose: "Extend reviewed site artifacts with opt-in discovery, public credits, security contacts and feeds."
+  purpose: "Render a private preview of selected policy, privacy, trust, accessibility and support pages."
   includes:
-    - "The staging workflow now covers reviewed discovery files, an opt-in credit record, feeds and selected absence evidence."
+    - "Two synthetic profiles cover 26 topics with explicit omissions, review gates, aliases, provenance, evidence and a separate preview."
     - "Local checks with synthetic or approved public examples."
   excludes:
     - "Deployment, paid runners, secrets, consumer migrations and changes to the default site pack."
@@ -28,6 +28,7 @@ scope:
     - "docs/public-markdown.md"
     - "docs/webmcp.md"
     - "docs/site-discovery.md"
+    - "docs/policy-surfaces.md"
   precedence:
     - "user-and-runtime-instructions"
     - "scoped-repository-instructions"
@@ -35,36 +36,36 @@ scope:
     - "canonical-repository-sources"
     - "continuity-checkpoint"
 work:
-  objective: "Extend reviewed site artifacts with opt-in discovery, public credits, security contacts and feeds."
+  objective: "Render a private preview of selected policy, privacy, trust, accessibility and support pages."
   success_conditions:
-    - "The public review binds selected source and files. An existing site-owned path stops staged replacement."
-    - "One approved entry list drives all three feed formats. Origin files require explicit authority."
+    - "Withheld overrides, missing translations and unresolved evidence do not expose unreviewed content."
+    - "Alias and privacy decisions respect the selected site. Preview files stay separate from the default artifact."
   active_issue:
     provider: "github"
-    id: "egohygiene/holon#7"
-    url: "https://github.com/egohygiene/holon/issues/7"
+    id: "egohygiene/holon#11"
+    url: "https://github.com/egohygiene/holon/issues/11"
   next:
     kind: "action"
-    id: "review-discovery"
-    description: "Replay the native site suites and check the selected files against reviewed facts and served responses."
+    id: "review-policy"
+    description: "Review the policy preview with the publication manifest and the current Hygiene route registry."
     readiness: "ready"
     references:
-      - "https://github.com/egohygiene/holon/issues/7"
+      - "https://github.com/egohygiene/holon/issues/11"
       - "https://github.com/egohygiene/holon/issues/116"
     depends_on: []
 state:
   base:
-    revision: "4cb4b50d85a6265fc5245f11d455b4027fed9b78"
-    ref: "refs/heads/feat/holon-webmcp-spike"
-    verified_at: "2026-12-28T17:11:06Z"
+    revision: "0c42e8c4f2c6e52341ad1067003b92b3e4b57d91"
+    ref: "refs/heads/feat/holon-site-discovery"
+    verified_at: "2026-12-28T17:11:21Z"
   candidate:
-    branch: "feat/holon-site-discovery"
-    revision: "012bc96893b6b527d8a8a0e94be19e8f4c515174"
+    branch: "feat/holon-policy-preview"
+    revision: "6a4d9a72b14dcab9d9215abea144317696060d08"
     pull_request: null
     handoff_state: "ready-for-review"
   live:
     status: "verified"
-    observed_at: "2026-12-28T17:11:06Z"
+    observed_at: "2026-12-28T17:11:21Z"
     default_branch_revision: "f500ca77cfb2a16fea415cda3c7b56d42fcd05ce"
     issue_state: "open"
     pull_request_state: "not-applicable"
@@ -72,12 +73,12 @@ state:
   parallel_changes:
     -
       provider: "github"
-      id: "egohygiene/holon#9"
-      url: "https://github.com/egohygiene/holon/issues/9"
+      id: "egohygiene/holon#7"
+      url: "https://github.com/egohygiene/holon/issues/7"
     -
       provider: "github"
-      id: "egohygiene/holon#11"
-      url: "https://github.com/egohygiene/holon/issues/11"
+      id: "egohygiene/holon#9"
+      url: "https://github.com/egohygiene/holon/issues/9"
     -
       provider: "github"
       id: "egohygiene/holon#66"
@@ -94,25 +95,29 @@ state:
       provider: "github"
       id: "egohygiene/holon#121"
       url: "https://github.com/egohygiene/holon/pull/121"
+    -
+      provider: "github"
+      id: "egohygiene/holon#122"
+      url: "https://github.com/egohygiene/holon/pull/122"
 review:
   status: "partial"
-  reviewed_at: "2026-12-28T17:11:06Z"
+  reviewed_at: "2026-12-28T17:11:21Z"
   reviewed_by: "Codex"
   evidence:
     -
-      command: "V8 harness over tests/javascript/publication*.test.mjs"
+      command: "V8 harness over tests/javascript/publication-surfaces.test.mjs"
       outcome: "passed"
       observed_at: "2026-12-28T17:08:48Z"
-      notes: "Twenty-four publication tests passed including sixteen simulated CLI invocations. Both site-suite examples exercised."
+      notes: "Eight policy callbacks passed including a generated subpath manifest. The full stack passed forty-one test callbacks."
     -
       command: "GitHub compare_commits and fetch_file on the functional revision"
       outcome: "passed"
-      observed_at: "2026-12-28T17:11:06Z"
-      notes: "Read back the expected 14 files and compared their contents with the reviewed change."
+      observed_at: "2026-12-28T17:11:21Z"
+      notes: "Read back the expected 3 files and compared their contents with the reviewed change."
   environment_limitations:
     - "Cloud startup failed. No native Node, Python, Zensical, Aether, distribution or browser qualification."
     - "Tests used V8 import shims, js-sha256 0.11.1 and simulated Node and browser APIs. No live deployments."
-    - "Native builds, published MIME and freshness checks, XML clients and the remaining Hygiene publication scope are outstanding."
+    - "Hygiene issue 17 is pending. Real legal, contact, rights and evidence decisions and native accessibility review are outstanding."
 privacy:
   classification: "public-repository"
   contains_sensitive_data: false
@@ -139,15 +144,15 @@ Read AGENTS.md. Verify main, the target branch and the draft head. Revisit [the 
 
 ## Current objective and success conditions
 
-Extend reviewed site artifacts with opt-in discovery, public credits, security contacts and feeds. See [the review guide](docs/site-discovery.md).
+Render a private preview of selected policy, privacy, trust, accessibility and support pages. See [the review guide](docs/policy-surfaces.md).
 
 ## State snapshot
 
-PR 120 landed on main and closed issues 8 and 10. This snapshot describes a Sprint 4 candidate before draft creation. The preceding draft is [PR 121](https://github.com/egohygiene/holon/pull/121). Recheck the target after it merges.
+PR 120 landed on main and closed issues 8 and 10. This snapshot describes a Sprint 4 candidate before draft creation. The preceding draft is [PR 122](https://github.com/egohygiene/holon/pull/122). Recheck the target after it merges.
 
 ## Completed and material changes
 
-A closed pair of schemas, one read-only operation, a short-lived registration and a React effect are isolated in the experiment. The staging workflow now covers reviewed discovery files, an opt-in credit record, feeds and selected absence evidence.
+A closed pair of schemas, one read-only operation, a short-lived registration and a React effect are isolated in the experiment. The staging workflow now covers reviewed discovery files, an opt-in credit record, feeds and selected absence evidence. Two synthetic profiles cover 26 topics with explicit omissions, review gates, aliases, provenance, evidence and a separate preview.
 
 ## Validation and review evidence
 
@@ -155,11 +160,11 @@ The checks above cover the candidate and fixture behavior. Replace simulated res
 
 ## Blockers, risks, unknowns, and deferred work
 
-Native builds, published MIME and freshness checks, XML clients and the remaining Hygiene publication scope are outstanding. Use issue 116 for outstanding verification and owner decisions. Keep issue 7 open for the complete publication suite.
+Hygiene issue 17 is pending. Real legal, contact, rights and evidence decisions and native accessibility review are outstanding. Use issue 116 for outstanding verification and owner decisions. Keep issue 7 open for the complete publication suite.
 
 ## Next dependency-ready work
 
-Verify owner-approved facts, native artifact checks and the remaining W01–W25 contract in issue 7.
+Run npm test in a working clone and review both site variants before resolving the policy and ownership gates.
 
 ## Parallel changes and reconciliation
 
