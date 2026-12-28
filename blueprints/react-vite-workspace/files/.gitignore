@@ -1,0 +1,9 @@
+.nx/
+.turbo/
+graph.json
+dist/
+.static-render/
+node_modules/
+.reports/
+*.tsbuildinfo
+.env*

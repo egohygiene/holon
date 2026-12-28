@@ -1,0 +1,31 @@
+{
+  "$schema": "./node_modules/nx/schemas/nx-schema.json",
+  "neverConnectToCloud": true,
+  "analytics": false,
+  "useDaemonProcess": false,
+  "plugins": [
+    { "plugin": "@nx/vite/plugin", "options": { "buildTargetName": "vite-build" } },
+    { "plugin": "@nx/vitest", "options": { "testTargetName": "unit", "testMode": "run" } }
+  ],
+  "namedInputs": {
+    "default": [
+      "{projectRoot}/**/*",
+      "{workspaceRoot}/pnpm-lock.yaml",
+      "{workspaceRoot}/pnpm-workspace.yaml",
+      "{workspaceRoot}/package.json",
+      "{workspaceRoot}/.npmrc",
+      "{workspaceRoot}/nx.json",
+      { "runtime": "node -p \"[process.version, process.platform, process.arch].join('-')\"" },
+      { "env": "NODE_ENV" }
+    ]
+  },
+  "targetDefaults": {
+    "build": {
+      "cache": true,
+      "inputs": ["default", "^default"],
+      "outputs": ["{projectRoot}/dist"]
+    },
+    "unit": { "cache": false },
+    "vite-build": { "cache": false }
+  }
+}

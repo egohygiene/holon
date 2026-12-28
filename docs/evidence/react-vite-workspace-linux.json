@@ -1,0 +1,209 @@
+{
+  "platform": [
+    "Linux",
+    "x86_64"
+  ],
+  "node": "v24.19.0",
+  "pnpm": "11.24.0",
+  "turbo_control": {
+    "source": "89fc70440f9c3cf32d37a6da83c7a2b969efa97d",
+    "config_sha256": "22bb13c080d779797f92eb7f038afdf874f2437a0b6226eecd5a5928b4886c58",
+    "cold": {
+      "argv": [
+        "turbo",
+        "run",
+        "build",
+        "--dry=json"
+      ],
+      "ms": 376
+    },
+    "repeat": {
+      "argv": [
+        "turbo",
+        "run",
+        "build",
+        "--dry=json"
+      ],
+      "ms": 222
+    },
+    "tasks": 14,
+    "edges": 23
+  },
+  "single_launchkit": {
+    "install": {
+      "argv": [
+        "pnpm",
+        "install",
+        "--frozen-lockfile",
+        "--ignore-scripts"
+      ],
+      "ms": 4201
+    },
+    "cold": {
+      "argv": [
+        "pnpm",
+        "build"
+      ],
+      "ms": 2579
+    },
+    "repeat": {
+      "argv": [
+        "pnpm",
+        "build"
+      ],
+      "ms": 2490
+    }
+  },
+  "workspace": {
+    "lock_bytes": 160189,
+    "single_lock_bytes": 53644,
+    "nx_config_bytes": 945,
+    "install": {
+      "argv": [
+        "pnpm",
+        "install",
+        "--frozen-lockfile",
+        "--ignore-scripts"
+      ],
+      "ms": 2504
+    },
+    "pnpm_cold": {
+      "argv": [
+        "pnpm",
+        "--parallel",
+        "--filter",
+        "./apps/*",
+        "run",
+        "build"
+      ],
+      "ms": 3075
+    },
+    "pnpm_repeat": {
+      "argv": [
+        "pnpm",
+        "--parallel",
+        "--filter",
+        "./apps/*",
+        "run",
+        "build"
+      ],
+      "ms": 3523
+    },
+    "nx_cold": {
+      "argv": [
+        "pnpm",
+        "exec",
+        "nx",
+        "run-many",
+        "-t",
+        "build",
+        "--output-style=static"
+      ],
+      "ms": 12658
+    },
+    "nx_repeat": {
+      "argv": [
+        "pnpm",
+        "exec",
+        "nx",
+        "run-many",
+        "-t",
+        "build",
+        "--output-style=static"
+      ],
+      "ms": 6832
+    },
+    "turbo_cold": {
+      "argv": [
+        "turbo",
+        "run",
+        "build",
+        "--cache=local:rw"
+      ],
+      "ms": 5812
+    },
+    "turbo_repeat": {
+      "argv": [
+        "turbo",
+        "run",
+        "build",
+        "--cache=local:rw"
+      ],
+      "ms": 217
+    },
+    "dist_sha256": [
+      "0a0723bdcacc819a9d3009b46ff24165099564404b75ee5f20e2fd58ac72f866",
+      "6fce9692f0a5c3c52bf9962e7ca3edebd499331ea8036f8e36774e7d799508ab"
+    ],
+    "check": {
+      "argv": [
+        "pnpm",
+        "check"
+      ],
+      "ms": 26622
+    },
+    "dependencies": {
+      "@egohygiene/mantle-site": [
+        "@holon/tokens"
+      ],
+      "@holon/preview": [
+        "@holon/tokens"
+      ],
+      "@holon/tokens": []
+    },
+    "app_affected": [
+      "@holon/preview"
+    ],
+    "affected_check": {
+      "argv": [
+        "pnpm",
+        "affected",
+        "BASE",
+        "HEAD"
+      ],
+      "ms": 21523
+    },
+    "shared_affected": [
+      "@egohygiene/mantle-site",
+      "@holon/preview",
+      "@holon/tokens"
+    ],
+    "shared_build": {
+      "argv": [
+        "pnpm",
+        "exec",
+        "nx",
+        "affected",
+        "-t",
+        "build",
+        "--base=BASE",
+        "--head=HEAD"
+      ],
+      "ms": 13212
+    }
+  },
+  "current_control": {
+    "source": "c7b06f5c0b4e9b7f44cdc296312a667f2cd67dea",
+    "config_sha256": "0ad6467b7e9939d08ee2f960730884f7ea4f80a6cdf508533cb118be0fee563e",
+    "cold": {
+      "argv": [
+        "turbo",
+        "run",
+        "build",
+        "--dry=json"
+      ],
+      "ms": 749
+    },
+    "repeat": {
+      "argv": [
+        "turbo",
+        "run",
+        "build",
+        "--dry=json"
+      ],
+      "ms": 798
+    },
+    "tasks": 15,
+    "edges": 26
+  }
+}

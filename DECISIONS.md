@@ -53,6 +53,7 @@ Do not rewrite historical context to fit current understanding. Amend a record f
 - ADR-0014: Keep application bindings native and opt in to scoped checks (proposed)
 - ADR-0015: Keep site content in reviewed snapshots (proposed)
 - ADR-0016: Keep daisyUI in an isolated presentation trial (proposed)
+- ADR-0017: Keep Nx optional for graph-aware React workspaces (proposed)
 
 ## ADR-0001: Model repository classes as manifests
 
@@ -213,6 +214,15 @@ Do not rewrite historical context to fit current understanding. Amend a record f
 - **Consequences** — Consumers keep authored UI extensions and approved Identity tokens. No organization-wide Tailwind build dependency, new framework adapter, agent tool or migration is required.
 - **Evidence** — [Measured trial, accessibility results and removal path](docs/daisyui.md).
 - **Reconsider when** — A consumer demonstrates reusable component needs, acceptable budgets, clean source maps, visual and assistive-technology review and an equivalent non-React pilot.
+
+## ADR-0017: Keep Nx optional for graph-aware React workspaces
+
+- **Status** Proposed. A bounded source pilot is available for review.
+- **Date** 2026-12-27
+- **Context** [Holon #16](https://github.com/egohygiene/holon/issues/16) needs explicit project ownership, cache correctness and trustworthy PR selection without burdening small sites.
+- **Decision** Keep single-site React/Vite and LaunchKit on direct pnpm commands. Offer Nx 24.2.1 only through the separate [two-app workspace pilot](docs/react-vite-workspace.md). No repository class requires it. Keep pnpm for workspaces, use dedicated Vite and Vitest plugins, preserve package quality scripts and leave module policy with EgoLint. Only deterministic builds use the local cache.
+- **Evidence** [Linux comparison](docs/evidence/react-vite-workspace-linux.json) proves output equality, warm restoration and shared-token invalidation. Nx selected one app for a local edit. Even with cache hits, its two-app build cost more than direct pnpm. The temporary Turbo control recovered faster.
+- **Consequences** Keep the existing site orchestration unchanged. Require task, output, graph and CI parity before a migration. Revisit if selection or graph needs justify the extra compiler, lock and startup cost. Retire the pilot if native commands suffice or plugin compatibility drifts.
 
 ## Open decisions
 
