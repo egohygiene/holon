@@ -1,0 +1,75 @@
+{
+  "schema": "holon.framework-site/v1",
+  "base": "https://example.test/manual/",
+  "target": "static",
+  "locale": "en",
+  "identity": {
+    "source": "site-react-vite@1.0.1",
+    "sha256": "d4280a6d214828aadfee9737cef1b2199739986c288def9398402cd9e6f071a2"
+  },
+  "surfaces": {
+    "legal": "https://policy.test/legal/",
+    "trust": "https://policy.test/trust/",
+    "help": "https://policy.test/help/"
+  },
+  "pages": [
+    {
+      "path": "",
+      "title": "Project manual",
+      "summary": "Read the public guide for this example project."
+    },
+    {
+      "path": "guide/",
+      "title": "First steps",
+      "summary": "Choose a profile and review its generated files."
+    }
+  ],
+  "budget": {
+    "maxPageBytes": 32768,
+    "maxStylesheetBytes": 4096,
+    "clientScripts": false
+  },
+  "publication": {
+    "revision": "77ec2f42468722e38061f1067dc00656399e1223",
+    "generatedAt": "2026-12-28T17:00:00Z",
+    "originRoot": false,
+    "maxBytes": 4096,
+    "discovery": {
+      "schema": "holon.discovery/v1",
+      "sitemap": true,
+      "index": {
+        "version": "2",
+        "hub": "",
+        "pages": [
+          "guide/"
+        ]
+      },
+      "updates": {
+        "hub": "",
+        "entries": [
+          {
+            "path": "guide/",
+            "author": "Fixture editors",
+            "updated": "2026-12-28T12:00:00Z"
+          }
+        ]
+      },
+      "app": {
+        "name": "Project manual",
+        "start": "",
+        "icons": [
+          {
+            "path": "marker.png"
+          }
+        ]
+      },
+      "pageMetadata": {
+        "structured": true,
+        "social": {
+          "image": "marker.png",
+          "alt": "A diagonal line separating two shades of gray"
+        }
+      }
+    }
+  }
+}
