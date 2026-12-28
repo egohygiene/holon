@@ -1,0 +1,6 @@
+// Synthetic 16px grayscale diagonal. One stored DEFLATE block, no metadata.
+const sample = "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAAAAAA6mKC9AAABG0lEQVR4AQEQAe/+AMjIyMjIyMjIyMjIyMjIyMgAHsjIyMjIyMjIyMjIyMjIyAAeHsjIyMjIyMjIyMjIyMjIAB4eHsjIyMjIyMjIyMjIyMgAHh4eHsjIyMjIyMjIyMjIyAAeHh4eHsjIyMjIyMjIyMjIAB4eHh4eHsjIyMjIyMjIyMgAHh4eHh4eHsjIyMjIyMjIyAAeHh4eHh4eHsjIyMjIyMjIAB4eHh4eHh4eHsjIyMjIyMgAHh4eHh4eHh4eHsjIyMjIyAAeHh4eHh4eHh4eHsjIyMjIAB4eHh4eHh4eHh4eHsjIyMgAHh4eHh4eHh4eHh4eHsjIyAAeHh4eHh4eHh4eHh4eHsjIAB4eHh4eHh4eHh4eHh4eHsgMonhRuNcbbgAAAABJRU5ErkJggg==";
+
+export function fixturePng() {
+  return Buffer.from(sample, "base64");
+}

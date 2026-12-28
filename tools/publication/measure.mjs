@@ -24,9 +24,10 @@ export function measure(site, { manifest, files }, iterations = 1000) {
   const results = [];
   for (const row of manifest.routes) {
     if (row.kind !== "markdown") continue;
+    const path = row.canonical.slice(row.canonical.indexOf("/", 8));
     const resources = {
-      [row.canonical]: site.html[row.path],
-      [row.canonical + "index.md"]: files[row.canonical.slice(row.canonical.indexOf("/", 8)) + "index.md"],
+      [row.canonical]: files[path + "index.html"] ?? site.html[row.path],
+      [row.canonical + "index.md"]: files[path + "index.md"],
     };
     const run = (type, n) => trial(row, type, resources, n);
     run("text/html", 100);

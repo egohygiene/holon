@@ -157,7 +157,8 @@ export function publish(site, policy) {
     const alternate = path + "index.md";
     const body = pages.get(row.path) + "\n[Canonical page](" + row.canonical +
       ")\n\nSource revision " + revision + " · " + generator + " · " + generatedAt + "\n";
-    headers[path] = alternateLink(origin + alternate, row.feedLinks);
+    headers[path] = alternateLink(origin + alternate, row.feedLinks, row.pageLinks);
+    if (row.stagedHtml) Object.assign(headers[path + "index.html"], headers[path]);
     emit(alternate, body, row.canonical);
     sections.push(body);
   }
@@ -167,7 +168,8 @@ export function publish(site, policy) {
   if (!reason) emit("/llms-full.txt", corpus);
   if (review.tdm) {
     const paths = review.routes.filter((row) => row.kind === "markdown")
-      .flatMap((row) => [mount + row.path, mount + row.path + "index.md"]);
+      .flatMap((row) => [mount + row.path, mount + row.path + "index.md",
+        ...(row.stagedHtml ? [mount + row.path + "index.html"] : [])]);
     if (!reason) paths.push("/llms-full.txt");
     if (review.tdm.delivery === "well-known") {
       emit("/.well-known/tdmrep.json", tdmFile(paths, review.tdm.headers), null, "application/json");
