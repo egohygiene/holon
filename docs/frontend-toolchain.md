@@ -5,6 +5,10 @@ with Node and pnpm. Keep one frozen lockfile and run `pnpm check`. LaunchKit and
 the two public site suites derive their JavaScript graph from that blueprint.
 No downstream repository, release workflow or runtime provisioning changed.
 
+For an optional library, [look up a candidate and preview a disposable trial](frontend-capabilities.md).
+For site presentation and editing, see [daisyUI](daisyui.md) and
+[headless CMS options](headless-cms.md).
+
 ## What changed in 1.0.1
 
 [The first screen](../experiments/frontend/first-screen.json) compares the

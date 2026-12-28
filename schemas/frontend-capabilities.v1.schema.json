@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://egohygiene.github.io/holon/schemas/frontend-capabilities.v1.schema.json",
+  "title": "Holon frontend capability register",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "version", "source", "observed", "installation", "removal", "candidates"],
+  "properties": {
+    "$schema": {"const": "../schemas/frontend-capabilities.v1.schema.json"},
+    "version": {"const": 1},
+    "installation": {"const": "explicit-disposable-only"},
+    "removal": {"$ref": "#/$defs/text"},
+    "observed": {"type": "string", "format": "date"},
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["url", "section", "created_at", "updated_at", "sha256", "count"],
+      "properties": {
+        "url": {"const": "https://github.com/egohygiene/egohygiene.io/issues/15"},
+        "section": {"const": "Requested inventory"},
+        "created_at": {"type": "string", "format": "date-time"},
+        "updated_at": {"type": "string", "format": "date-time"},
+        "sha256": {"$ref": "#/$defs/digest"},
+        "count": {"const": 189}
+      }
+    },
+    "candidates": {"type": "array", "minItems": 189, "maxItems": 189, "items": {"$ref": "#/$defs/entry"}}
+  },
+  "$defs": {
+    "digest": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "text": {"type": "string", "minLength": 1},
+    "package": {"type": "string", "pattern": "^(@[a-z0-9][-a-z0-9._]*/)?[a-z0-9][-a-z0-9._]*$"},
+    "registry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "released", "license", "unpacked_bytes", "advisories"],
+      "properties": {
+        "version": {"$ref": "#/$defs/text"},
+        "released": {"type": "string", "format": "date"},
+        "license": {"type": ["string", "null"]},
+        "unpacked_bytes": {"type": ["integer", "null"], "minimum": 0},
+        "advisories": {
+          "type": "array", "uniqueItems": true,
+          "items": {"type": "string", "pattern": "^GHSA-[a-z0-9]{4}-[a-z0-9]{4}-[a-z0-9]{4}$"}
+        }
+      }
+    },
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["requested", "category", "purpose", "boundary", "framework", "ssr", "resolved", "registry", "flags", "status"],
+      "properties": {
+        "requested": {"$ref": "#/$defs/package"},
+        "category": {"enum": ["animation", "canvas", "diagrams", "content", "documents", "validation", "media",
+                              "ai-search", "realtime", "state", "storage", "network"]},
+        "purpose": {"$ref": "#/$defs/text"},
+        "boundary": {"enum": ["node", "browser", "shared", "service"]},
+        "framework": {"enum": ["neutral", "react", "vue"]},
+        "ssr": {"enum": ["untested", "exclude"]},
+        "resolved": {"oneOf": [{"$ref": "#/$defs/package"}, {"type": "null"}]},
+        "registry": {"oneOf": [{"$ref": "#/$defs/registry"}, {"type": "null"}]},
+        "flags": {
+          "type": "array", "uniqueItems": true,
+          "items": {"enum": ["ambiguous", "unavailable", "renamed", "duplicate", "deprecated", "review-maintenance",
+                              "native-alternative", "lifecycle", "provider-review", "credential-boundary", "binary-review",
+                              "review-license", "recent-release", "prerelease", "advisory"]}
+        },
+        "status": {"enum": ["blocked", "deferred", "trial"]},
+        "investigate": {"$ref": "#/$defs/package"},
+        "native": {"$ref": "#/$defs/text"},
+        "fixture": {"type": "string", "pattern": "^fixtures/[a-z0-9][-a-z0-9.]*\\.mjs$"},
+        "lock_sha256": {"$ref": "#/$defs/digest"}
+      },
+      "if": {"properties": {"status": {"const": "trial"}}},
+      "then": {
+        "required": ["fixture", "lock_sha256"],
+        "properties": {
+          "registry": {"$ref": "#/$defs/registry"},
+          "resolved": {"$ref": "#/$defs/package"},
+          "framework": {"const": "neutral"},
+          "boundary": {"enum": ["node", "browser", "shared"]},
+          "flags": {"items": {"const": "native-alternative"}}
+        }
+      },
+      "else": {"properties": {"fixture": false, "lock_sha256": false}}
+    }
+  }
+}

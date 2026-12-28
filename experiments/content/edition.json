@@ -1,0 +1,29 @@
+{
+  "schema": "editorial-fixture/v1",
+  "articles": [
+    {
+      "slug": "december-workshop",
+      "date": "2026-12-19",
+      "locale": "en",
+      "state": "reviewed",
+      "title": "December workshop notes",
+      "body": "Eight volunteers repaired twelve lamps. The next workshop will cover switches & sockets."
+    },
+    {
+      "slug": "december-workshop",
+      "date": "2026-12-19",
+      "locale": "fr",
+      "state": "reviewed",
+      "title": "Notes de l’atelier de décembre",
+      "body": "Huit bénévoles ont réparé douze lampes. Le prochain atelier portera sur les interrupteurs et les prises."
+    },
+    {
+      "slug": "january-workshop",
+      "date": "2026-12-26",
+      "locale": "en",
+      "state": "draft",
+      "title": "January workshop",
+      "body": "The library has yet to confirm the room. Do not publish the invitation."
+    }
+  ]
+}

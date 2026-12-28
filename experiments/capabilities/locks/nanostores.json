@@ -1,0 +1,30 @@
+{
+  "name": "holon-frontend-trial",
+  "version": "0.0.0",
+  "lockfileVersion": 3,
+  "requires": true,
+  "packages": {
+    "": {
+      "name": "holon-frontend-trial",
+      "version": "0.0.0",
+      "dependencies": {
+        "nanostores": "1.5.5"
+      }
+    },
+    "node_modules/nanostores": {
+      "version": "1.5.5",
+      "resolved": "https://registry.npmjs.org/nanostores/-/nanostores-1.5.5.tgz",
+      "integrity": "sha512-FixtE239Gl6Gz0ZGCK0WzvNwObNCIwVT+L7zQcf1QgcA6AzBxblzqe9OT88qiucNkhsjSOqiogSaF5jVbJiqSA==",
+      "funding": [
+        {
+          "type": "github",
+          "url": "https://github.com/sponsors/ai"
+        }
+      ],
+      "license": "MIT",
+      "engines": {
+        "node": "^20.0.0 || >=22.0.0"
+      }
+    }
+  }
+}

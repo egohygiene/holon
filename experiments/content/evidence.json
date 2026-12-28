@@ -1,0 +1,12 @@
+{
+  "snapshot_sha256": "6f7dbefd8c829f4a59bcf861a02824aad0be03242cc92c0669177496c17b6bd0",
+  "preview": {
+    "en/december-workshop/index.html": "835a9316d5aea5b16764fcac24fd75e234212878d67d9a1169a25d0462139d18",
+    "en/january-workshop/index.html": "66cc9071d59aff8435c6e3a7092e1faa2f2c524d26d6606bf053b2e3a7f4c19a",
+    "fr/december-workshop/index.html": "900255b70b04058cea57ac0d4562d6a75f9a4640d5e2875edcdf325a2af52cd4"
+  },
+  "published": {
+    "en/december-workshop/index.html": "f14228dc46cd521072cef54d34cc9e1d8d54dc802775b5801f15948f70613118",
+    "fr/december-workshop/index.html": "9c6c8820b633d43f426f6621874d089353d9eb562efa2fd513febd1968b41172"
+  }
+}

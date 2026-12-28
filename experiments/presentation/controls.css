@@ -1,0 +1,20 @@
+/* Common controls for keyboard use and forced colors. */
+[aria-label="Project settings"] button {
+  font-family: inherit;
+  cursor: pointer;
+  min-height: 2.75rem;
+}
+
+[aria-label="Project settings"] button:focus-visible {
+  outline: 3px solid var(--identity-color-accent);
+  outline-offset: 4px;
+}
+
+@media (forced-colors: active) {
+  [aria-label="Project settings"] button {
+    border: 1px solid ButtonText;
+  }
+  [aria-label="Project settings"] button:focus-visible {
+    outline-color: Highlight;
+  }
+}
