@@ -70,6 +70,21 @@ function readStage() {
 }
 
 const policy = JSON.parse(read(policyPath));
+// Never overlay a site-owned file. Origin paths sit outside a subpath
+// deployment, so the host must also reconcile existing root files.
+if (policy.discovery) {
+  const reserved = {
+    sitemap: ["sitemap.xml"], index: ["llms.txt"], updates: ["feed.xml", "atom.xml", "feed.json"],
+    crawl: ["robots.txt"], humans: ["humans.txt"], security: [".well-known/security.txt"],
+    ads: ["ads.txt"], appAds: ["app-ads.txt"],
+  };
+  for (const [option, names] of Object.entries(reserved)) {
+    if (!Object.hasOwn(policy.discovery, option)) continue;
+    for (const name of names) {
+      requireValue(!existsSync(join(root, "dist", name)), "Existing discovery file in dist: " + name);
+    }
+  }
+}
 requireValue(!existsSync(join(root, "dist", "llms-full.txt")), "Existing corpus in dist");
 const site = siteSuite({
   content: read(join(root, "site-docs", "content.json")),
@@ -85,6 +100,6 @@ if (command === "inspect") {
   console.log(JSON.stringify(measure(site, publish(site, policy)), null, 2));
 } else {
   if (command === "build") stage(publish(site, policy));
-  verify(site, policy, readStage());
+  verify(site, policy, readStage(), new Date().toISOString());
   console.log("Verified publication artifacts");
 }

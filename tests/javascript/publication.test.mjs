@@ -6,6 +6,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
 
+import { humans } from "../../tools/publication/humans.mjs";
 import { select } from "../../tools/publication/negotiate.mjs";
 import { inspect, publish, verify } from "../../tools/publication/publish.mjs";
 import { sha256, siteSuite, zensicalPages } from "../../tools/publication/source.mjs";
@@ -302,6 +303,18 @@ test("CLI stages only reviewed files and rejects overwrites, drift and excess ro
     writeFileSync(headersPath, headers);
     writeFileSync(join(output, "public", "llms-full.txt"), "stale");
     assert.throws(() => run("verify", output), /stale/);
+    put("dist/robots.txt", "manual crawler preferences");
+    const extended = { ...policy, discovery: { schema: "holon.discovery/v1", sitemap: true } };
+    writeFileSync(policyPath, JSON.stringify(extended));
+    const approvedPublic = JSON.parse(run("inspect")).fingerprint;
+    writeFileSync(policyPath, JSON.stringify({ ...extended, approvedPublic }));
+    const extra = join(work, "extended");
+    run("build", extra);
+    run("verify", extra);
+    assert.equal(readFileSync(join(root, "dist", "robots.txt"), "utf8"), "manual crawler preferences");
+    put("dist/sitemap.xml", "site-owned sitemap");
+    assert.throws(() => run("inspect"), /Existing discovery file/);
+    assert.equal(readFileSync(join(root, "dist", "sitemap.xml"), "utf8"), "site-owned sitemap");
     writeFileSync(policyPath, JSON.stringify({ ...policy, originRoot: false }));
     put("dist/llms-full.txt", "old corpus");
     assert.throws(() => run("inspect"), /Existing corpus/);
@@ -313,4 +326,124 @@ test("CLI stages only reviewed files and rejects overwrites, drift and excess ro
   } finally {
     rmSync(work, { recursive: true, force: true });
   }
+});
+
+function discoveryOptions() {
+  const path = "../fixtures/publication/discovery.json";
+  return JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"));
+}
+
+test("discovery is explicit, source-bound and preserves both site and origin paths", () => {
+  const site = siteSuite(fixture("generic", "project/"));
+  const discovery = discoveryOptions();
+  const reviewed = approve(site, { discovery });
+  const result = publish(site, reviewed);
+  const { files, manifest } = result;
+  verify(site, reviewed, result);
+  assert.deepEqual(publish(site, reviewed), result);
+  verify(site, reviewed, result, policy.generatedAt);
+  assert.throws(() => verify(site, reviewed, result, discovery.security.expires), /expired/);
+  assert.throws(() => verify(site, reviewed, result, "invalid"), /review window/);
+  const root = site.base;
+  assert.ok(files["/robots.txt"].includes("User-agent: GPTBot\nDisallow: /project/\n"));
+  assert.ok(files["/robots.txt"].includes("Sitemap: " + root + "sitemap.xml"));
+  assert.equal(files["/project/robots.txt"], undefined);
+  assert.equal(files["/humans.txt"], humans(discovery.humans, policy.generatedAt));
+  assert.ok(files["/.well-known/security.txt"].includes(
+    "Canonical: https://holon.egohygiene.io/.well-known/security.txt\n"));
+  assert.equal(files["/ads.txt"], "placeholder.example.com, placeholder, DIRECT, placeholder\n");
+  assert.equal(files["/app-ads.txt"], undefined);
+  assert.equal(manifest.mechanisms[22].status, "not_applicable");
+  assert.equal(manifest.mechanisms.length, 25);
+  const map = files["/project/sitemap.xml"];
+  assert.equal(map.match(/<loc>/g).length, 3);
+  assert.ok(!map.includes("lastmod"));
+  for (const { canonical } of manifest.routes) assert.ok(map.includes("<loc>" + canonical + "</loc>"));
+  const index = files["/project/llms.txt"];
+  assert.ok(index.startsWith("# Holon documentation\n\n> "));
+  assert.ok(index.includes(root + "docs/site-profiles/index.md"));
+  assert.ok(!index.includes("Guide Team"));
+  const links = manifest.headers["/project/docs/"].Link;
+  assert.ok(links.includes('type="text/markdown"'));
+  assert.equal(select(manifest.routes[0], "text/html").headers.Link, links);
+  assert.equal(select(manifest.routes[0], "text/markdown").headers.Link,
+    "<" + root + 'docs/>; rel="canonical"');
+  const entry = JSON.parse(files["/project/feed.json"]).items[0];
+  assert.equal(entry.url, root + "docs/materialization/");
+  assert.equal(entry.title, "Materialization lifecycle");
+  assert.equal(entry.date_modified, discovery.updates.entries[0].updated);
+  for (const name of ["feed.xml", "atom.xml", "feed.json"]) {
+    assert.ok(files["/project/" + name].includes(entry.url));
+    assert.ok(links.includes("<" + root + name + ">"));
+  }
+  for (const { path, type, sha256: digest } of manifest.artifacts) {
+    assert.equal(sha256(files[path]), digest);
+    assert.equal(manifest.headers[path]["Content-Type"], type + "; charset=utf-8");
+  }
+  assert.ok(!JSON.stringify(manifest).includes("Guide Team"));
+  assert.ok(!JSON.stringify(manifest).includes(discovery.ads.review));
+  discovery.updates.entries[0].author = "Changed";
+  assert.throws(() => publish(site, reviewed), /review/);
+});
+
+test("an origin-free host can emit only reviewed path artifacts", () => {
+  const site = siteSuite(fixture("optiflow", "product/"));
+  const discovery = {
+    schema: "holon.discovery/v1", sitemap: true,
+    index: { version: "2", hub: "docs/", pages: ["docs/quickstart/"] },
+    updates: {
+      hub: "docs/",
+      entries: [{ path: "docs/quickstart/", author: "Team", updated: policy.generatedAt }],
+    },
+  };
+  const options = approve(site, { originRoot: false, discovery });
+  const { files } = publish(site, options);
+  assert.ok(Object.keys(files).every((path) => path.startsWith("/product/")));
+  assert.ok(files["/product/feed.xml"].includes("Quickstart"));
+  for (const key of ["humans", "security", "crawl", "ads"]) {
+    const disallowed = { ...discovery, [key]: discoveryOptions()[key] };
+    assert.throws(() => inspect(site, { ...options, discovery: disallowed }), /authority/);
+  }
+});
+
+test("refuse unreviewed fields, private or future entries and conflicting declarations", () => {
+  const site = siteSuite(fixture());
+  for (const change of [
+    (d) => { d.schema = "latest"; },
+    (d) => { d.apiKey = "private"; },
+    (d) => { d.crawl[0].agent = "*\nAllow: /"; },
+    (d) => { d.crawl[0].access = "guess"; },
+    (d) => { d.crawl.push({ agent: "gptbot", access: "allow" }); },
+    (d) => { d.index.pages = ["draft/"]; },
+    (d) => { d.index.pages.push(d.index.pages[0]); },
+    (d) => { d.index.version = "unreviewed"; },
+    (d) => { d.updates.entries[0].updated = "2028-01-01T00:00:00Z"; },
+    (d) => { d.updates.entries[0].title = "Invented"; },
+    (d) => { d.humans.people[0].consent = false; },
+    (d) => { d.security.expires = policy.generatedAt; },
+    (d) => { d.security.expires = "2027-02-31T00:00:00Z"; },
+    (d) => { d.security.contact = "https://evil@host.test/report"; },
+    (d) => { d.ads.state = "DIRECT"; },
+    (d) => { d.appAds.sellers = ["Unapproved"]; },
+  ]) {
+    const discovery = discoveryOptions();
+    change(discovery);
+    assert.throws(() => inspect(site, { ...policy, discovery }));
+  }
+});
+
+test("rollback removes withdrawn files and rejects stale feed content or headers", () => {
+  const site = siteSuite(fixture());
+  const reviewed = approve(site, { discovery: discoveryOptions() });
+  const output = publish(site, reviewed);
+  const fresh = publish(site, approve(site));
+  for (const path of ["/humans.txt", "/feed.xml", "/sitemap.xml", "/robots.txt", "/llms.txt"]) {
+    assert.equal(fresh.files[path], undefined);
+    assert.equal(fresh.manifest.headers[path], undefined);
+  }
+  assert.throws(() => verify(site, approve(site), output), /drift/);
+  output.files["/feed.xml"] = "old";
+  assert.throws(() => verify(site, reviewed, output), /stale/);
+  delete output.manifest.headers["/docs/"].Link;
+  assert.throws(() => verify(site, reviewed, output), /drift/);
 });

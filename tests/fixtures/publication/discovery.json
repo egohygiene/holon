@@ -1,0 +1,63 @@
+{
+  "schema": "holon.discovery/v1",
+  "sitemap": true,
+  "crawl": [
+    {
+      "agent": "*",
+      "access": "allow"
+    },
+    {
+      "agent": "GPTBot",
+      "access": "disallow"
+    }
+  ],
+  "index": {
+    "version": "2",
+    "hub": "docs/",
+    "pages": [
+      "docs/materialization/",
+      "docs/site-profiles/"
+    ]
+  },
+  "updates": {
+    "hub": "docs/",
+    "entries": [
+      {
+        "path": "docs/materialization/",
+        "updated": "2026-12-01T12:00:00Z",
+        "author": "Guide Team"
+      }
+    ]
+  },
+  "humans": {
+    "schema": "holon.humans/v1",
+    "public": true,
+    "reviewed": true,
+    "reviewedAt": "2026-01-01T00:00:00Z",
+    "project": "Guide",
+    "organization": "Example Team",
+    "source": "https://site.test/source",
+    "license": "https://site.test/license",
+    "corrections": "https://site.test/contact",
+    "people": [
+      {
+        "name": "Guide Team",
+        "role": "Maintainer",
+        "area": "Docs",
+        "consent": true
+      }
+    ]
+  },
+  "security": {
+    "contact": "https://site.test/report",
+    "expires": "2027-05-15T00:00:00Z"
+  },
+  "ads": {
+    "state": "no_authorized_sellers",
+    "review": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "appAds": {
+    "state": "not_applicable",
+    "review": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  }
+}

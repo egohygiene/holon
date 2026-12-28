@@ -26,9 +26,9 @@ const pending = {
   W25: ["ai-crawler.txt", "blocked_missing_contract"],
 };
 
-export function coverage(aggregate, pages) {
+export function coverage(aggregate, pages, generated = {}) {
   const results = Object.entries(pending).map(([id, [name, needs]]) =>
-    ({ id, name, status: "deferred", needs }));
+    ({ id, name, ...(generated[id] ?? { status: "deferred", needs }) }));
   results.push({
     id: "W12", name: "llms-full.txt",
     status: aggregate.reason ? "absent" : "generated", evidence: aggregate,

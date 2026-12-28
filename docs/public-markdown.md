@@ -114,8 +114,8 @@ and omit the entire aggregate. No truncation or partial sections.
 - The manifest records source URI, revision, generator, build time, coverage,
   response rules, byte counts and digests. Its W01–W25 register follows
   [Hygiene #134](https://github.com/egohygiene/hygiene/issues/134).
-  Only W12 and W13 have generators here. Deferred entries explain the
-  remaining inputs for [Holon #7](https://github.com/egohygiene/holon/issues/7).
+  The default stages W12 and W13. The [discovery options](site-discovery.md)
+  cover additional mechanisms for [Holon #7](https://github.com/egohygiene/holon/issues/7).
   Relay owns downstream conformance and deployment.
 
 ## Optional negotiation
