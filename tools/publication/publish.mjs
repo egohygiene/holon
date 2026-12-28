@@ -1,3 +1,4 @@
+import { discovery } from "./discovery.mjs";
 import { coverage } from "./coverage.mjs";
 import { checkText, requireValue, sha256 } from "./source.mjs";
 import { alternateLink, markdownHeaders } from "./negotiate.mjs";
@@ -90,16 +91,34 @@ function inventory({ base, pages, html }) {
   });
 }
 
-// This fingerprint is a review target, never automatic permission to publish.
-export function inspect(site, policy) {
+function prepare(site, policy) {
   const evidence = {
     generator, profile, base: site.base, policy: validatePolicy(policy), routes: inventory(site),
   };
-  return { ...evidence, fingerprint: sha256(JSON.stringify(evidence)) };
+  const extra = discovery(site, policy, evidence.routes, address(site.base));
+  if (extra.digest) {
+    evidence.discoverySha256 = extra.digest;
+    evidence.discovery = extra.outcomes;
+    const { origin } = address(site.base);
+    const feedLinks = extra.files.filter(({ id }) => ["W07", "W08", "W09"].includes(id))
+      .map(({ path, type }) => "<" + origin + path + '>; rel="alternate"; type="' + type + '"');
+    if (feedLinks.length) {
+      for (const row of evidence.routes) {
+        if (row.kind === "markdown") row.feedLinks = feedLinks;
+      }
+    }
+  }
+  const review = { ...evidence, fingerprint: sha256(JSON.stringify(evidence)) };
+  return { review, extra };
+}
+
+// Keep review inputs and rendered text out of the inspection report.
+export function inspect(site, policy) {
+  return prepare(site, policy).review;
 }
 
 export function publish(site, policy) {
-  const review = inspect(site, policy);
+  const { review, extra } = prepare(site, policy);
   requireValue(policy.approvedPublic === review.fingerprint, "Missing or stale public review");
   const { origin, mount } = address(site.base);
   const { revision, generatedAt, maxBytes, originRoot } = review.policy;
@@ -108,11 +127,17 @@ export function publish(site, policy) {
   const headers = {};
   const artifacts = [];
   const sections = [];
-  function emit(path, body, canonical) {
+  function emit(path, body, canonical, type = "text/markdown") {
+    requireValue(!Object.hasOwn(files, path), "Duplicate public path");
     files[path] = body;
-    headers[path] = markdownHeaders(canonical);
-    artifacts.push({ path, ...describe(body), type: "text/markdown" });
+    headers[path] = type === "text/markdown" ? markdownHeaders(canonical) : {
+      "Content-Type": type + "; charset=utf-8",
+      "Cache-Control": "public, no-cache",
+    };
+    artifacts.push({ path, ...describe(body), type });
   }
+
+  for (const { path, type, body } of extra.files) emit(path, body, null, type);
 
   for (const row of review.routes) {
     if (row.kind !== "markdown") continue;
@@ -120,7 +145,7 @@ export function publish(site, policy) {
     const alternate = path + "index.md";
     const body = pages.get(row.path) + "\n[Canonical page](" + row.canonical +
       ")\n\nSource revision " + revision + " · " + generator + " · " + generatedAt + "\n";
-    headers[path] = alternateLink(origin + alternate);
+    headers[path] = alternateLink(origin + alternate, row.feedLinks);
     emit(alternate, body, row.canonical);
     sections.push(body);
   }
@@ -133,7 +158,7 @@ export function publish(site, policy) {
   const manifest = {
     schema: "holon.public-artifacts/v1",
     ...review,
-    mechanisms: coverage(aggregate, alternatives),
+    mechanisms: coverage(aggregate, alternatives, extra.outcomes),
     artifacts, headers,
   };
   return { files, manifest };
@@ -148,8 +173,13 @@ export function staticHeaders(manifest) {
 }
 
 // Recompute from the same inputs, including the approval, on every verification.
-export function verify(site, policy, candidate) {
+export function verify(site, policy, candidate, asOf = undefined) {
   const expected = publish(site, policy);
+  if (asOf !== undefined && policy.discovery?.security) {
+    const time = Date.parse(asOf);
+    requireValue(time >= Date.parse(policy.generatedAt) &&
+      time < Date.parse(policy.discovery.security.expires), "Security contact expired or outside review window");
+  }
   requireValue(JSON.stringify(candidate.manifest) === JSON.stringify(expected.manifest),
     "Manifest, coverage or header drift");
   requireValue(Object.keys(candidate.files).length === expected.manifest.artifacts.length &&
