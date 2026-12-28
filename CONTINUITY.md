@@ -7,15 +7,15 @@ repository:
   continuity_path: "CONTINUITY.md"
 document:
   status: "active"
-  updated_at: "2026-12-28T17:35:57Z"
+  updated_at: "2026-12-28T17:39:38Z"
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
   superseded_by: null
 scope:
-  purpose: "Stage evidence-backed publisher declarations and a local URL change plan for reviewed documentation."
+  purpose: "Connect verified site assets to documentation metadata, web manifests and staged HTML."
   includes:
-    - "Added optional trust, EntityMap, TDM, IndexNow dry run and public API catalog support with review and expiry checks."
+    - "Added source-backed page metadata, verified icon references and a scoped manifest in an opt-in HTML overlay."
     - "Local checks with synthetic or approved public examples."
   excludes:
     - "Deployment, paid runners, secrets, consumer migrations and changes to the default site pack."
@@ -27,6 +27,7 @@ scope:
     - "blueprints/site-suite/blueprint.json"
     - "docs/public-markdown.md"
     - "docs/publisher-controls.md"
+    - "docs/site-manifest.md"
   precedence:
     - "user-and-runtime-instructions"
     - "scoped-repository-instructions"
@@ -34,18 +35,18 @@ scope:
     - "canonical-repository-sources"
     - "continuity-checkpoint"
 work:
-  objective: "Stage evidence-backed publisher declarations and a local URL change plan for reviewed documentation."
+  objective: "Connect verified site assets to documentation metadata, web manifests and staged HTML."
   success_conditions:
-    - "Verify authority, path scope, freshness, media types and public-only inputs."
-    - "Keep outputs optional and submission disabled."
+    - "Use verified canonical pages and real asset bytes."
+    - "Require a new review when bytes or publication options change."
   active_issue:
     provider: "github"
     id: "egohygiene/holon#7"
     url: "https://github.com/egohygiene/holon/issues/7"
   next:
     kind: "action"
-    id: "review-controls"
-    description: "Review the publisher fixture against the delivery checks in issue 116."
+    id: "review-assets"
+    description: "Review staged pages and existing site assets before merging the second draft."
     readiness: "ready"
     references:
       - "https://github.com/egohygiene/holon/issues/7"
@@ -53,17 +54,17 @@ work:
     depends_on: []
 state:
   base:
-    revision: "77ec2f42468722e38061f1067dc00656399e1223"
-    ref: "refs/heads/main"
-    verified_at: "2026-12-28T17:35:57Z"
+    revision: "8c1c1664e94f38cb46008e66d3c901499037422e"
+    ref: "refs/heads/feat/sprint-5-publisher-controls"
+    verified_at: "2026-12-28T17:39:38Z"
   candidate:
-    branch: "feat/sprint-5-publisher-controls"
-    revision: "c21071c5d14ba7bbaa816a165be22a2303ca34f6"
+    branch: "feat/sprint-5-site-metadata"
+    revision: "ae40900182d456a6e3a8103948d506ebcbec8d97"
     pull_request: null
     handoff_state: "ready-for-review"
   live:
     status: "verified"
-    observed_at: "2026-12-28T17:35:57Z"
+    observed_at: "2026-12-28T17:39:38Z"
     default_branch_revision: "77ec2f42468722e38061f1067dc00656399e1223"
     issue_state: "open"
     pull_request_state: "not-applicable"
@@ -101,25 +102,29 @@ state:
       provider: "github"
       id: "egohygiene/holon#123"
       url: "https://github.com/egohygiene/holon/pull/123"
+    -
+      provider: "github"
+      id: "egohygiene/holon#124"
+      url: "https://github.com/egohygiene/holon/pull/124"
 review:
   status: "partial"
-  reviewed_at: "2026-12-28T17:35:57Z"
+  reviewed_at: "2026-12-28T17:39:38Z"
   reviewed_by: "Codex"
   evidence:
     -
-      command: "V8 harness over tests/javascript/publication{,-controls,-negotiate,-feeds,-humans,-surfaces,-indexnow}.test.mjs and webmcp.test.mjs"
+      command: "V8 harness over tests/javascript/publication*.test.mjs and tests/javascript/webmcp.test.mjs"
       outcome: "passed"
-      observed_at: "2026-12-28T17:35:48Z"
-      notes: "49 test callbacks passed, including 18 simulated CLI calls, negative cases and the separate browser-tool suite."
+      observed_at: "2026-12-28T17:39:28Z"
+      notes: "56 test callbacks passed, including 19 simulated CLI calls, a same-size asset substitution and delivered HTML checks. The PNG shim handles the stored-DEFLATE fixture only."
     -
       command: "GitHub compare_commits and fetch_file on the functional revision"
       outcome: "passed"
-      observed_at: "2026-12-28T17:35:57Z"
-      notes: "Read back the expected 15 files and compared their contents with the reviewed change."
+      observed_at: "2026-12-28T17:39:38Z"
+      notes: "Read back the expected 13 files and compared their contents with the reviewed change."
   environment_limitations:
     - "Cloud startup failed. No native Node, Python, Zensical, Aether, distribution or browser qualification."
     - "Tests used V8 import shims, js-sha256 0.11.1 and simulated Node and browser APIs. No live deployments."
-    - "Endpoint ownership, counterpart consent, live rights and policy review, host behavior and IndexNow submission remain unverified."
+    - "Native PNG decoding, final HTML, application links, accessibility, consumer asset consent and browser delivery still need verification."
 privacy:
   classification: "public-repository"
   contains_sensitive_data: false
@@ -146,15 +151,15 @@ Read AGENTS.md. Verify main, the target branch and the draft head. Revisit [the 
 
 ## Current objective and success conditions
 
-Stage evidence-backed publisher declarations and a local URL change plan for reviewed documentation. See [the review guide](docs/publisher-controls.md).
+Connect verified site assets to documentation metadata, web manifests and staged HTML. See [the review guide](docs/site-manifest.md).
 
 ## State snapshot
 
-PRs 121–123 landed on main and issue 9 closed. This snapshot describes a Sprint 5 candidate before draft creation. This is the first draft in the series.
+PRs 121–123 landed on main and issue 9 closed. This snapshot describes a Sprint 5 candidate before draft creation. The preceding draft is [PR 124](https://github.com/egohygiene/holon/pull/124). Recheck the target after it merges.
 
 ## Completed and material changes
 
-Added optional trust, EntityMap, TDM, IndexNow dry run and public API catalog support with review and expiry checks.
+Added optional trust, EntityMap, TDM, IndexNow dry run and public API catalog support with review and expiry checks. Added source-backed page metadata, verified icon references and a scoped manifest in an opt-in HTML overlay.
 
 ## Validation and review evidence
 
@@ -162,11 +167,11 @@ The checks above cover the candidate and fixture behavior. Replace simulated res
 
 ## Blockers, risks, unknowns, and deferred work
 
-Endpoint ownership, counterpart consent, live rights and policy review, host behavior and IndexNow submission remain unverified. Use issue 116 for outstanding verification and owner decisions. Keep issue 38 open for native builds and issue 7 open for the complete publication suite.
+Native PNG decoding, final HTML, application links, accessibility, consumer asset consent and browser delivery still need verification. Use issue 116 for outstanding verification and owner decisions. Keep issue 38 open for native builds and issue 7 open for the complete publication suite.
 
 ## Next dependency-ready work
 
-Check the evidence boundaries in publisher-controls.md and run the native publication tests before enabling any option.
+Build the native fixtures with approved PNGs, inspect the overlay and test browser discovery.
 
 ## Parallel changes and reconciliation
 
