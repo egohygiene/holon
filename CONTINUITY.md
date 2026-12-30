@@ -7,7 +7,7 @@ repository:
   continuity_path: "CONTINUITY.md"
 document:
   status: "active"
-  updated_at: "2026-12-30T14:08:50Z"
+  updated_at: "2026-12-30T20:57:39Z"
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
@@ -54,21 +54,24 @@ work:
     depends_on: []
 state:
   base:
-    revision: "6fe8571f42bde8421e05b47258dcfe033ea259b4"
+    revision: "20a7c4839b775ce076da16d9c8caf068e7e3f569"
     ref: "refs/heads/feat/sprint-7-search-profiles"
-    verified_at: "2026-12-30T14:08:50Z"
+    verified_at: "2026-12-30T20:57:39Z"
   candidate:
     branch: "feat/sprint-7-release-baseline-review"
-    revision: "e6d779fccb3153a5b6c48f22745fbc28eef38bf6"
-    pull_request: null
-    handoff_state: "ready-for-review"
+    revision: "638d6aa7bbf1bf5f74487be1df24446edc4ef8f1"
+    pull_request:
+      provider: "github"
+      id: "egohygiene/holon#133"
+      url: "https://github.com/egohygiene/holon/pull/133"
+    handoff_state: "review-reference-recorded"
   live:
     status: "verified"
-    observed_at: "2026-12-30T14:08:50Z"
-    default_branch_revision: "206e9ebef49035284b456da0bc237f2f7788bafa"
+    observed_at: "2026-12-30T20:57:39Z"
+    default_branch_revision: "29d0d6cf98673222b9a237f55b42b80935561860"
     issue_state: "open"
-    pull_request_state: "not-applicable"
-    notes: "Pre-PR snapshot. The functional commit precedes the checkpoint commit. Earlier drafts #131, #132 were open at this check. Verify the direct base and review the stack in order."
+    pull_request_state: "draft"
+    notes: "The candidate revision identifies the draft head before bringing in its updated base. PR #134 merged on main. The three Sprint 7 drafts were open at review. This reconciliation keeps the repository checks and the focused changes to this draft."
   parallel_changes:
     - provider: "github"
       id: "egohygiene/holon#66"
@@ -77,23 +80,26 @@ state:
       id: "egohygiene/holon#116"
       url: "https://github.com/egohygiene/holon/issues/116"
     - provider: "github"
+      id: "egohygiene/holon#83"
+      url: "https://github.com/egohygiene/holon/issues/83"
+    - provider: "github"
       id: "egohygiene/holon#41"
       url: "https://github.com/egohygiene/holon/issues/41"
     - provider: "github"
       id: "egohygiene/holon#53"
       url: "https://github.com/egohygiene/holon/issues/53"
     - provider: "github"
-      id: "egohygiene/holon#130"
-      url: "https://github.com/egohygiene/holon/pull/130"
-    - provider: "github"
       id: "egohygiene/holon#131"
       url: "https://github.com/egohygiene/holon/pull/131"
     - provider: "github"
       id: "egohygiene/holon#132"
       url: "https://github.com/egohygiene/holon/pull/132"
+    - provider: "github"
+      id: "egohygiene/holon#134"
+      url: "https://github.com/egohygiene/holon/pull/134"
 review:
   status: "partial"
-  reviewed_at: "2026-12-30T14:08:50Z"
+  reviewed_at: "2026-12-30T20:57:39Z"
   reviewed_by: "Codex"
   evidence:
     - command: "V8 with Node, filesystem, process, decoding and SHA-256 shims over tests/javascript/release-baseline.test.mjs and inspect.mjs review, compare and verify-sources"
@@ -108,8 +114,12 @@ review:
       outcome: "not-run"
       observed_at: "2026-12-30T14:08:50Z"
       notes: "No Cloud shell was available."
+    - command: "V8 over tests/javascript/release-baseline.test.mjs"
+      outcome: "passed"
+      observed_at: "2026-12-30T20:57:39Z"
+      notes: "Eight release test callbacks passed 81 assertions in V8 with Node API shims."
   environment_limitations:
-    - "No local Git checkout, native Python or Node test run, official continuity check or hosted CI."
+    - "Cloud shell unavailable. Native suites, local Git status, official continuity checks and hosted CI were not run for this update."
     - "Empathy #101, Aether #95, Relay #122 and #123, EgoLint #76, actual released inputs, migration review and native verification remain open. Source matches and string checks cannot prove release safety."
 privacy:
   classification: "public-repository"
@@ -141,7 +151,7 @@ Identify consumer release ownership, version authorities and possible competing 
 
 ## State snapshot
 
-Pre-PR snapshot for [issue 61](https://github.com/egohygiene/holon/issues/61). The direct base is [PR 132](https://github.com/egohygiene/holon/pull/132). PRs 124 through 130 were verified merged. Recheck the actual head after the handoff commit.
+The GitHub snapshot covers [draft 133](https://github.com/egohygiene/holon/pull/133) just before integrating its base. PR #134 merged on main. The three Sprint 7 drafts were open at review. This reconciliation keeps the repository checks and the focused changes to this draft.
 
 ## Completed and material changes
 
@@ -149,7 +159,7 @@ A read-only CLI checks four producer source pins, inventories consumer-owned fil
 
 ## Validation and review evidence
 
-Eight callbacks and twelve additional CLI cases passed 105 assertions. Matched all four producer source digests, checked two declarations with Ajv and reviewed five Holon files. Its manual candidate workflow was flagged for inspection. The file has read permissions and no publication step. GitHub readback matched. Native checks and official continuity validation remain pending.
+Eight release test callbacks passed 81 assertions in V8 with Node API shims. Prior source evidence remains in the front matter. Run native checks before relying on this candidate.
 
 ## Blockers, risks, unknowns, and deferred work
 
@@ -161,7 +171,7 @@ Run the two documented fixture reviews and compare the file ownership report wit
 
 ## Parallel changes and reconciliation
 
-Earlier drafts #131, #132 were open at this check. Verify the direct base and review the stack in order. Reconcile any concurrent handoff edits and recheck diffs after each base changes. Keep the separate qualification work in #116.
+Check the base after each of #131, #132 and #133 lands. Retain #134’s optional developer profile and verify its history and ignore commands in a disposable consumer. Keep qualification and owner decisions in #116. The #83 service evaluation is separate.
 
 ## Privacy and redaction
 

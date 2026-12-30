@@ -10,7 +10,7 @@
     "aether": "egohygiene/aether@v0.1.0",
     "realm": "ghcr.io/egohygiene/realm@sha256:0000000000000000000000000000000000000000000000000000000000000000"
   },
-  "capabilities": { "include": ["environment-config", "local-hooks", "structured-logging"], "exclude": [] },
+  "capabilities": { "include": ["environment-config", "local-hooks", "repository-checks", "structured-logging"], "exclude": [] },
   "sites": [],
   "preserve_paths": ["README.md", "LICENSE"],
   "parameters": {}

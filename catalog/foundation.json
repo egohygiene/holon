@@ -72,6 +72,16 @@
         "lefthook.json"
       ]
     },
+    "repository-checks": {
+      "version": "1.0.0",
+      "owner": "egohygiene/holon",
+      "requires": [],
+      "conflicts": [],
+      "outputs": [
+        ".config/holon/repository-checks/contract.json",
+        ".config/holon/repository-checks/review.cjs"
+      ]
+    },
     "structured-logging": {
       "version": "1.0.0",
       "owner": "egohygiene/holon",
@@ -162,7 +172,7 @@
         "egolint-quality"
       ],
       "default_capabilities": ["docs-zensical"],
-      "allowed_capabilities": ["binary-release", "container-publish", "realm-devcontainer", "site-react-vite", "environment-config", "local-hooks", "structured-logging"],
+      "allowed_capabilities": ["binary-release", "container-publish", "realm-devcontainer", "site-react-vite", "environment-config", "local-hooks", "repository-checks", "structured-logging"],
       "default_sites": ["docs", "architecture"]
     },
     "tool": {
@@ -178,7 +188,7 @@
         "realm-devcontainer"
       ],
       "default_capabilities": ["docs-zensical", "binary-release"],
-      "allowed_capabilities": ["landing-launchkit", "container-publish", "site-react-vite", "environment-config", "local-hooks", "structured-logging"],
+      "allowed_capabilities": ["landing-launchkit", "container-publish", "site-react-vite", "environment-config", "local-hooks", "repository-checks", "structured-logging"],
       "default_sites": ["landing", "docs", "architecture"]
     },
     "product": {
@@ -194,7 +204,7 @@
         "realm-devcontainer"
       ],
       "default_capabilities": ["docs-zensical", "landing-launchkit"],
-      "allowed_capabilities": ["flutter-mobile", "container-publish", "private-no-pages", "site-react-vite", "environment-config", "local-hooks", "structured-logging"],
+      "allowed_capabilities": ["flutter-mobile", "container-publish", "private-no-pages", "site-react-vite", "environment-config", "local-hooks", "repository-checks", "structured-logging"],
       "default_sites": ["landing", "docs", "architecture"]
     },
     "publication": {
@@ -210,7 +220,7 @@
         "publication-pdf"
       ],
       "default_capabilities": ["docs-zensical"],
-      "allowed_capabilities": ["landing-launchkit", "realm-devcontainer", "site-react-vite", "environment-config", "local-hooks", "structured-logging"],
+      "allowed_capabilities": ["landing-launchkit", "realm-devcontainer", "site-react-vite", "environment-config", "local-hooks", "repository-checks", "structured-logging"],
       "default_sites": ["docs", "architecture"]
     }
   }
