@@ -79,7 +79,7 @@ const policy = JSON.parse(read(policyPath));
 // deployment, so the host must also reconcile existing root files.
 if (policy.discovery) {
   const reserved = {
-    sitemap: ["sitemap.xml"], index: ["llms.txt"], updates: ["feed.xml", "atom.xml", "feed.json"],
+    app: ["site.webmanifest"], sitemap: ["sitemap.xml"], index: ["llms.txt"], updates: ["feed.xml", "atom.xml", "feed.json"],
     crawl: ["robots.txt"], humans: ["humans.txt"], security: [".well-known/security.txt"],
     ads: ["ads.txt"], appAds: ["app-ads.txt"],
     trust: ["trust.txt", ".well-known/trust.txt"], entities: ["entitymap.json", "entitymap.html"],
@@ -101,6 +101,18 @@ const site = siteSuite({
   readGenerated: (slug) => read(join(root, "site-docs", ".generated", "docs", slug + ".md")),
   html: rendered(),
 });
+// Path syntax is checked by the projection before we open an asset.
+site.readAsset = (path) => {
+  const parts = path.split("/");
+  let current = join(root, "dist");
+  for (const part of parts) {
+    requireValue(lstatSync(current).isDirectory(), "Expected an asset directory without symlinks");
+    current = join(current, part);
+  }
+  const stat = lstatSync(current);
+  requireValue(stat.isFile() && stat.size <= 4 * 1024 * 1024, "Expected a bounded regular asset");
+  return readFileSync(current);
+};
 if (policy.discovery?.indexNow) {
   // Resolve the path only after validating the host key and ledger.
   const path = inspect(site, policy).discovery.W19.evidence.path;

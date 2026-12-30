@@ -2,12 +2,13 @@ import { apiCatalog, reservation, trustText } from "./authority.mjs";
 import { entityMap } from "./entities.mjs";
 import { fields, metadata } from "./facts.mjs";
 import { indexNow } from "./indexnow.mjs";
+import { pageHead } from "./page-head.mjs";
 import { feeds } from "./feeds.mjs";
 import { humans } from "./humans.mjs";
 import { requireValue, sha256 } from "./source.mjs";
 
 const optional = ["sitemap", "crawl", "index", "updates", "humans", "security", "ads", "appAds",
-  "trust", "entities", "tdm", "indexNow", "apiCatalog"];
+  "trust", "entities", "tdm", "indexNow", "apiCatalog", "app", "pageMetadata"];
 
 function sitemap(routes) {
   requireValue(routes.length && routes.length <= 50000 &&
@@ -136,7 +137,7 @@ export function discovery(site, policy, routes, { origin, mount }) {
       outcomes[id] = { status: "not_applicable", evidence: { reviewed: true } };
     }
   }
-  const context = { pages, selected, site, base: site.base, generatedAt: policy.generatedAt, origin };
+  const context = { pages, selected, site, base: site.base, generatedAt: policy.generatedAt, origin, mount };
   const controls = {};
   if (Object.hasOwn(options, "trust")) {
     const text = trustText(options.trust, context);
@@ -155,6 +156,11 @@ export function discovery(site, policy, routes, { origin, mount }) {
     requireValue(delivery !== "well-known" || policy.originRoot, "Origin authority required for W18");
     controls.tdm = { delivery, headers: reservation(options.tdm, context) };
     outcomes.W18 = { status: "generated", evidence: { delivery } };
+  }
+  if (Object.hasOwn(options, "app") || Object.hasOwn(options, "pageMetadata")) {
+    const overlay = pageHead(options, context);
+    for (const file of overlay.files) files.push(file);
+    Object.assign(outcomes, overlay.outcomes);
   }
   if (Object.hasOwn(options, "indexNow")) {
     const { path, body, plan } = indexNow(options.indexNow, { base: site.base, routes });

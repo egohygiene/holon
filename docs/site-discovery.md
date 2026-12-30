@@ -46,6 +46,8 @@ and file metadata. Keep the source, evidence and manifest out of the web root.
 | `security` | Origin `/.well-known/security.txt` | A monitored HTTPS reporting route and a UTC expiry after the build, less than a year away. Recheck at delivery. |
 | `ads`, `appAds` | Origin `/ads.txt`, `/app-ads.txt` | Separate review for each. Require a SHA-256 reference to the reviewed decision. Only explicit absence or the IAB no-seller sentinel is supported. |
 
+Use [staged page metadata](site-manifest.md) to link existing PNGs,
+generate a manifest or add source-backed WebPage and Open Graph metadata.
 For trust declarations, public guides, data mining preferences, a local
 IndexNow change plan and public APIs, see [publisher controls](publisher-controls.md).
 

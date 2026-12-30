@@ -6,6 +6,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
 
+import { fixturePng } from "../fixtures/publication/marker.mjs";
 import { humans } from "../../tools/publication/humans.mjs";
 import { select } from "../../tools/publication/negotiate.mjs";
 import { inspect, publish, verify } from "../../tools/publication/publish.mjs";
@@ -304,8 +305,11 @@ test("CLI stages only reviewed files and rejects overwrites, drift and excess ro
     writeFileSync(join(output, "public", "llms-full.txt"), "stale");
     assert.throws(() => run("verify", output), /stale/);
     put("dist/robots.txt", "manual crawler preferences");
+    put("dist/images/guide.png", fixturePng());
     const extended = { ...policy, discovery: {
       schema: "holon.discovery/v1", sitemap: true, indexNow: { key: "fixture-key", previous: [] },
+      app: { name: "Site", start: "docs/", icons: [{ path: "images/guide.png" }] },
+      pageMetadata: { structured: true },
       trust: {
         approval: "f".repeat(64), expires: "2027-07-01T00:00:00Z",
         facts: [{ key: "contact", value: "https://site.test/contact" }],
@@ -322,6 +326,11 @@ test("CLI stages only reviewed files and rejects overwrites, drift and excess ro
     run("build", extra);
     run("verify", extra);
     assert.equal(readFileSync(join(extra, "_redirects"), "utf8"), "/trust.txt /.well-known/trust.txt 301\n");
+    assert.ok(readFileSync(join(extra, "public", "docs", "index.html"), "utf8").includes("site.webmanifest"));
+    assert.equal(readFileSync(join(root, "dist", "docs", "index.html"), "utf8"), input.html["docs/"]);
+    put("dist/images/guide.png", new Uint8Array(10));
+    assert.throws(() => run("verify", extra), /PNG/);
+    put("dist/images/guide.png", fixturePng());
     writeFileSync(join(extra, "_redirects"), "wrong direction");
     assert.throws(() => run("verify", extra), /redirect drift/);
     put("dist/fixture-key.txt", "owned");

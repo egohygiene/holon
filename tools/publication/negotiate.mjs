@@ -83,9 +83,9 @@ export function negotiate(accept, vary = "", available = true) {
   };
 }
 
-export function alternateLink(url, feeds = []) {
+export function alternateLink(url, feeds = [], pageLinks = []) {
   const markdown = "<" + url + '>; rel="alternate"; type="text/markdown"';
-  return { Link: [markdown, ...feeds].join(", ") };
+  return { Link: [markdown, ...feeds, ...pageLinks].join(", ") };
 }
 
 export function markdownHeaders(canonical) {
@@ -115,7 +115,7 @@ export function select(row, accept, vary) {
       Vary: fields,
       ...(row.kind === "markdown" ? row.tdm : {}),
       ...(markdown ? { ...markdownHeaders(row.canonical), "Content-Location": location } : {
-        ...(row.kind === "markdown" ? alternateLink(location, row.feedLinks) : {}),
+        ...(row.kind === "markdown" ? alternateLink(location, row.feedLinks, row.pageLinks) : {}),
         "Content-Type": "text/html; charset=utf-8",
         "Cache-Control": "public, no-cache",
       }),

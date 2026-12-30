@@ -40,7 +40,7 @@ export function indexNow(config, { base, routes }) {
   }
   const current = new Map();
   for (const row of routes) {
-    if (row.kind === "markdown") addPublicRow(current, base, row.canonical, row.html?.sha256);
+    if (row.kind === "markdown") addPublicRow(current, base, row.canonical, (row.stagedHtml ?? row.html)?.sha256);
   }
 
   const path = "/" + key + ".txt";
