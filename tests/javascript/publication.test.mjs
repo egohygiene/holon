@@ -304,13 +304,29 @@ test("CLI stages only reviewed files and rejects overwrites, drift and excess ro
     writeFileSync(join(output, "public", "llms-full.txt"), "stale");
     assert.throws(() => run("verify", output), /stale/);
     put("dist/robots.txt", "manual crawler preferences");
-    const extended = { ...policy, discovery: { schema: "holon.discovery/v1", sitemap: true } };
+    const extended = { ...policy, discovery: {
+      schema: "holon.discovery/v1", sitemap: true, indexNow: { key: "fixture-key", previous: [] },
+      trust: {
+        approval: "f".repeat(64), expires: "2027-07-01T00:00:00Z",
+        facts: [{ key: "contact", value: "https://site.test/contact" }],
+      },
+    } };
+    // Keep the simulated review window current for the CLI delivery check.
+    const now = new Date();
+    extended.generatedAt = new Date(now.getTime() - 86400000).toISOString().slice(0, 19) + "Z";
+    extended.discovery.trust.expires = new Date(now.getTime() + 86400000).toISOString().slice(0, 19) + "Z";
     writeFileSync(policyPath, JSON.stringify(extended));
     const approvedPublic = JSON.parse(run("inspect")).fingerprint;
     writeFileSync(policyPath, JSON.stringify({ ...extended, approvedPublic }));
     const extra = join(work, "extended");
     run("build", extra);
     run("verify", extra);
+    assert.equal(readFileSync(join(extra, "_redirects"), "utf8"), "/trust.txt /.well-known/trust.txt 301\n");
+    writeFileSync(join(extra, "_redirects"), "wrong direction");
+    assert.throws(() => run("verify", extra), /redirect drift/);
+    put("dist/fixture-key.txt", "owned");
+    assert.throws(() => run("inspect"), /Existing IndexNow/);
+    rmSync(join(root, "dist", "fixture-key.txt"));
     assert.equal(readFileSync(join(root, "dist", "robots.txt"), "utf8"), "manual crawler preferences");
     put("dist/sitemap.xml", "site-owned sitemap");
     assert.throws(() => run("inspect"), /Existing discovery file/);

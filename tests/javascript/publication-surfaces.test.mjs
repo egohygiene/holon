@@ -161,6 +161,9 @@ test("regulated records and rights choices require their own evidence", () => {
   assert.equal(result.blocked.tdm, "rights-choice");
   input.overrides.tdm.reservation = "reserved";
   assert.ok(renderSurfaces(manifest(), input).files["/legal/text-and-data-mining/index.html"].includes("reserved"));
+  const source = { ...manifest(), tdm: { delivery: "headers", headers: { "tdm-reservation": "0" } } };
+  assert.equal(renderSurfaces(source, input).blocked.tdm, "conflicting-rights");
+  assert.equal(renderSurfaces(source, input).metadata.tdm, undefined);
 });
 
 test("trust states are distinct, dated and never silently upgraded", () => {

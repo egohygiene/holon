@@ -175,6 +175,13 @@ export function renderSurfaces(manifest, profile) {
     const own = Object.hasOwn(profile.overrides ?? {}, id);
     const page = own ? profile.overrides[id] : profile.defaults?.[id];
     const failure = reason(id, page, profile, today);
+    if (!failure && id === "tdm" && manifest.tdm) {
+      const value = page.reservation === "reserved" ? "1" : "0";
+      if (manifest.tdm.headers?.["tdm-reservation"] !== value) {
+        blocked[id] = "conflicting-rights";
+        continue;
+      }
+    }
     if (failure) blocked[id] = failure;
     else if (id !== "legal" && routes[id].startsWith("legal/") && !active.has("legal")) {
       blocked[id] = "legal-index";

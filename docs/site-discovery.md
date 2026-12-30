@@ -26,7 +26,7 @@ before `inspect`. Both paths must exist in the checked documentation build.
 }
 ```
 
-The [complete synthetic fixture](../tests/fixtures/publication/discovery.json)
+The [basic synthetic fixture](../tests/fixtures/publication/discovery.json)
 shows the shape of the inner object. Never use its example consent, host,
 dates, advertising reviews or crawl preferences in production. Review the
 source, route list, changes and declared facts before recording the new
@@ -45,6 +45,9 @@ and file metadata. Keep the source, evidence and manifest out of the web root.
 | `humans` | Origin `/humans.txt` | [One reviewed attribution record](human-attribution.md) shared with the repository. Omit it when people or credits lack consent. |
 | `security` | Origin `/.well-known/security.txt` | A monitored HTTPS reporting route and a UTC expiry after the build, less than a year away. Recheck at delivery. |
 | `ads`, `appAds` | Origin `/ads.txt`, `/app-ads.txt` | Separate review for each. Require a SHA-256 reference to the reviewed decision. Only explicit absence or the IAB no-seller sentinel is supported. |
+
+For trust declarations, public guides, data mining preferences, a local
+IndexNow change plan and public APIs, see [publisher controls](publisher-controls.md).
 
 “Site” is relative to the canonical base, including any subdirectory.
 “Origin” requires `originRoot: true` and reviewed control of the entire
@@ -74,14 +77,14 @@ Compare [IAB guidance](https://iabtechlab.com/ads-txt/) and
 
 Run `node --test tests/javascript/publication*.test.mjs`. Then run the
 [CLI](public-markdown.md#try-it-locally) on both site variants with their
-own selected routes. Review `manifest.json`, `_headers` and the exact files
+own selected routes. Review `manifest.json`, `_headers`, any `_redirects` and the exact files
 in `public/`. The W01–W25 inventory distinguishes generated, absent, explicitly
 inapplicable and deferred work. A successful generation proves only that the
 selected files were staged. The documentation sitemap excludes non-docs
 surfaces. Inspect any native sitemap and resolve duplicate ownership.
 
 Generation uses the fixed build clock. CLI verification additionally checks
-the current security reporting window. A programmatic adopter should pass
+the current security reporting and publisher review windows. A programmatic adopter should pass
 its UTC delivery instant as the fourth argument to `verify`. An omitted
 instant checks reproducibility only. For withdrawal, remove the option or
 record, review again, rebuild into an empty directory and retire old files,
