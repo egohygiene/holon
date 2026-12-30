@@ -46,7 +46,7 @@ and file metadata. Keep the source, evidence and manifest out of the web root.
 | `security` | Origin `/.well-known/security.txt` | A monitored HTTPS reporting route and a UTC expiry after the build, less than a year away. Recheck at delivery. |
 | `cats` | Origin `/.well-known/cats.txt` | Explicit experimental draft selection with reviewed cat facts or a record of missing facts. |
 | `aiCrawler` | No public output | A reviewed record of the missing W25 contract. |
-| `ads`, `appAds` | Origin `/ads.txt`, `/app-ads.txt` | Separate review for each. Require a SHA-256 reference to the reviewed decision. Only explicit absence or the IAB no-seller sentinel is supported. |
+| `ads`, `appAds` | Origin `/ads.txt`, `/app-ads.txt` | Separate reviews for absence, the IAB no-seller sentinel or [authorized inventory](advertising.md). |
 
 Use [staged page metadata](site-manifest.md) to link existing PNGs,
 generate a manifest or add source-backed WebPage and Open Graph metadata.
@@ -71,9 +71,9 @@ using HTTP Link. When a client needs in-document autodiscovery, integrate
 equivalent typed links in the site's template before rechecking the build.
 
 A review of `not_applicable` produces no advertising file. Only an intentional
-`no_authorized_sellers` declaration generates the reserved sentinel. Confirm
-developer domain bindings independently for app stores. Seller records and
-directives require separately reviewed relationships and are rejected here.
+`no_authorized_sellers` declaration generates the reserved sentinel. For
+`authorized_sellers`, [match each account to advertising-system evidence](advertising.md)
+and verify developer domain bindings for app stores. Directives are unsupported.
 Compare [IAB guidance](https://iabtechlab.com/ads-txt/) and
 [RFC 9116](https://www.rfc-editor.org/rfc/rfc9116.html) before adoption.
 

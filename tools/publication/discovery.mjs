@@ -6,6 +6,7 @@ import { indexNow } from "./indexnow.mjs";
 import { pageHead } from "./page-head.mjs";
 import { feeds } from "./feeds.mjs";
 import { humans } from "./humans.mjs";
+import { sellerText } from "./sellers.mjs";
 import { requireValue, sha256 } from "./source.mjs";
 
 const optional = ["sitemap", "crawl", "index", "updates", "humans", "security", "ads", "appAds",
@@ -80,8 +81,7 @@ function security(record, generatedAt, origin) {
     origin + "/.well-known/security.txt\n";
 }
 
-// v1 intentionally has no field for sellers. Absent declarations never imply
-// a commercial relationship. Evidence IDs stay in the local review input.
+// Absence and the reserved sentinel never imply a seller relationship.
 function noSellers(value) {
   fields(value, ["state", "review"]);
   requireValue(["not_applicable", "no_authorized_sellers"].includes(value.state) &&
@@ -132,7 +132,12 @@ export function discovery(site, policy, routes, { origin, mount }) {
   }
   for (const [name, id, path] of [["ads", "W22", "ads.txt"], ["appAds", "W23", "app-ads.txt"]]) {
     if (!Object.hasOwn(options, name)) continue;
-    if (noSellers(options[name])) {
+    const record = options[name];
+    if (record?.state === "authorized_sellers") {
+      const body = sellerText(record, { origin, generatedAt: policy.generatedAt, app: id === "W23" });
+      add(id, path, "text/plain", body, "origin");
+      Object.assign(outcomes[id].evidence, { sellers: record.sellers.length, expires: record.expires });
+    } else if (noSellers(record)) {
       add(id, path, "text/plain", "placeholder.example.com, placeholder, DIRECT, placeholder\n", "origin");
     } else {
       outcomes[id] = { status: "not_applicable", evidence: { reviewed: true } };
