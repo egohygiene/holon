@@ -1,0 +1,326 @@
+{
+  "schema": "holon.litdb-source-check/v1",
+  "observed": "2026-12-30T02:56:33Z",
+  "environment": {
+    "runtime": "Isolated V8, in-memory compiler host and drivers",
+    "litdb": "litdb/litdb@987f378538e12a08266d691734fd184061d6fde1",
+    "typescript": "5.6.3",
+    "sqlite": "3.54.1",
+    "engine": "sql-js/sql.js@3067bdf1a0e292d5ad2bf2835358a5379fe878b4 dist/sql-asm.js",
+    "timer": "Date.now, whole milliseconds",
+    "native": false
+  },
+  "checks": {
+    "baseline": "passed",
+    "litdb": "passed",
+    "dialect": "sqlite",
+    "assertions": 106,
+    "repeatAssertions": 104,
+    "repeatGeneratedSqlMatched": true,
+    "strictDiagnostics": 0,
+    "expectedTypeErrors": [
+      "unknown column",
+      "unknown enum",
+      "nullable note"
+    ]
+  },
+  "measurements": {
+    "unit": "ms per batch",
+    "warmupBatches": 1,
+    "times": {
+      "lookup": {
+        "iterations": 25,
+        "direct": [
+          10,
+          10,
+          10,
+          9,
+          10
+        ],
+        "litdb": [
+          11,
+          11,
+          10,
+          10,
+          10
+        ]
+      },
+      "page": {
+        "iterations": 25,
+        "direct": [
+          25,
+          25,
+          26,
+          26,
+          25
+        ],
+        "litdb": [
+          27,
+          27,
+          26,
+          27,
+          26
+        ]
+      },
+      "join": {
+        "iterations": 25,
+        "direct": [
+          69,
+          69,
+          85,
+          84,
+          81
+        ],
+        "litdb": [
+          69,
+          72,
+          81,
+          72,
+          79
+        ]
+      },
+      "count": {
+        "iterations": 25,
+        "direct": [
+          28,
+          27,
+          27,
+          28,
+          28
+        ],
+        "litdb": [
+          29,
+          28,
+          29,
+          28,
+          29
+        ]
+      },
+      "transaction": {
+        "iterations": 5,
+        "direct": [
+          3,
+          3,
+          2,
+          3,
+          3
+        ],
+        "litdb": [
+          2,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      "bulk": {
+        "iterations": 5,
+        "direct": [
+          39,
+          44,
+          44,
+          42,
+          46
+        ],
+        "litdb": [
+          40,
+          44,
+          48,
+          45,
+          46
+        ]
+      }
+    }
+  },
+  "generated": {
+    "sqlite": {
+      "interpolation": [
+        "omitted",
+        "omitted",
+        "omitted",
+        "threw"
+      ],
+      "queries": {
+        "lookup": {
+          "sql": "SELECT \"id\", \"label\", \"note\", \"state\"\n  FROM \"tasks\"\n WHERE \"id\" = $id",
+          "parameters": [
+            "id"
+          ]
+        },
+        "matching": {
+          "sql": "SELECT \"id\"\n  FROM \"tasks\"\n WHERE \"label\" = $label",
+          "parameters": [
+            "label"
+          ]
+        },
+        "page": {
+          "sql": "SELECT \"id\", \"label\"\n  FROM \"tasks\"\n WHERE \"state\" = $state\n ORDER BY \"id\"\n LIMIT $limit OFFSET $offset",
+          "parameters": [
+            "limit",
+            "offset",
+            "state"
+          ]
+        },
+        "join": {
+          "sql": "SELECT p.\"title\", t.\"label\" FROM \"projects\" p\n      LEFT JOIN \"tasks\" t ON t.\"project\" = p.\"id\" ORDER BY p.\"id\", t.\"id\"",
+          "parameters": []
+        },
+        "count": {
+          "sql": "SELECT p.\"id\",\n      (SELECT COUNT(*) FROM \"tasks\" t WHERE t.\"project\" = p.\"id\" AND t.\"state\" = $state) AS total\n      FROM \"projects\" p ORDER BY p.\"id\"",
+          "parameters": [
+            "state"
+          ]
+        },
+        "insert": {
+          "sql": "INSERT INTO \"tasks\" (id, project, label, note, state)\n      VALUES ($id, $project, $label, $note, $state)",
+          "parameters": [
+            "id",
+            "label",
+            "note",
+            "project",
+            "state"
+          ]
+        },
+        "update": {
+          "sql": "UPDATE \"tasks\" SET \"note\" = $note\n WHERE \"id\" = $id",
+          "parameters": [
+            "id",
+            "note"
+          ]
+        },
+        "remove": {
+          "sql": "DELETE FROM \"tasks\"\n WHERE \"id\" = $id",
+          "parameters": [
+            "id"
+          ]
+        }
+      }
+    },
+    "postgres": {
+      "interpolation": [
+        "omitted",
+        "omitted",
+        "omitted",
+        "threw"
+      ],
+      "queries": {
+        "lookup": {
+          "sql": "SELECT \"id\", \"label\", \"note\", \"state\"\n  FROM \"tasks\"\n WHERE \"id\" = $id",
+          "parameters": [
+            "id"
+          ]
+        },
+        "matching": {
+          "sql": "SELECT \"id\"\n  FROM \"tasks\"\n WHERE \"label\" = $label",
+          "parameters": [
+            "label"
+          ]
+        },
+        "page": {
+          "sql": "SELECT \"id\", \"label\"\n  FROM \"tasks\"\n WHERE \"state\" = $state\n ORDER BY \"id\"\n LIMIT $limit OFFSET $offset",
+          "parameters": [
+            "limit",
+            "offset",
+            "state"
+          ]
+        },
+        "join": {
+          "sql": "SELECT p.\"title\", t.\"label\" FROM \"projects\" p\n      LEFT JOIN \"tasks\" t ON t.\"project\" = p.\"id\" ORDER BY p.\"id\", t.\"id\"",
+          "parameters": []
+        },
+        "count": {
+          "sql": "SELECT p.\"id\",\n      (SELECT COUNT(*) FROM \"tasks\" t WHERE t.\"project\" = p.\"id\" AND t.\"state\" = $state) AS total\n      FROM \"projects\" p ORDER BY p.\"id\"",
+          "parameters": [
+            "state"
+          ]
+        },
+        "insert": {
+          "sql": "INSERT INTO \"tasks\" (id, project, label, note, state)\n      VALUES ($id, $project, $label, $note, $state)",
+          "parameters": [
+            "id",
+            "label",
+            "note",
+            "project",
+            "state"
+          ]
+        },
+        "update": {
+          "sql": "UPDATE \"tasks\" SET \"note\" = $note\n WHERE \"id\" = $id",
+          "parameters": [
+            "id",
+            "note"
+          ]
+        },
+        "remove": {
+          "sql": "DELETE FROM \"tasks\"\n WHERE \"id\" = $id",
+          "parameters": [
+            "id"
+          ]
+        }
+      }
+    },
+    "mysql": {
+      "interpolation": [
+        "omitted",
+        "omitted",
+        "omitted",
+        "threw"
+      ],
+      "queries": {
+        "lookup": {
+          "sql": "SELECT `id`, `label`, `note`, `state`\n  FROM `tasks`\n WHERE `id` = $id",
+          "parameters": [
+            "id"
+          ]
+        },
+        "matching": {
+          "sql": "SELECT `id`\n  FROM `tasks`\n WHERE `label` = $label",
+          "parameters": [
+            "label"
+          ]
+        },
+        "page": {
+          "sql": "SELECT `id`, `label`\n  FROM `tasks`\n WHERE `state` = $state\n ORDER BY `id`\n LIMIT $offset, $limit",
+          "parameters": [
+            "limit",
+            "offset",
+            "state"
+          ]
+        },
+        "join": {
+          "sql": "SELECT p.`title`, t.`label` FROM `projects` p\n      LEFT JOIN `tasks` t ON t.`project` = p.`id` ORDER BY p.`id`, t.`id`",
+          "parameters": []
+        },
+        "count": {
+          "sql": "SELECT p.`id`,\n      (SELECT COUNT(*) FROM `tasks` t WHERE t.`project` = p.`id` AND t.`state` = $state) AS total\n      FROM `projects` p ORDER BY p.`id`",
+          "parameters": [
+            "state"
+          ]
+        },
+        "insert": {
+          "sql": "INSERT INTO `tasks` (id, project, label, note, state)\n      VALUES ($id, $project, $label, $note, $state)",
+          "parameters": [
+            "id",
+            "label",
+            "note",
+            "project",
+            "state"
+          ]
+        },
+        "update": {
+          "sql": "UPDATE `tasks` SET `note` = $note\n WHERE `id` = $id",
+          "parameters": [
+            "id",
+            "note"
+          ]
+        },
+        "remove": {
+          "sql": "DELETE FROM `tasks`\n WHERE `id` = $id",
+          "parameters": [
+            "id"
+          ]
+        }
+      }
+    }
+  }
+}

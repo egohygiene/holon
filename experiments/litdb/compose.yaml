@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:17.12-alpine3.25
+    environment:
+      POSTGRES_DB: holon_lab
+      POSTGRES_USER: holon_lab
+      POSTGRES_PASSWORD: ${HOLON_LAB_PASSWORD:?Set a disposable local password}
+    ports:
+      - "127.0.0.1:55432:5432"
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "holon_lab", "-d", "holon_lab"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
