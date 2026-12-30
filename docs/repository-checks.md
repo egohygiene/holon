@@ -59,3 +59,33 @@ Both commands return 0 for a completed observation, even with differences.
 Exit 2 means the review could not run, including malformed input, wrong policy
 digest or a Git listing exceeding 64 MiB. Test from the Holon root with
 `node --test tests/javascript/repository-checks.test.mjs`.
+
+## Exercise a disposable consumer
+
+From the Holon root with Python 3.12, Git, Node 24 and a local Hygiene
+checkout at the policy revision above, set `HYGIENE` to its absolute path
+and run
+
+```sh
+python3 -B tools/check_repository_checks_fixture.py --hygiene-source "$HYGIENE"
+```
+
+The [fixture](../tools/check_repository_checks_fixture.py) selects only
+`repository-checks` among the optional developer profiles and uses the same
+synthetic Aether projection as the other developer profile tests. It creates
+its own temporary Git worktree with a staged file, root and nested ignore
+rules, an exclusion in Git metadata and a consumer-owned release configuration.
+It never runs against a supplied consumer or installs a hook.
+
+A successful run verifies the repeated plan is a no-op. Both **rendered**
+commands must preserve the worktree, Git index and Holon state. The history
+review checks one shared type against the exact policy bytes and rejects a
+changed copy. The ignore review expects two untracked matches, one tracked
+match and a hidden source probe. The fixture refuses removal with a local
+edit, restores the sample bytes, checks that removal deletes only the two
+profile outputs and rolls both renders back. Recovery backups remain inside
+the temporary directory until cleanup. A failed check exits nonzero.
+
+This exercises a local toolchain and synthetic data. It provides no evidence
+about another machine's ignore configuration, the actual consumer's release
+rules, a live hook installation or approval of the proposed policy.
