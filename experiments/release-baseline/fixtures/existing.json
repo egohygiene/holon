@@ -1,0 +1,14 @@
+{
+  "repository": "other-lab/atlas",
+  "profile": "workspace",
+  "files": {
+    ".egohygiene/release.json": "{\n  \"schema_version\": \"egohygiene.repository-release/v1\",\n  \"repository\": {\n    \"id\": \"other-lab/atlas\",\n    \"lifecycle\": \"active\",\n    \"release_profile\": \"workspace\"\n  },\n  \"release\": {\n    \"state\": \"unreleased\",\n    \"tag_prefix\": \"v\",\n    \"immutable_tags\": true,\n    \"major_alias\": \"disabled\"\n  },\n  \"changelog\": {\n    \"path\": \"CHANGELOG.md\",\n    \"format\": \"keep-a-changelog/1.1\",\n    \"unreleased_heading\": \"Unreleased\"\n  },\n  \"components\": [\n    {\n      \"id\": \"atlas-core\",\n      \"kind\": \"crate\",\n      \"version_authority\": {\n        \"kind\": \"cargo-manifest\",\n        \"path\": \"Cargo.toml\",\n        \"selector\": \"package.version\"\n      }\n    },\n    {\n      \"id\": \"atlas-sdk\",\n      \"kind\": \"npm-package\",\n      \"version_authority\": {\n        \"kind\": \"package-json\",\n        \"path\": \"web/package.json\",\n        \"selector\": \"version\"\n      }\n    }\n  ],\n  \"delivery\": {\n    \"channels\": [\n      {\n        \"kind\": \"github-release\",\n        \"state\": \"unavailable\"\n      }\n    ]\n  },\n  \"evidence\": {\n    \"source\": \"required\",\n    \"change\": \"required\",\n    \"provenance\": \"required\",\n    \"sbom\": \"unavailable\",\n    \"signature\": \"unavailable\",\n    \"rollback\": {\n      \"strategy\": \"revert-and-successor-tag\",\n      \"instructions\": \"Keep the authored changelog and reviewed versions. Revert the consumer change if no artifacts were published.\"\n    }\n  },\n  \"automation\": {\n    \"taskfile_path\": \"Taskfile.yml\",\n    \"tasks\": {\n      \"plan\": \"release:plan\",\n      \"prepare\": \"release:prepare\",\n      \"verify\": \"release:verify\",\n      \"publish\": \"release:publish\"\n    },\n    \"github\": {\n      \"manual_dispatch_required\": true,\n      \"workflow_path\": \".github/workflows/prepare.yml\",\n      \"state\": \"planned\"\n    }\n  }\n}\n",
+    "Cargo.toml": "[package]\nname = \"atlas-core\"\nversion = \"0.1.0\"\n",
+    "web/package.json": "{\"name\":\"@other-lab/atlas-sdk\",\"version\":\"0.2.0\",\"private\":true}\n",
+    "CHANGELOG.md": "# Changes\n\n## [Unreleased]\n\n### Added\n\n- Local notes for the SDK.\n\n## [0.1.0] - 2026-02-01\n\n### Added\n\n- First local trial.\n",
+    "Taskfile.yml": "version: '3'\ntasks:\n  docs:\n    cmds: [echo docs]\n",
+    ".releaserc.json": "{\"branches\":[\"trunk\"]}\n",
+    ".github/workflows/legacy.yml": "on: [push]\njobs:\n  legacy:\n    runs-on: ubuntu-latest\n    steps:\n      - run: echo 'would run semantic-release'\n",
+    "NOTES.md": "Retain the local migration instructions.\n"
+  }
+}
