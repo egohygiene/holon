@@ -684,6 +684,16 @@ class OrganizationPlanTests(unittest.TestCase):
             organization.write_plan(link, plan, protected_roots=[])
         self.assertEqual(snapshot(self.root), before)
 
+    def test_local_visibility_cannot_reclassify_profile_before_runtime(self):
+        for visibility in ("public", "internal", "private"):
+            case = SyntheticOrganization(self.root / visibility, self.native, visibility=visibility)
+            self.assertEqual(case.build()["visibility"], visibility)
+            for label in sorted({"public", "internal", "private"} - {visibility}):
+                with self.subTest(profile=visibility, intent=label), patch.object(
+                        organization, "_runtime", side_effect=AssertionError("runtime read")):
+                    case.intents["visibility"] = label
+                    self.rejected("ORG-INTENT-VISIBILITY", case.build)
+
     def test_private_projection_and_cli_diagnostics_never_echo_values_or_paths(self):
         self.case.intents["visibility"] = "private"
         self.rejected("ORG-PRIVATE-PROJECTION", lambda: organization.build_organization_plan(
