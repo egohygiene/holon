@@ -1,0 +1,39 @@
+{
+  "schema": "holon.repository-checks/v1",
+  "version": "1.0.0",
+  "mode": "observe",
+  "history": {
+    "policy": "egohygiene/hygiene@ff4abbb19da40e73aeb0a83a9b0b904ef6faabed",
+    "version": "1.0.0-alpha.1",
+    "sha256": "0a0076e9f80787fc4660cf522ea9f3068ace4525eaca0e175bd8cc21a755a014",
+    "path": "catalog/change-history-policy.json",
+    "adapters": "egohygiene/egolint@caab2b743a8d7b9fa4818c7fa4a52a3a7a296064",
+    "integrations": {
+      "commitizen": "integrations/change-history/commitizen.cjs",
+      "commitlint": "integrations/change-history/commitlint.config.cjs",
+      "pr_title": "integrations/change-history/check-pr-title.cjs",
+      "commit_message": "integrations/change-history/commit-msg.example.sh"
+    },
+    "consumer_controls": [
+      "agent instructions",
+      "local scopes and aliases",
+      "CI event selection",
+      "release strategy and approval"
+    ]
+  },
+  "ignores": {
+    "composition": "empathy.gitignore/v1",
+    "source": "egohygiene/empathy@b44f798bb49259f9f48416b4ffebde1103e135c0",
+    "catalog_sha256": "c3a74a7acc2cda2644e8ef21e7ef1b4dcde928c9e781937d849e834b2067919c",
+    "protected_examples": [
+      ".env",
+      "node_modules/holon-probe/index.js"
+    ],
+    "visible_examples": [
+      "src/holon-probe.ts",
+      "docs/holon-probe.md",
+      "tests/fixtures/holon-probe.json",
+      ".env.example"
+    ]
+  }
+}

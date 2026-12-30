@@ -95,7 +95,7 @@ class DeveloperProfileTests(unittest.TestCase):
                 self.assertNotIn(name, policy["default_capabilities"] + policy["required_capabilities"])
 
     def test_every_combination_is_independent_and_reversible(self):
-        for count in range(4):
+        for count in range(len(PROFILES) + 1):
             for names in itertools.combinations(PROFILES, count):
                 with self.subTest(names=names):
                     manifest = self.resolve(names)
