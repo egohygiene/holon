@@ -1,0 +1,448 @@
+[
+  {
+    "repository": "example/manual",
+    "application": "manual",
+    "stage": "observed",
+    "followUp": 2,
+    "currentRevision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "declaration": {
+      "contract": "holon.search-profile/experimental-v1",
+      "repository": "example/manual",
+      "application": "manual",
+      "owner": "docs-team",
+      "reviewed": "2026-12-29",
+      "reviewDue": "2027-06-01",
+      "profile": "static",
+      "reason": "content",
+      "decisionIssue": 1,
+      "adapter": "build-index",
+      "source": {
+        "owner": "docs-team",
+        "canonical": "articles",
+        "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "projection": {
+        "disposable": true,
+        "version": 1,
+        "idStrategy": "article-id",
+        "idVersion": 1,
+        "scope": "owned-generated-only"
+      },
+      "visibility": "public",
+      "enforcement": "public-build",
+      "clientCredentials": "none",
+      "capability": {
+        "query": "supported",
+        "filter": "unsupported",
+        "facet": "unsupported",
+        "sort": "unsupported",
+        "highlight": "unsupported",
+        "locale": "unknown",
+        "pagination": "unsupported"
+      },
+      "freshnessSeconds": 3600,
+      "lagSeconds": 600,
+      "offline": "unavailable",
+      "stale": "unavailable",
+      "outage": "unavailable",
+      "tasks": {
+        "validate": "index-validate",
+        "rebuild": "index-rebuild",
+        "migrate": "index-migrate",
+        "rollback": "index-rollback",
+        "backup": "index-backup",
+        "restore": "index-restore",
+        "teardown": "index-teardown"
+      },
+      "evidence": {
+        "health": "proof-health",
+        "readiness": "proof-readiness",
+        "authorization": "proof-authorization",
+        "scope": "proof-scope",
+        "credentials": "proof-credentials",
+        "deletion": "proof-deletion",
+        "permissionChange": "proof-permission-change",
+        "rebuild": "proof-rebuild",
+        "lifecycle": "proof-lifecycle",
+        "privacyPolicy": "proof-privacy-policy",
+        "queryLogPolicy": "proof-query-log-policy",
+        "keyboard": "proof-keyboard",
+        "focus": "proof-focus",
+        "label": "proof-label",
+        "announcement": "proof-announcement",
+        "relevance": "proof-relevance",
+        "performance": "proof-performance"
+      },
+      "queryLogs": "disabled",
+      "retentionDays": 0
+    },
+    "trial": {
+      "declarationDigest": "2ded643fb13a3c27e0fc2cb3e802560b2971f7c959f6d516a3a692b34b7d8763",
+      "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "lagSeconds": 12,
+      "steps": {
+        "localValidation": [
+          "public-index-only"
+        ],
+        "created": [
+          "alpha-v1"
+        ],
+        "updated": [
+          "alpha-v2"
+        ],
+        "rebuilt": [
+          "alpha-v2"
+        ],
+        "restored": [
+          "alpha-v2"
+        ],
+        "revoked": [],
+        "deleted": [],
+        "afterDeleteRebuild": [],
+        "afterRevocationRebuild": [],
+        "anonymous": [
+          "alpha-v2"
+        ],
+        "otherTenant": [
+          "alpha-v2"
+        ],
+        "browserIndex": [
+          "alpha-v2"
+        ],
+        "clientAdminAccess": [],
+        "draftExposure": [],
+        "sensitiveExposure": [],
+        "privateExposure": [],
+        "unreviewedExposure": [],
+        "outage": [
+          "unavailable"
+        ],
+        "stale": [
+          "unavailable"
+        ],
+        "offline": [
+          "unavailable"
+        ]
+      },
+      "passed": {
+        "health": "proof-health",
+        "readiness": "proof-readiness",
+        "authorization": "proof-authorization",
+        "scope": "proof-scope",
+        "credentials": "proof-credentials",
+        "deletion": "proof-deletion",
+        "permissionChange": "proof-permission-change",
+        "rebuild": "proof-rebuild",
+        "lifecycle": "proof-lifecycle",
+        "privacyPolicy": "proof-privacy-policy",
+        "queryLogPolicy": "proof-query-log-policy",
+        "keyboard": "proof-keyboard",
+        "focus": "proof-focus",
+        "label": "proof-label",
+        "announcement": "proof-announcement",
+        "relevance": "proof-relevance",
+        "performance": "proof-performance"
+      }
+    }
+  },
+  {
+    "repository": "example/notes",
+    "application": "notes",
+    "stage": "observed",
+    "followUp": 3,
+    "currentRevision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "declaration": {
+      "contract": "holon.search-profile/experimental-v1",
+      "repository": "example/notes",
+      "application": "notes",
+      "owner": "docs-team",
+      "reviewed": "2026-12-29",
+      "reviewDue": "2027-06-01",
+      "profile": "embedded",
+      "reason": "local-first",
+      "decisionIssue": 1,
+      "adapter": "local-fts",
+      "source": {
+        "owner": "docs-team",
+        "canonical": "articles",
+        "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "projection": {
+        "disposable": true,
+        "version": 1,
+        "idStrategy": "article-id",
+        "idVersion": 1,
+        "scope": "owned-generated-only"
+      },
+      "visibility": "local-only",
+      "enforcement": "local-isolation",
+      "clientCredentials": "none",
+      "capability": {
+        "query": "supported",
+        "filter": "unsupported",
+        "facet": "unsupported",
+        "sort": "unsupported",
+        "highlight": "unsupported",
+        "locale": "unknown",
+        "pagination": "unsupported"
+      },
+      "freshnessSeconds": 3600,
+      "lagSeconds": 600,
+      "offline": "local",
+      "stale": "unavailable",
+      "outage": "local",
+      "tasks": {
+        "validate": "index-validate",
+        "rebuild": "index-rebuild",
+        "migrate": "index-migrate",
+        "rollback": "index-rollback",
+        "backup": "index-backup",
+        "restore": "index-restore",
+        "teardown": "index-teardown"
+      },
+      "evidence": {
+        "health": "proof-health",
+        "readiness": "proof-readiness",
+        "authorization": "proof-authorization",
+        "scope": "proof-scope",
+        "credentials": "proof-credentials",
+        "deletion": "proof-deletion",
+        "permissionChange": "proof-permission-change",
+        "rebuild": "proof-rebuild",
+        "lifecycle": "proof-lifecycle",
+        "privacyPolicy": "proof-privacy-policy",
+        "queryLogPolicy": "proof-query-log-policy",
+        "keyboard": "proof-keyboard",
+        "focus": "proof-focus",
+        "label": "proof-label",
+        "announcement": "proof-announcement",
+        "relevance": "proof-relevance",
+        "performance": "proof-performance"
+      },
+      "queryLogs": "disabled",
+      "retentionDays": 0
+    },
+    "trial": {
+      "declarationDigest": "9559c159cec863fb56c58dccbaecd5a36f92d5882bd7832726a15e6ab285308d",
+      "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "lagSeconds": 12,
+      "steps": {
+        "localValidation": [
+          "offline-reopen"
+        ],
+        "created": [
+          "alpha-v1"
+        ],
+        "updated": [
+          "alpha-v2"
+        ],
+        "rebuilt": [
+          "alpha-v2"
+        ],
+        "restored": [
+          "alpha-v2"
+        ],
+        "revoked": [],
+        "deleted": [],
+        "afterDeleteRebuild": [],
+        "afterRevocationRebuild": [],
+        "anonymous": [],
+        "otherTenant": [],
+        "browserIndex": [],
+        "clientAdminAccess": [],
+        "draftExposure": [],
+        "sensitiveExposure": [],
+        "privateExposure": [],
+        "unreviewedExposure": [],
+        "outage": [
+          "local"
+        ],
+        "stale": [
+          "unavailable"
+        ],
+        "offline": [
+          "local"
+        ],
+        "otherDevice": []
+      },
+      "passed": {
+        "health": "proof-health",
+        "readiness": "proof-readiness",
+        "authorization": "proof-authorization",
+        "scope": "proof-scope",
+        "credentials": "proof-credentials",
+        "deletion": "proof-deletion",
+        "permissionChange": "proof-permission-change",
+        "rebuild": "proof-rebuild",
+        "lifecycle": "proof-lifecycle",
+        "privacyPolicy": "proof-privacy-policy",
+        "queryLogPolicy": "proof-query-log-policy",
+        "keyboard": "proof-keyboard",
+        "focus": "proof-focus",
+        "label": "proof-label",
+        "announcement": "proof-announcement",
+        "relevance": "proof-relevance",
+        "performance": "proof-performance"
+      }
+    }
+  },
+  {
+    "repository": "example/accounts",
+    "application": "accounts",
+    "stage": "observed",
+    "followUp": 4,
+    "currentRevision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "declaration": {
+      "contract": "holon.search-profile/experimental-v1",
+      "repository": "example/accounts",
+      "application": "accounts",
+      "owner": "docs-team",
+      "reviewed": "2026-12-29",
+      "reviewDue": "2027-06-01",
+      "profile": "service",
+      "reason": "dynamic",
+      "decisionIssue": 1,
+      "adapter": "service-api",
+      "source": {
+        "owner": "docs-team",
+        "canonical": "articles",
+        "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "projection": {
+        "disposable": true,
+        "version": 1,
+        "idStrategy": "article-id",
+        "idVersion": 1,
+        "scope": "owned-generated-only"
+      },
+      "visibility": "tenant",
+      "enforcement": "server",
+      "clientCredentials": "none",
+      "capability": {
+        "query": "supported",
+        "filter": "unsupported",
+        "facet": "unsupported",
+        "sort": "unsupported",
+        "highlight": "unsupported",
+        "locale": "unknown",
+        "pagination": "unsupported"
+      },
+      "freshnessSeconds": 3600,
+      "lagSeconds": 600,
+      "offline": "unavailable",
+      "stale": "unavailable",
+      "outage": "unavailable",
+      "tasks": {
+        "validate": "index-validate",
+        "rebuild": "index-rebuild",
+        "migrate": "index-migrate",
+        "rollback": "index-rollback",
+        "backup": "index-backup",
+        "restore": "index-restore",
+        "teardown": "index-teardown"
+      },
+      "evidence": {
+        "health": "proof-health",
+        "readiness": "proof-readiness",
+        "authorization": "proof-authorization",
+        "scope": "proof-scope",
+        "credentials": "proof-credentials",
+        "deletion": "proof-deletion",
+        "permissionChange": "proof-permission-change",
+        "rebuild": "proof-rebuild",
+        "lifecycle": "proof-lifecycle",
+        "privacyPolicy": "proof-privacy-policy",
+        "queryLogPolicy": "proof-query-log-policy",
+        "keyboard": "proof-keyboard",
+        "focus": "proof-focus",
+        "label": "proof-label",
+        "announcement": "proof-announcement",
+        "relevance": "proof-relevance",
+        "performance": "proof-performance"
+      },
+      "queryLogs": "disabled",
+      "retentionDays": 0
+    },
+    "trial": {
+      "declarationDigest": "83c78c8936a512b06cfe15794e89a15a439c881178fcd54662fd1176fea1c9bd",
+      "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "lagSeconds": 12,
+      "steps": {
+        "localValidation": [
+          "service-reconnect"
+        ],
+        "created": [
+          "alpha-v1"
+        ],
+        "updated": [
+          "alpha-v2"
+        ],
+        "rebuilt": [
+          "alpha-v2"
+        ],
+        "restored": [
+          "alpha-v2"
+        ],
+        "revoked": [],
+        "deleted": [],
+        "afterDeleteRebuild": [],
+        "afterRevocationRebuild": [],
+        "anonymous": [],
+        "otherTenant": [],
+        "browserIndex": [],
+        "clientAdminAccess": [],
+        "draftExposure": [],
+        "sensitiveExposure": [],
+        "privateExposure": [],
+        "unreviewedExposure": [],
+        "outage": [
+          "unavailable"
+        ],
+        "stale": [
+          "unavailable"
+        ],
+        "offline": [
+          "unavailable"
+        ]
+      },
+      "passed": {
+        "health": "proof-health",
+        "readiness": "proof-readiness",
+        "authorization": "proof-authorization",
+        "scope": "proof-scope",
+        "credentials": "proof-credentials",
+        "deletion": "proof-deletion",
+        "permissionChange": "proof-permission-change",
+        "rebuild": "proof-rebuild",
+        "lifecycle": "proof-lifecycle",
+        "privacyPolicy": "proof-privacy-policy",
+        "queryLogPolicy": "proof-query-log-policy",
+        "keyboard": "proof-keyboard",
+        "focus": "proof-focus",
+        "label": "proof-label",
+        "announcement": "proof-announcement",
+        "relevance": "proof-relevance",
+        "performance": "proof-performance"
+      }
+    }
+  },
+  {
+    "repository": "example/landing",
+    "application": "landing",
+    "stage": "observed",
+    "followUp": 5,
+    "currentRevision": null,
+    "declaration": {
+      "contract": "holon.search-profile/experimental-v1",
+      "repository": "example/landing",
+      "application": "landing",
+      "owner": "docs-team",
+      "reviewed": "2026-12-29",
+      "reviewDue": "2027-06-01",
+      "profile": "not-applicable",
+      "reason": "no-corpus",
+      "decisionIssue": 1
+    },
+    "trial": null
+  }
+]
