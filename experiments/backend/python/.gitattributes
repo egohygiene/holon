@@ -1,0 +1,2 @@
+files/service/*.py text eol=lf
+files/service/*.json text eol=lf
