@@ -1,0 +1,142 @@
+{
+  "schema": "holon.prototype-source-comparison/v1",
+  "observed": "2026-12-30",
+  "mode": "read-only snapshot, simulated filesystem",
+  "hostedGeneration": false,
+  "holon": {
+    "repository": "egohygiene/holon",
+    "commit": "77ec2f42468722e38061f1067dc00656399e1223",
+    "directory": "blueprints/react-vite/files",
+    "result": {
+      "schema": "holon.prototype-inspection/v1",
+      "fixture": "b2698157c8304bbbdcd0d05f2d03fbb808b49e17bf6a595ff2801b94f2e4d357",
+      "inspectedSha256": "bccfb9a396c98a7f4d5583e76c5ec50a6cf6f25347131dca6256a30ef99b26b6",
+      "filesRead": 12,
+      "sourceFiles": 4,
+      "testFiles": 1,
+      "dependencies": {
+        "total": 2,
+        "exact": 2
+      },
+      "development": {
+        "total": 10,
+        "exact": 10
+      },
+      "pins": [
+        {
+          "name": "react",
+          "matches": true
+        },
+        {
+          "name": "vite",
+          "matches": true
+        },
+        {
+          "name": "typescript",
+          "matches": true
+        }
+      ],
+      "commands": [
+        "dev",
+        "build",
+        "preview",
+        "test",
+        "typecheck",
+        "lint",
+        "check"
+      ],
+      "lifecycleReview": false,
+      "lockfiles": [
+        "pnpm-lock.yaml"
+      ],
+      "markers": {
+        "navigation": true,
+        "main": true,
+        "skipTarget": true,
+        "about": true,
+        "fallback": true,
+        "focus": true,
+        "identity": true,
+        "neutralSheet": true,
+        "qualityManifest": true
+      },
+      "execution": "none",
+      "requiresReview": [
+        "provenance",
+        "scripts-and-dependencies",
+        "build-and-tests",
+        "browser",
+        "identity",
+        "egolint",
+        "relay",
+        "timing-and-cleanup"
+      ]
+    }
+  },
+  "stackblitz": {
+    "repository": "stackblitz/tpl-lp-developer-tools",
+    "commit": "ab3a699caf0c0f1c5d86b89df7847575bfa5e4fc",
+    "directory": ".",
+    "result": {
+      "schema": "holon.prototype-inspection/v1",
+      "fixture": "b2698157c8304bbbdcd0d05f2d03fbb808b49e17bf6a595ff2801b94f2e4d357",
+      "inspectedSha256": "75140230af44051467472c5739a3505e29adad57b5c36e819403e1094c4633e0",
+      "filesRead": 7,
+      "sourceFiles": 3,
+      "testFiles": 0,
+      "dependencies": {
+        "total": 5,
+        "exact": 0
+      },
+      "development": {
+        "total": 5,
+        "exact": 0
+      },
+      "pins": [
+        {
+          "name": "react",
+          "matches": false
+        },
+        {
+          "name": "vite",
+          "matches": false
+        },
+        {
+          "name": "typescript",
+          "matches": false
+        }
+      ],
+      "commands": [
+        "dev",
+        "build",
+        "preview"
+      ],
+      "lifecycleReview": false,
+      "lockfiles": [
+        "package-lock.json"
+      ],
+      "markers": {
+        "navigation": false,
+        "main": true,
+        "skipTarget": false,
+        "about": false,
+        "fallback": false,
+        "focus": true,
+        "identity": false,
+        "neutralSheet": false,
+        "qualityManifest": false
+      },
+      "execution": "none",
+      "requiresReview": [
+        "provenance",
+        "scripts-and-dependencies",
+        "build-and-tests",
+        "browser",
+        "identity",
+        "egolint",
+        "relay",
+        "timing-and-cleanup"
+      ]
+    }
+  }
+}
