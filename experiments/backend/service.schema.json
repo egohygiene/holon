@@ -1,0 +1,265 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Holon local service trial",
+  "description": "Review metadata for one experimental HTTP service. Commands are for review only.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "status",
+    "adapter",
+    "foundation",
+    "interface",
+    "configuration",
+    "runtime",
+    "commands",
+    "integration",
+    "ownership"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "holon.service-trial/v1alpha1"
+    },
+    "status": {
+      "const": "experimental"
+    },
+    "adapter": {
+      "$ref": "#/$defs/label"
+    },
+    "foundation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "repository_class",
+        "manifest"
+      ],
+      "properties": {
+        "repository_class": {
+          "$ref": "#/$defs/label"
+        },
+        "manifest": {
+          "$ref": "#/$defs/path"
+        }
+      }
+    },
+    "interface": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "protocol",
+        "contract",
+        "format",
+        "health"
+      ],
+      "properties": {
+        "protocol": {
+          "const": "http"
+        },
+        "contract": {
+          "$ref": "#/$defs/path"
+        },
+        "format": {
+          "const": "openapi-3.1"
+        },
+        "health": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "method",
+            "path",
+            "status"
+          ],
+          "properties": {
+            "method": {
+              "const": "GET"
+            },
+            "path": {
+              "type": "string",
+              "pattern": "^/[a-z0-9_-]+$"
+            },
+            "status": {
+              "const": 200
+            }
+          }
+        }
+      }
+    },
+    "configuration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "network",
+        "port",
+        "secrets"
+      ],
+      "properties": {
+        "network": {
+          "const": "loopback-only"
+        },
+        "port": {
+          "const": "explicit-or-ephemeral"
+        },
+        "secrets": {
+          "const": "none"
+        }
+      }
+    },
+    "runtime": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "implementation",
+        "reference",
+        "dependencies",
+        "lock"
+      ],
+      "properties": {
+        "implementation": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$"
+        },
+        "reference": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "dependencies": {
+          "enum": [
+            "standard-library-only",
+            "locked"
+          ]
+        },
+        "lock": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/path"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "oneOf": [
+        {
+          "properties": {
+            "dependencies": {
+              "const": "standard-library-only"
+            },
+            "lock": {
+              "type": "null"
+            }
+          }
+        },
+        {
+          "properties": {
+            "dependencies": {
+              "const": "locked"
+            },
+            "lock": {
+              "$ref": "#/$defs/path"
+            }
+          }
+        }
+      ]
+    },
+    "commands": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "run",
+        "test",
+        "static_check"
+      ],
+      "properties": {
+        "run": {
+          "$ref": "#/$defs/command"
+        },
+        "test": {
+          "$ref": "#/$defs/command"
+        },
+        "static_check": {
+          "$ref": "#/$defs/command"
+        }
+      }
+    },
+    "integration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "containers",
+        "dev_container",
+        "quality",
+        "ci",
+        "deployment"
+      ],
+      "properties": {
+        "containers": {
+          "const": "deferred"
+        },
+        "dev_container": {
+          "const": "realm"
+        },
+        "quality": {
+          "const": "egolint"
+        },
+        "ci": {
+          "const": "relay"
+        },
+        "deployment": {
+          "const": "disabled"
+        }
+      }
+    },
+    "ownership": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "engine",
+        "recovery",
+        "render_source",
+        "files"
+      ],
+      "properties": {
+        "engine": {
+          "const": "holon.materialization-plan/v1"
+        },
+        "recovery": {
+          "const": "rollback"
+        },
+        "render_source": {
+          "$ref": "#/$defs/path"
+        },
+        "files": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "$ref": "#/$defs/path"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "path": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-][A-Za-z0-9_.-]*(/[A-Za-z0-9_-][A-Za-z0-9_.-]*)*$"
+    },
+    "command": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 16,
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9_./:-]+$"
+      }
+    },
+    "label": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{0,63}$"
+    }
+  }
+}

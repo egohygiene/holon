@@ -1,0 +1,69 @@
+{
+  "schema_version": "holon.service-trial/v1alpha1",
+  "status": "experimental",
+  "adapter": "python-stdlib",
+  "foundation": {
+    "repository_class": "product",
+    "manifest": "product.manifest.json"
+  },
+  "interface": {
+    "protocol": "http",
+    "contract": "service/openapi.json",
+    "format": "openapi-3.1",
+    "health": {
+      "method": "GET",
+      "path": "/health",
+      "status": 200
+    }
+  },
+  "configuration": {
+    "network": "loopback-only",
+    "port": "explicit-or-ephemeral",
+    "secrets": "none"
+  },
+  "runtime": {
+    "implementation": "CPython",
+    "reference": "3.12.14",
+    "dependencies": "standard-library-only",
+    "lock": null
+  },
+  "commands": {
+    "run": [
+      "python3",
+      "-I",
+      "-B",
+      "service/server.py"
+    ],
+    "test": [
+      "python3",
+      "-I",
+      "-B",
+      "service/check.py"
+    ],
+    "static_check": [
+      "python3",
+      "-I",
+      "-B",
+      "-m",
+      "tabnanny",
+      "service"
+    ]
+  },
+  "integration": {
+    "containers": "deferred",
+    "dev_container": "realm",
+    "quality": "egolint",
+    "ci": "relay",
+    "deployment": "disabled"
+  },
+  "ownership": {
+    "engine": "holon.materialization-plan/v1",
+    "recovery": "rollback",
+    "render_source": "python/files",
+    "files": {
+      "service/check.py": "7af74e02e62bcb5aaeeb25065bb51ffe3221d6c890a424e59aaa464c1f2f0748",
+      "service/openapi.json": "7f71f85f4f1644417ebac6aab5056fc495c1060d9577ca9b68c61dcf9f32c891",
+      "service/server.py": "bc86342b462d30bf88560bd0d6df575fb523011161d2c3c88f8bcd37a5aa771f"
+    }
+  }
+}

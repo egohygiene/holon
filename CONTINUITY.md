@@ -7,15 +7,15 @@ repository:
   continuity_path: "CONTINUITY.md"
 document:
   status: "active"
-  updated_at: "2026-12-30T20:57:39Z"
+  updated_at: "2026-12-30T21:06:53Z"
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
   superseded_by: null
 scope:
-  purpose: "Identify consumer release ownership, version authorities and possible competing publishers before planning any writes."
+  purpose: "Evaluate a local Python service pack on two disposable product consumers before deciding whether to support a backend profile."
   includes:
-    - "A read-only CLI checks four producer source pins, inventories consumer-owned files, reports conflicts and compares snapshots. It includes an empty internal project and a mixed Rust and npm workspace with a legacy publisher. Every report blocks adoption."
+    - "An experimental HTTP schema and pinned pack provide one loopback health route and OpenAPI 3.1 contract. The clean-room tests use the existing manifest resolver and materialization engine for repeat planning, conflicts, updates and rollback."
     - "Synthetic cases and source checks using public inputs."
   excludes:
     - "Release, deployment, activation, migration and changes in consumer repositories."
@@ -24,10 +24,11 @@ scope:
     - "AGENTS.md"
     - "DECISIONS.md"
     - "ROADMAP.md"
-    - "docs/release-baseline.md"
-    - "experiments/release-baseline/sources.mjs"
-    - "experiments/release-baseline/review.mjs"
-    - ".egohygiene/release.json"
+    - "docs/backend-service-trial.md"
+    - "experiments/backend/service.schema.json"
+    - "experiments/backend/python.json"
+    - "tests/test_backend_trial.py"
+    - "catalog/foundation.json"
   precedence:
     - "user-and-runtime-instructions"
     - "scoped-repository-instructions"
@@ -35,43 +36,41 @@ scope:
     - "canonical-repository-sources"
     - "continuity-checkpoint"
 work:
-  objective: "Identify consumer release ownership, version authorities and possible competing publishers before planning any writes."
+  objective: "Evaluate a local Python service pack on two disposable product consumers before deciding whether to support a backend profile."
   success_conditions:
-    - "Preserve version authority, authored history and local extensions in the review inventory."
-    - "Flag conflicting workflows and drift while keeping release activation gated."
+    - "Rebuild identical consumers with no framework or additional runtime packages."
+    - "Exercise the generated service and preserve authored bytes through updates, drift refusal and recovery."
   active_issue:
     provider: "github"
-    id: "egohygiene/holon#61"
-    url: "https://github.com/egohygiene/holon/issues/61"
+    id: "egohygiene/holon#83"
+    url: "https://github.com/egohygiene/holon/issues/83"
   next:
     kind: "action"
-    id: "review-rel"
-    description: "Run the two documented fixture reviews and compare the file ownership report with the producer contracts before considering materialization."
+    id: "review-backend"
+    description: "Run the four disposable tests on Python 3.12, inspect the plan and verify the loopback service and recovery before selecting another profile."
     readiness: "ready"
     references:
-      - "https://github.com/egohygiene/holon/issues/61"
+      - "https://github.com/egohygiene/holon/issues/83"
       - "https://github.com/egohygiene/holon/issues/116"
+      - "https://github.com/egohygiene/holon/issues/66"
     depends_on: []
 state:
   base:
-    revision: "20a7c4839b775ce076da16d9c8caf068e7e3f569"
-    ref: "refs/heads/feat/sprint-7-search-profiles"
-    verified_at: "2026-12-30T20:57:39Z"
+    revision: "db80b509a4df2a3e266e5ff03fc4c02ac6958c72"
+    ref: "refs/heads/feat/sprint-7-release-baseline-review"
+    verified_at: "2026-12-30T21:06:53Z"
   candidate:
-    branch: "feat/sprint-7-release-baseline-review"
-    revision: "638d6aa7bbf1bf5f74487be1df24446edc4ef8f1"
-    pull_request:
-      provider: "github"
-      id: "egohygiene/holon#133"
-      url: "https://github.com/egohygiene/holon/pull/133"
-    handoff_state: "review-reference-recorded"
+    branch: "feat/sprint-8-backend-trial"
+    revision: "63638564f438bbbe9c08b46c9bf2240d094dc643"
+    pull_request: null
+    handoff_state: "ready-for-review"
   live:
     status: "verified"
-    observed_at: "2026-12-30T20:57:39Z"
+    observed_at: "2026-12-30T21:06:53Z"
     default_branch_revision: "29d0d6cf98673222b9a237f55b42b80935561860"
     issue_state: "open"
-    pull_request_state: "draft"
-    notes: "The candidate revision identifies the draft head before bringing in its updated base. PR #134 merged on main. The three Sprint 7 drafts were open at review. This reconciliation keeps the repository checks and the focused changes to this draft."
+    pull_request_state: "not-applicable"
+    notes: "Pre-PR snapshot. The functional commit precedes the checkpoint commit. Open drafts #131, #132, #133 were verified. Review the stack in order and recheck the direct base after each merge."
   parallel_changes:
     - provider: "github"
       id: "egohygiene/holon#66"
@@ -80,8 +79,8 @@ state:
       id: "egohygiene/holon#116"
       url: "https://github.com/egohygiene/holon/issues/116"
     - provider: "github"
-      id: "egohygiene/holon#83"
-      url: "https://github.com/egohygiene/holon/issues/83"
+      id: "egohygiene/holon#12"
+      url: "https://github.com/egohygiene/holon/issues/12"
     - provider: "github"
       id: "egohygiene/holon#41"
       url: "https://github.com/egohygiene/holon/issues/41"
@@ -89,38 +88,40 @@ state:
       id: "egohygiene/holon#53"
       url: "https://github.com/egohygiene/holon/issues/53"
     - provider: "github"
+      id: "egohygiene/holon#61"
+      url: "https://github.com/egohygiene/holon/issues/61"
+    - provider: "github"
+      id: "egohygiene/holon#134"
+      url: "https://github.com/egohygiene/holon/pull/134"
+    - provider: "github"
       id: "egohygiene/holon#131"
       url: "https://github.com/egohygiene/holon/pull/131"
     - provider: "github"
       id: "egohygiene/holon#132"
       url: "https://github.com/egohygiene/holon/pull/132"
     - provider: "github"
-      id: "egohygiene/holon#134"
-      url: "https://github.com/egohygiene/holon/pull/134"
+      id: "egohygiene/holon#133"
+      url: "https://github.com/egohygiene/holon/pull/133"
 review:
   status: "partial"
-  reviewed_at: "2026-12-30T20:57:39Z"
+  reviewed_at: "2026-12-30T21:06:53Z"
   reviewed_by: "Codex"
   evidence:
-    - command: "V8 with Node, filesystem, process, decoding and SHA-256 shims over tests/javascript/release-baseline.test.mjs and inspect.mjs review, compare and verify-sources"
+    - command: "Brython 3.12.4 in V8 over the three Python sources, isolated HTTP handler and Holon engine with simulated filesystem, Aether, hashing, sockets and standard library dependencies. Ajv and SHA-256 over the declarations and files."
       outcome: "passed"
-      observed_at: "2026-12-30T14:08:50Z"
-      notes: "Eight callbacks and twelve additional CLI cases passed 105 assertions. Matched all four producer source digests, checked two declarations with Ajv and reviewed five Holon files. Its manual candidate workflow was flagged for inspection. The file has read permissions and no publication step."
+      observed_at: "2026-12-30T21:06:53Z"
+      notes: "Three Python files compiled. Five handler responses, two invalid ports and a simulated bind passed. The engine simulation passed two identical installs, no-op, conflict, stale plan, update, edit refusal and rollback checks. Eighteen separate schema, contract and inventory checks passed."
     - command: "GitHub compare_commits and fetch_file against the functional commit"
       outcome: "passed"
-      observed_at: "2026-12-30T14:08:50Z"
-      notes: "Verified the expected 7 paths and their contents against the reviewed source."
-    - command: "node --test tests/javascript/release-baseline.test.mjs"
+      observed_at: "2026-12-30T21:06:53Z"
+      notes: "Verified the expected 9 paths and their contents against the reviewed source."
+    - command: "python3 -B -m unittest discover -s tests -p 'test_backend_trial.py' -v"
       outcome: "not-run"
-      observed_at: "2026-12-30T14:08:50Z"
+      observed_at: "2026-12-30T21:06:53Z"
       notes: "No Cloud shell was available."
-    - command: "V8 over tests/javascript/release-baseline.test.mjs"
-      outcome: "passed"
-      observed_at: "2026-12-30T20:57:39Z"
-      notes: "Eight release test callbacks passed 81 assertions in V8 with Node API shims."
   environment_limitations:
-    - "Cloud shell unavailable. Native suites, local Git status, official continuity checks and hosted CI were not run for this update."
-    - "Empathy #101, Aether #95, Relay #122 and #123, EgoLint #76, actual released inputs, migration review and native verification remain open. Source matches and string checks cannot prove release safety."
+    - "No local Git checkout, native Python or Node test run, official continuity check or hosted CI for this checkpoint."
+    - "Native sockets, clean builds and filesystem recovery still need CPython and the target operating systems. There is no production server, supported adapter or released distribution here."
 privacy:
   classification: "public-repository"
   contains_sensitive_data: false
@@ -147,31 +148,31 @@ Read AGENTS.md. Verify main, the candidate, the [roadmap](https://github.com/ego
 
 ## Current objective and success conditions
 
-Identify consumer release ownership, version authorities and possible competing publishers before planning any writes. See the [review guide](docs/release-baseline.md).
+Evaluate a local Python service pack on two disposable product consumers before deciding whether to support a backend profile. See the [review guide](docs/backend-service-trial.md).
 
 ## State snapshot
 
-The GitHub snapshot covers [draft 133](https://github.com/egohygiene/holon/pull/133) just before integrating its base. PR #134 merged on main. The three Sprint 7 drafts were open at review. This reconciliation keeps the repository checks and the focused changes to this draft.
+Pre-PR snapshot for [issue 83](https://github.com/egohygiene/holon/issues/83). The direct base is [PR 133](https://github.com/egohygiene/holon/pull/133). PR 134 was verified merged. Recheck the actual head after the handoff commit.
 
 ## Completed and material changes
 
-A read-only CLI checks four producer source pins, inventories consumer-owned files, reports conflicts and compares snapshots. It includes an empty internal project and a mixed Rust and npm workspace with a legacy publisher. Every report blocks adoption.
+An experimental HTTP schema and pinned pack provide one loopback health route and OpenAPI 3.1 contract. The clean-room tests use the existing manifest resolver and materialization engine for repeat planning, conflicts, updates and rollback.
 
 ## Validation and review evidence
 
-Eight release test callbacks passed 81 assertions in V8 with Node API shims. Prior source evidence remains in the front matter. Run native checks before relying on this candidate.
+Three Python files compiled. Five handler responses, two invalid ports and a simulated bind passed. The engine simulation passed two identical installs, no-op, conflict, stale plan, update, edit refusal and rollback checks. Eighteen separate schema, contract and inventory checks passed. GitHub readback matched. Native checks and official continuity validation remain pending.
 
 ## Blockers, risks, unknowns, and deferred work
 
-Empathy #101, Aether #95, Relay #122 and #123, EgoLint #76, actual released inputs, migration review and native verification remain open. Source matches and string checks cannot prove release safety. Track unresolved dependencies in #116.
+Native sockets, clean builds and filesystem recovery still need CPython and the target operating systems. There is no production server, supported adapter or released distribution here. Track unresolved dependencies in #116.
 
 ## Next dependency-ready work
 
-Run the two documented fixture reviews and compare the file ownership report with the producer contracts before considering materialization.
+Run the four disposable tests on Python 3.12, inspect the plan and verify the loopback service and recovery before selecting another profile.
 
 ## Parallel changes and reconciliation
 
-Check the base after each of #131, #132 and #133 lands. Retain #134’s optional developer profile and verify its history and ignore commands in a disposable consumer. Keep qualification and owner decisions in #116. The #83 service evaluation is separate.
+Open drafts #131, #132, #133 were verified. Review the stack in order and recheck the direct base after each merge. Preserve the repository checks from #134, the Sprint 7 privacy and producer boundaries, and the separate #83 experiment. Reconcile concurrent handoff edits after each base changes.
 
 ## Privacy and redaction
 
