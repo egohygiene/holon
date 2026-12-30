@@ -1,0 +1,18 @@
+{
+  "schema": "holon.discovery/v1",
+  "cats": {
+    "draft": "draft-catstxt-00",
+    "hub": "docs/",
+    "reference": "ascii-cat-v1",
+    "catName": "Test Cat",
+    "purrLevel": 0,
+    "consent": true,
+    "approval": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+    "expires": "2027-05-01T00:00:00Z"
+  },
+  "aiCrawler": {
+    "state": "blocked_missing_contract",
+    "approval": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "expires": "2027-06-01T00:00:00Z"
+  }
+}

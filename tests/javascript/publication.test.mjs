@@ -328,6 +328,23 @@ test("CLI stages only reviewed files and rejects overwrites, drift and excess ro
     assert.equal(readFileSync(join(extra, "_redirects"), "utf8"), "/trust.txt /.well-known/trust.txt 301\n");
     assert.ok(readFileSync(join(extra, "public", "docs", "index.html"), "utf8").includes("site.webmanifest"));
     assert.equal(readFileSync(join(root, "dist", "docs", "index.html"), "utf8"), input.html["docs/"]);
+    const pilot = experimentalOptions();
+    for (const record of [pilot.cats, pilot.aiCrawler]) record.expires = extended.discovery.trust.expires;
+    writeFileSync(policyPath, JSON.stringify({ ...extended, discovery: pilot }));
+    const digest = JSON.parse(run("inspect")).fingerprint;
+    writeFileSync(policyPath, JSON.stringify({ ...extended, discovery: pilot, approvedPublic: digest }));
+    const preview = join(work, "experimental");
+    run("build", preview);
+    run("verify", preview);
+    const catFile = ".well-known/cats.txt";
+    assert.ok(readFileSync(join(preview, "public", catFile), "utf8").includes("## Cat-Name\r\nTest Cat"));
+    for (const name of [catFile, "ai-crawler.txt"]) {
+      put("dist/" + name, "host-owned");
+      assert.throws(() => run("verify", preview), /Existing discovery file/);
+      assert.equal(readFileSync(join(root, "dist", name), "utf8"), "host-owned");
+      rmSync(join(root, "dist", name));
+    }
+    writeFileSync(policyPath, JSON.stringify({ ...extended, approvedPublic }));
     put("dist/images/guide.png", new Uint8Array(10));
     assert.throws(() => run("verify", extra), /PNG/);
     put("dist/images/guide.png", fixturePng());
@@ -471,4 +488,85 @@ test("rollback removes withdrawn files and rejects stale feed content or headers
   assert.throws(() => verify(site, reviewed, output), /stale/);
   delete output.manifest.headers["/docs/"].Link;
   assert.throws(() => verify(site, reviewed, output), /drift/);
+});
+
+function experimentalOptions() {
+  const path = "../fixtures/publication/experimental.json";
+  return JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"));
+}
+
+test("stage only the reviewed cats.txt at the origin and preserve the W25 blocker", () => {
+  for (const prefix of ["", "project/"]) {
+    const site = siteSuite(fixture("generic", prefix));
+    const discovery = experimentalOptions();
+    const input = approve(site, { discovery });
+    const result = publish(site, input);
+    const { files, manifest } = result;
+    const path = "/.well-known/cats.txt";
+    const lines = [
+      "## Website-Name", "Holon documentation", "", "## Website-Purpose",
+      "Use versioned manifests to resolve capabilities, review a filesystem plan, and materialize only accepted outputs.",
+      "", "## Validation-Image", "```", " /\\_/\\", "( o.o )", " > ^ <", "```",
+      "", "## Cat-Name", "Test Cat", "", "## PurrLevel", "0", "",
+    ];
+    assert.equal(files[path], lines.join("\r\n"));
+    assert.equal(manifest.headers[path]["Content-Type"], "text/markdown; charset=utf-8");
+    assert.equal(files["/project/.well-known/cats.txt"], undefined);
+    assert.equal(files["/ai-crawler.txt"], undefined);
+    assert.equal(manifest.mechanisms[23].evidence.maturity, "experimental");
+    assert.equal(manifest.mechanisms[24].status, "blocked_missing_contract");
+    assert.ok(manifest.mechanisms[24].evidence.revisit);
+    assert.ok(!JSON.stringify(result).includes(discovery.cats.approval));
+    assert.ok(!JSON.stringify(manifest).includes(discovery.cats.catName));
+    assert.deepEqual(publish(site, input), result);
+    verify(site, input, result, policy.generatedAt);
+    assert.throws(() => verify(site, input, result, discovery.cats.expires), /expired/);
+    assert.throws(() => inspect(site, { ...input, originRoot: false }), /authority/);
+    files[path] = files[path].replaceAll("\r\n", "\n");
+    assert.throws(() => verify(site, input, result), /stale/);
+    discovery.cats.purrLevel = 10;
+    assert.throws(() => publish(site, input), /review/);
+    assert.ok(publish(site, approve(site, { discovery })).files[path].endsWith("10\r\n"));
+    delete discovery.cats;
+    const withdrawn = publish(site, approve(site, { discovery }));
+    assert.equal(withdrawn.files[path], undefined);
+    assert.equal(withdrawn.manifest.headers[path], undefined);
+    assert.equal(withdrawn.manifest.mechanisms[23].status, "deferred");
+  }
+});
+
+test("record missing public facts without generating origin files or inferring consent", () => {
+  const site = siteSuite(fixture("generic", "guide/"));
+  const discovery = experimentalOptions();
+  discovery.cats = { ...discovery.aiCrawler, state: "blocked_missing_facts", expires: "2027-08-01T00:00:00Z" };
+  const input = approve(site, { discovery, originRoot: false });
+  const result = publish(site, input);
+  assert.equal(result.manifest.mechanisms[23].status, "blocked_missing_facts");
+  assert.ok(result.manifest.mechanisms[23].evidence.reason);
+  assert.ok(Object.keys(result.files).every((name) => name.startsWith("/guide/")));
+  assert.throws(() => verify(site, input, result, discovery.aiCrawler.expires), /expired/);
+  result.files["/ai-crawler.txt"] = "guessed";
+  assert.throws(() => verify(site, input, result), /unexpected/);
+});
+
+test("reject stale, private, malformed or invented experiment fields", () => {
+  const site = siteSuite(fixture());
+  for (const patch of [
+    { draft: "latest" }, { hub: "private/" }, { consent: false }, { reference: "remote" },
+    { approval: "missing" }, { expires: policy.generatedAt }, { catName: "private@example.test" },
+    { catName: "Cat\n## Extra" }, { catName: "Cat\u202e" }, { embedding: [1] }, { catName: "" },
+    ...[-1, 11, 1.5, "1", null].map((purrLevel) => ({ purrLevel })),
+  ]) {
+    const discovery = experimentalOptions();
+    Object.assign(discovery.cats, patch);
+    assert.throws(() => inspect(site, { ...policy, discovery }));
+  }
+  for (const patch of [{ state: "generated" }, { hint: "Allow" }, { expires: policy.generatedAt }]) {
+    const discovery = experimentalOptions();
+    Object.assign(discovery.aiCrawler, patch);
+    assert.throws(() => inspect(site, { ...policy, discovery }));
+  }
+  const discovery = experimentalOptions();
+  site.pages[0].markdown = "# Hub\n\n" + "a".repeat(281) + "\n";
+  assert.throws(() => inspect(site, { ...policy, discovery }), /purpose/);
 });
