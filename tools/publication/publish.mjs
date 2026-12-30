@@ -215,7 +215,9 @@ export function verify(site, policy, candidate, asOf = undefined) {
   }
   if (asOf !== undefined && policy.discovery) {
     const { trust, entities, tdm, apiCatalog, cats, aiCrawler } = policy.discovery;
-    const reviews = [trust, entities, tdm, apiCatalog, cats, aiCrawler,
+    const inventory = [policy.discovery.ads, policy.discovery.appAds]
+      .filter((record) => record?.state === "authorized_sellers");
+    const reviews = [trust, entities, tdm, apiCatalog, cats, aiCrawler, ...inventory,
       ...(trust?.facts ?? []).map((f) => f.counterpart)];
     const time = Date.parse(asOf);
     for (const record of reviews.filter(Boolean)) {
