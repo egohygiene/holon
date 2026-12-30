@@ -70,7 +70,7 @@ contract tests first. These use controlled HTML samples. The separate native
 qualification requires registry access and disk space in a fresh directory.
 
 ```sh
-node --test tests/javascript/frameworks.test.mjs
+node --test tests/javascript/frameworks.test.mjs tests/javascript/framework-preview.test.mjs
 tmp="$(mktemp -d)"
 work="$tmp/projects"
 pilot=experiments/frameworks/cli.mjs
@@ -91,13 +91,58 @@ cmp "$tmp/first.json" "$tmp/second.json"
 Generation refuses an existing destination. Verification checks every expected
 source file and reports a digest over all built files, plus canonical routes
 and a publication review fingerprint per framework. Investigate any difference
-before staging. For each project in turn, run the following command with its
-name and use the printed loopback origin.
+before staging.
+
+### Probe native previews
+
+Run each project's own preview on loopback, one project at a time. For example,
+print the absolute path to the generated Astro project.
 
 ```sh
-npm --prefix "$work/astro" run preview
+echo "$work/astro"
 ```
 
+In a second terminal, change into that directory and start the server.
+
+```sh
+npm run preview -- --port 4173
+```
+
+Back in the original terminal, use the actual port printed by the preview.
+
+```sh
+node "$pilot" probe "$work" astro 4173 > "$tmp/astro-preview.json"
+```
+
+Repeat for `react-vite` and `sveltekit`, changing the project names together.
+Stop each preview with Ctrl+C when done.
+
+The [probe](../experiments/frameworks/preview.mjs) rechecks the selected
+source and build, then requests both direct routes, CSS and PNG. Each response
+must have status 200, the expected media type and exactly the inspected
+bytes. A fallback page in place of the guide fails. Requests go to
+`127.0.0.1` with a four-second deadline each. Redirects fail. The report
+includes paths, statuses, media types, byte counts and digests. Keep it
+outside the site. Probing grants no publication approval.
+
+Repeat qualification in fresh directories for a root domain. Pass `--root`
+**before** each CLI command, including verification, staging and any service
+commands. Use the same lockfiles with `npm ci` and rebuild all three projects.
+The root fixture keeps the same reserved host and no origin authority.
+Review fingerprints separately per mount.
+
+```sh
+node "$pilot" --root generate "$tmp/root"
+for project in react-vite astro sveltekit; do
+  cp "$work/$project/package-lock.json" "$tmp/root/$project/"
+  (cd "$tmp/root/$project" && npm ci && npm run check) || exit 1
+done
+node "$pilot" --root verify "$tmp/root" > "$tmp/root.json"
+# While the matching root preview is running on the indicated port
+node "$pilot" --root probe "$tmp/root" astro 4173 > "$tmp/root-astro-preview.json"
+```
+
+For browser review, omit `/manual` from the paths below on the root preview.
 Open `/manual/` and `/manual/guide/` directly and by navigation. Confirm the
 stylesheet and `/manual/marker.png` return 200. Check keyboard focus, skip link, headings,
 zoom, contrast, light and dark modes, and the browser accessibility tree.
@@ -135,8 +180,15 @@ node "$pilot" generate-service "$tmp/service"
 HOST=127.0.0.1 PORT=4179 ORIGIN=http://127.0.0.1:4179 node "$tmp/service/server"
 ```
 
-In another terminal use `curl -i http://127.0.0.1:4179/manual/health/`.
-Check for a 204 response, an empty body and `Cache-Control: no-store`.
+From the repository root in another terminal, probe the running service.
+
+```sh
+node experiments/frameworks/cli.mjs probe-service 4179
+```
+
+The check requires a 204 response on `/manual/health/`, an empty body and
+`Cache-Control: no-store`. It checks the health route only. It cannot verify
+which executable is serving that port.
 Stop the process after review. Never copy the server directory to Pages.
 Deployment, authentication, incident response and rollback require a runtime
 owner before adopting service-backed behavior.

@@ -3,6 +3,7 @@ import { basename, dirname, join, relative, resolve, sep } from "node:path";
 import { staticHeaders } from "../../tools/publication/publish.mjs";
 import { requireValue, sha256 } from "../../tools/publication/source.mjs";
 import { inspectBuild, profiles, stageBuild } from "./contract.mjs";
+import { probePreview, probeService } from "./preview.mjs";
 import { generate, generateService } from "./generate.mjs";
 
 function read(path) {
@@ -37,7 +38,12 @@ function builtFiles(root) {
         const data = readFileSync(path);
         hashes.push([key, sha256(data)]);
         if (/\.html?$/i.test(key) || key === "tokens.css" || key === "marker.png") {
-          tree[key] = key === "marker.png" ? data : data.toString("utf8");
+          if (key === "marker.png") tree[key] = data;
+          else {
+            const text = data.toString("utf8");
+            requireValue(data.equals(Buffer.from(text)), "Invalid UTF-8 in static build");
+            tree[key] = text;
+          }
         }
       }
     }
@@ -46,15 +52,28 @@ function builtFiles(root) {
   return { tree, digest: sha256(JSON.stringify(hashes)) };
 }
 
-const [command, root, approvals, output, ...extra] = process.argv.slice(2);
-requireValue(root && !extra.length &&
-  (command === "stage" ? approvals && output : ["generate", "generate-service", "verify"].includes(command) && approvals === undefined && output === undefined),
-"Usage: node cli.mjs generate|generate-service|verify WORK or node cli.mjs stage WORK APPROVALS OUTPUT");
+const args = process.argv.slice(2);
+const atRoot = args[0] === "--root";
+if (atRoot) args.shift();
+const [command, root, ...options] = args;
+const [approvals, output] = command === "stage" ? options : [];
+const [selected, port] = command === "probe" ? options : [];
+requireValue(root && (
+  (["generate", "generate-service", "verify"].includes(command) && args.length === 2) ||
+  (command === "stage" && args.length === 4 && approvals && output) ||
+  (command === "probe" && args.length === 4 && profiles.includes(selected)) ||
+  (command === "probe-service" && args.length === 2)
+), "Usage: node cli.mjs [--root] generate|generate-service|verify WORK, " +
+  "stage WORK APPROVALS OUTPUT, probe WORK PROFILE PORT or probe-service PORT");
 
 const input = JSON.parse(read(new URL("./fixture.json", import.meta.url)));
+if (atRoot) input.base = new URL("/", input.base).href;
+const mount = new URL(input.base).pathname;
 const tokens = read(new URL("../../blueprints/react-vite/files/src/styles/identity-fallback.css", import.meta.url));
 const plans = profiles.map((profile) => generate(profile, input, tokens));
-if (command === "generate-service") {
+if (command === "probe-service") {
+  console.log(JSON.stringify(await probeService(root, mount), null, 2));
+} else if (command === "generate-service") {
   write(root, generateService({ ...input, target: "service" }, tokens).files);
 } else if (command === "generate") {
   mkdirSync(root);
@@ -68,6 +87,7 @@ if (command === "generate-service") {
   const staged = [];
   const summary = {};
   for (const { profile, files, output: dist } of plans) {
+    if (command === "probe" && profile !== selected) continue;
     for (const [path, source] of Object.entries(files)) {
       const generated = join(root, profile, path);
       requireValue(lstatSync(generated).isFile() && sha256(readFileSync(generated)) === sha256(source),
@@ -76,9 +96,9 @@ if (command === "generate-service") {
     const { tree, digest } = builtFiles(join(root, profile, dist));
     const { review } = inspectBuild(input, tokens, tree);
     summary[profile] = { digest, fingerprint: review.fingerprint, routes: review.routes.map((r) => r.canonical) };
+    if (command === "probe") summary[profile].preview = await probePreview(port, mount, tree);
     if (command === "stage") {
       const result = stageBuild(input, tokens, tree, approved[profile]);
-      const mount = input.base.slice(input.base.indexOf("/", 8));
       for (const path of Object.keys(result.candidate.files)) {
         const relativePath = path.slice(mount.length);
         requireValue(path.startsWith(mount) && (path.endsWith("/index.html") ||
