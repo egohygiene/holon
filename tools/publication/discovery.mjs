@@ -1,5 +1,6 @@
 import { apiCatalog, reservation, trustText } from "./authority.mjs";
 import { entityMap } from "./entities.mjs";
+import { blocked, catsText } from "./experiments.mjs";
 import { fields, metadata } from "./facts.mjs";
 import { indexNow } from "./indexnow.mjs";
 import { pageHead } from "./page-head.mjs";
@@ -8,7 +9,7 @@ import { humans } from "./humans.mjs";
 import { requireValue, sha256 } from "./source.mjs";
 
 const optional = ["sitemap", "crawl", "index", "updates", "humans", "security", "ads", "appAds",
-  "trust", "entities", "tdm", "indexNow", "apiCatalog", "app", "pageMetadata"];
+  "trust", "entities", "tdm", "indexNow", "apiCatalog", "app", "pageMetadata", "cats", "aiCrawler"];
 
 function sitemap(routes) {
   requireValue(routes.length && routes.length <= 50000 &&
@@ -139,6 +140,19 @@ export function discovery(site, policy, routes, { origin, mount }) {
   }
   const context = { pages, selected, site, base: site.base, generatedAt: policy.generatedAt, origin, mount };
   const controls = {};
+  if (Object.hasOwn(options, "cats")) {
+    if (options.cats?.state === "blocked_missing_facts") {
+      outcomes.W24 = blocked(options.cats, "W24", policy.generatedAt);
+    } else {
+      add("W24", ".well-known/cats.txt", "text/markdown", catsText(options.cats, context), "origin");
+      Object.assign(outcomes.W24.evidence, {
+        maturity: "experimental", draft: options.cats.draft, expires: options.cats.expires,
+      });
+    }
+  }
+  if (Object.hasOwn(options, "aiCrawler")) {
+    outcomes.W25 = blocked(options.aiCrawler, "W25", policy.generatedAt);
+  }
   if (Object.hasOwn(options, "trust")) {
     const text = trustText(options.trust, context);
     add("W15", ".well-known/trust.txt", "text/plain", text, "origin");

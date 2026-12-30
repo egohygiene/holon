@@ -214,8 +214,9 @@ export function verify(site, policy, candidate, asOf = undefined) {
       time < Date.parse(policy.discovery.security.expires), "Security contact expired or outside review window");
   }
   if (asOf !== undefined && policy.discovery) {
-    const { trust, entities, tdm, apiCatalog } = policy.discovery;
-    const reviews = [trust, entities, tdm, apiCatalog, ...(trust?.facts ?? []).map((f) => f.counterpart)];
+    const { trust, entities, tdm, apiCatalog, cats, aiCrawler } = policy.discovery;
+    const reviews = [trust, entities, tdm, apiCatalog, cats, aiCrawler,
+      ...(trust?.facts ?? []).map((f) => f.counterpart)];
     const time = Date.parse(asOf);
     for (const record of reviews.filter(Boolean)) {
       requireValue(time >= Date.parse(policy.generatedAt) && time < Date.parse(record.expires),

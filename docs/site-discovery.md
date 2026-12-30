@@ -44,6 +44,8 @@ and file metadata. Keep the source, evidence and manifest out of the web root.
 | `updates` | Site `feed.xml`, `atom.xml`, `feed.json` | A hub and a nonempty list of unique public paths with true UTC modification times and approved display authors. |
 | `humans` | Origin `/humans.txt` | [One reviewed attribution record](human-attribution.md) shared with the repository. Omit it when people or credits lack consent. |
 | `security` | Origin `/.well-known/security.txt` | A monitored HTTPS reporting route and a UTC expiry after the build, less than a year away. Recheck at delivery. |
+| `cats` | Origin `/.well-known/cats.txt` | Explicit experimental draft selection with reviewed cat facts or a record of missing facts. |
+| `aiCrawler` | No public output | A reviewed record of the missing W25 contract. |
 | `ads`, `appAds` | Origin `/ads.txt`, `/app-ads.txt` | Separate review for each. Require a SHA-256 reference to the reviewed decision. Only explicit absence or the IAB no-seller sentinel is supported. |
 
 Use [staged page metadata](site-manifest.md) to link existing PNGs,
@@ -75,13 +77,50 @@ directives require separately reviewed relationships and are rejected here.
 Compare [IAB guidance](https://iabtechlab.com/ads-txt/) and
 [RFC 9116](https://www.rfc-editor.org/rfc/rfc9116.html) before adoption.
 
+## Review the experimental options
+
+The [synthetic example](../tests/fixtures/publication/experimental.json)
+selects W24 and records a W25 blocker. Both decisions use a local
+`approval` digest (64 lowercase hex characters) and a UTC `expires` instant.
+The digest references the review held by the operator. It cannot establish
+consent. Keep the decisions current through delivery and obtain fresh
+approval when the source or selected claims change.
+
+For [draft-catstxt-00](https://catstxt.org/docs/draft-catstxt-00/), choose
+a `hub` whose reviewed title and first paragraph accurately describe the
+site. This subset accepts plain prose up to 120 and 280 characters
+respectively. Check the designated cat's full public `catName`, reviewed
+resting `purrLevel` (integer 0–10), and consent to publish. Explicitly
+select `ascii-cat-v1` as the approved illustration.
+
+~~~text
+ /\_/\
+( o.o )
+ > ^ <
+~~~
+
+The generator emits only the five required sections with CRLF endings and
+a fenced drawing. Expect HTTPS and `text/markdown; charset=utf-8` at the
+exact origin path, even on a subpath build. Check effective crawler rules
+for that path separately. The generator never relaxes a crawl restriction.
+This satirical experiment establishes no identity, trust, interoperability
+or ranking.
+
+If approval is missing, use only `state`, `approval` and `expires` to record
+a reviewed blocker. W24 accepts `blocked_missing_facts`. W25 accepts only
+`blocked_missing_contract` until a consumer publishes a versioned contract
+that meets the [profile](https://github.com/egohygiene/hygiene/blob/ae804ceae733d8db58889ccdc7656e9f54308016/catalog/agent-ready-web-profile.json#L791-L859).
+Each blocked result includes a reason and a condition for revisiting it.
+Neither emits a file or HTML hint. The CLI flags a conflicting host file
+even for a blocked selection. Omitting either option leaves that row deferred.
+
 ## Verify and remove
 
 Run `node --test tests/javascript/publication*.test.mjs`. Then run the
 [CLI](public-markdown.md#try-it-locally) on both site variants with their
 own selected routes. Review `manifest.json`, `_headers`, any `_redirects` and the exact files
 in `public/`. The W01–W25 inventory distinguishes generated, absent, explicitly
-inapplicable and deferred work. A successful generation proves only that the
+inapplicable, blocked and deferred work. A successful generation proves only that the
 selected files were staged. The documentation sitemap excludes non-docs
 surfaces. Inspect any native sitemap and resolve duplicate ownership.
 

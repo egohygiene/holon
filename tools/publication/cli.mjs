@@ -81,6 +81,7 @@ if (policy.discovery) {
   const reserved = {
     app: ["site.webmanifest"], sitemap: ["sitemap.xml"], index: ["llms.txt"], updates: ["feed.xml", "atom.xml", "feed.json"],
     crawl: ["robots.txt"], humans: ["humans.txt"], security: [".well-known/security.txt"],
+    cats: [".well-known/cats.txt"], aiCrawler: ["ai-crawler.txt"],
     ads: ["ads.txt"], appAds: ["app-ads.txt"],
     trust: ["trust.txt", ".well-known/trust.txt"], entities: ["entitymap.json", "entitymap.html"],
     apiCatalog: [".well-known/api-catalog"], tdm: [".well-known/tdmrep.json"],
