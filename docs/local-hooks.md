@@ -161,3 +161,55 @@ full Dev Container lifecycle remain unverified. Docker could not create a
 container due to storage pressure. Before a default rollout, repeat the suite
 in a fresh Dev Container and on macOS, verify staged and rejected commits
 through the GUI, then uninstall, rebuild the environment and repeat offline.
+
+## Collect a local qualification result
+
+From the **Holon source root**, use a trusted checkout and pre-provision
+Git, Python 3.10+ as `python3`, `sh`, standalone Lefthook 2.3.3, Task v3,
+Node, rustfmt and the Dart SDK. Put their directories on PATH using absolute
+paths. The Rust overlay supports an existing rustup toolchain through
+`RUSTUP_HOME` and `RUSTUP_TOOLCHAIN`. It disables rustup auto-install.
+Provide the SDK executables directly if a wrapper would download dependencies.
+No tool installer or hosted runner is invoked by the qualification script.
+
+Run the command matching the environment you have prepared. The script
+observes the kernel family. Your argument declares the context. It cannot
+detect a rebuilt container, prove network isolation or verify a GUI session.
+
+```sh
+# On a native macOS or Linux machine
+python3 -I -B tools/qualify_local_hooks.py native
+
+# Inside the rebuilt Linux Dev Container
+python3 -I -B tools/qualify_local_hooks.py devcontainer
+```
+
+The [command](../tools/qualify_local_hooks.py) runs the existing
+[Git suite](../tests/test_local_hooks.py) with native overlays enabled.
+It uses disposable repositories and a local bare Git remote. The integration
+cases require a real runner with the exact version, Task entry points, staged
+checks, a rejected commit with unchanged HEAD, bypassed commits, rejected
+pushes, uninstall, reinstall and language-specific commands. Mocked runner
+cases still cover installer failures. The worker has a five-minute limit
+and the individual fixture commands have a 30-second limit. Only one JSON
+summary goes to stdout. It excludes absolute paths and raw child output.
+
+| Exit | Status | Interpretation |
+| --- | --- | --- |
+| 0 | `passed` | The complete CLI suite passed here. |
+| 1 | `failed` | A test or its worker failed. Check the runner pin and reproduce with the verbose commands above in a private terminal. |
+| 2 | `blocked` | Invalid context, unavailable tools, timeout, skipped checks or incomplete execution. Inspect the reason and retry. |
+
+Run once per native platform and again inside a freshly rebuilt container.
+Repeat with network access disabled externally. Record each result with the
+reviewed Holon commit, sanitized tool versions and isolation method in the
+[qualification issue](https://github.com/egohygiene/holon/issues/116).
+Review reports before sharing and omit machine details and raw test logs.
+
+Keep GUI verification separate. In a disposable consumer, install the
+profile explicitly, stage a file with trailing spaces in the GUI, disable
+automatic whitespace fixes, and verify the commit fails with the canonical
+command and unchanged HEAD. Stage a clean correction and confirm a successful
+commit. Uninstall, reinstall and repeat after restarting the client or
+rebuilding the container. Check the same canonical validators in consumer CI
+separately. Neither manual check changes the scope of a CLI pass.
