@@ -140,7 +140,7 @@
           "id": "readme",
           "kind": "canonical",
           "path": "README.md",
-          "sha256": "e468e4acc0aed6c6b43972060dad8384c05cca06addd2d9577f2cf7396118e44",
+          "sha256": "a1e3afb7d33a668d1d6887a47c7b7f58e43dc24d53a2d348cd2fccd391fb4050",
           "visibility": "public"
         },
         {
@@ -182,7 +182,7 @@
           "id": "capabilities",
           "kind": "capability",
           "path": "catalog/foundation.json",
-          "sha256": "704322290cf9180129994c90eabc6a386724d638fde2e6cd70f3871c1e39a71e",
+          "sha256": "7b0751f38fc609cc76c999cdd6e8289460c2123ff4e61a65699a145ffa507f0f",
           "visibility": "public"
         },
         {
@@ -211,7 +211,7 @@
         "id": "egohygiene/holon",
         "kind": "cli",
         "publication": "public",
-        "represented_revision": "0b822e6f6f3da46b1ce29ded26c8b214c02505e1",
+        "represented_revision": "0c50154dfc638fe6e3d6c7ac2fe4435bcadbac4d",
         "visibility": "public"
       },
       "schema_version": "holon.repository-card-source/v1",
@@ -339,7 +339,7 @@
         }
       }
     },
-    "source_sha256": "37449fe235b42839ecb50218630b48af31e670c9832096f080b4971eb6e20337",
+    "source_sha256": "047577fba83dab0e9b7e1603253895d9e2f7e16744301fb9211c54aa8a060f95",
     "unqualified_capabilities": [
       "architecture-context",
       "aether-agents",

@@ -1,0 +1,363 @@
+{
+  "capabilities": [],
+  "ownership": {
+    "generator": "egohygiene/holon",
+    "preserve_paths": [
+      "LICENSE",
+      "README.md"
+    ]
+  },
+  "parameters": {},
+  "pins": {
+    "adr_policy": "egohygiene/hygiene@a05b14f8b9e2772124f879f818e09a911e996ad8",
+    "aether": "egohygiene/aether@v0.1.0",
+    "architecture": "egohygiene/hygiene@architecture-v0.1.0",
+    "foundation": "egohygiene/holon@foundation-v0.1.0",
+    "realm": "ghcr.io/egohygiene/realm@sha256:0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "preserve_paths": [
+    "LICENSE",
+    "README.md"
+  ],
+  "repository": "egohygiene/holon",
+  "repository_card_projection": {
+    "foundation_manifest": {
+      "capabilities": {
+        "exclude": [],
+        "include": []
+      },
+      "parameters": {},
+      "pins": {
+        "adr_policy": "egohygiene/hygiene@a05b14f8b9e2772124f879f818e09a911e996ad8",
+        "aether": "egohygiene/aether@v0.1.0",
+        "architecture": "egohygiene/hygiene@architecture-v0.1.0",
+        "foundation": "egohygiene/holon@foundation-v0.1.0",
+        "realm": "ghcr.io/egohygiene/realm@sha256:0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "preserve_paths": [
+        "README.md",
+        "LICENSE"
+      ],
+      "repository": "egohygiene/holon",
+      "repository_class": "tool",
+      "schema_version": "1.0.0",
+      "security_level": "hardened",
+      "sites": []
+    },
+    "foundation_qualification": "unqualified",
+    "foundation_resolved_sha256": "76b7678cb39b3177af5607f556394f757e62943d889cf360cab30be4da539093",
+    "profile_sha256": "c791f7398394f6d6367aa7256db7e75d032948ce877d48515974b597616178c1",
+    "qualification": "orientation-only",
+    "schema_version": "holon.repository-card-projection/v1",
+    "source": {
+      "commands": [
+        {
+          "argv": [
+            "python3",
+            "-m",
+            "pip",
+            "install",
+            "--requirement",
+            "requirements-test.txt"
+          ],
+          "cwd": ".",
+          "declaration": "python3 -m pip install --requirement requirements-test.txt",
+          "id": "install-test-dependencies",
+          "role": "setup",
+          "source": "workflow",
+          "state": "known",
+          "tools": [
+            "python3"
+          ]
+        },
+        {
+          "argv": [
+            "python3",
+            "tools/holon_contract.py",
+            "validate-catalog"
+          ],
+          "cwd": ".",
+          "declaration": "python3 tools/holon_contract.py validate-catalog",
+          "id": "validate-catalog",
+          "role": "lint",
+          "source": "readme",
+          "state": "known",
+          "tools": [
+            "python3"
+          ]
+        },
+        {
+          "argv": [
+            "python3",
+            "-m",
+            "unittest",
+            "discover",
+            "--start-directory",
+            "tests",
+            "--pattern",
+            "test_*.py",
+            "--verbose"
+          ],
+          "cwd": ".",
+          "declaration": "python3 -m unittest discover --start-directory tests --pattern \"test_*.py\" --verbose",
+          "id": "python-tests",
+          "role": "test",
+          "source": "readme",
+          "state": "known",
+          "tools": [
+            "python3"
+          ]
+        },
+        {
+          "id": "build",
+          "reason": "No single repository-wide build is declared. Individual profile/native builds remain in canonical guides.",
+          "role": "build",
+          "state": "not-applicable"
+        },
+        {
+          "id": "preview",
+          "reason": "The README lab preview is optional; no shared safe port or complete site preview is selected.",
+          "role": "preview",
+          "state": "unknown"
+        },
+        {
+          "id": "release",
+          "reason": "Local source candidates exist; actual release publication and stable support remain unavailable.",
+          "role": "release",
+          "state": "blocked"
+        }
+      ],
+      "evidence": [
+        {
+          "max_age_seconds": 2592000,
+          "observed_at": "2026-12-27T22:27:39Z",
+          "reference": "evidence",
+          "revision": "3f7b3c42bd829aebc96b8f94eee84464954a644e"
+        }
+      ],
+      "references": [
+        {
+          "id": "readme",
+          "kind": "canonical",
+          "path": "README.md",
+          "sha256": "e468e4acc0aed6c6b43972060dad8384c05cca06addd2d9577f2cf7396118e44",
+          "visibility": "public"
+        },
+        {
+          "id": "architecture",
+          "kind": "canonical",
+          "path": "ARCHITECTURE.md",
+          "sha256": "c00c9caf2d2c2a890901333c451c06023aaebe68bb8066497ad7ffedd470ca65",
+          "visibility": "public"
+        },
+        {
+          "id": "system",
+          "kind": "canonical",
+          "path": "SYSTEM.md",
+          "sha256": "973bc56509aef36bcc3a7c4cf8b53dd44862edce78a7a51fc01dcc6521f4c394",
+          "visibility": "public"
+        },
+        {
+          "id": "workflow",
+          "kind": "canonical",
+          "path": ".github/workflows/validate.yml",
+          "sha256": "95bf17d70907bfa4b4c85db4b48f1bd46ddc5c1fadd459e77556020d0d8f9c06",
+          "visibility": "public"
+        },
+        {
+          "id": "requirements",
+          "kind": "canonical",
+          "path": "requirements-test.txt",
+          "sha256": "a40ebd81c63d7e49628745e01af159be55f6c8da901c4da911b403803637d750",
+          "visibility": "public"
+        },
+        {
+          "id": "materialization",
+          "kind": "canonical",
+          "path": "docs/materialization-engine.md",
+          "sha256": "fa14cdb21e9971056ed27593f1b3b6ded7f59c2154591dd9b5cf8096f4217bc8",
+          "visibility": "public"
+        },
+        {
+          "id": "capabilities",
+          "kind": "capability",
+          "path": "catalog/foundation.json",
+          "sha256": "704322290cf9180129994c90eabc6a386724d638fde2e6cd70f3871c1e39a71e",
+          "visibility": "public"
+        },
+        {
+          "id": "distribution",
+          "kind": "canonical",
+          "path": "README.distribution.md",
+          "sha256": "69b57972ff4332e758c5cd8ef857e7df983fe58e8e7f497185e5f68b0074699a",
+          "visibility": "public"
+        },
+        {
+          "id": "evidence",
+          "kind": "evidence",
+          "path": "docs/evidence/2026-12-27-site-suite-repeat-checks.json",
+          "sha256": "6de59414f81930438d3ae9a94806a71811bb7f86b21389e654baf46a007456ef",
+          "visibility": "public"
+        },
+        {
+          "id": "instructions",
+          "kind": "canonical",
+          "path": "AGENTS.md",
+          "sha256": "094230e1097cbf3cd01a5b04a784b04b964f306a4fd659bc0269e40fa45358aa",
+          "visibility": "public"
+        }
+      ],
+      "repository": {
+        "id": "egohygiene/holon",
+        "kind": "cli",
+        "publication": "public",
+        "represented_revision": "0b822e6f6f3da46b1ce29ded26c8b214c02505e1",
+        "visibility": "public"
+      },
+      "schema_version": "holon.repository-card-source/v1",
+      "slots": {
+        "architecture": {
+          "references": [
+            "architecture"
+          ],
+          "state": "known"
+        },
+        "audience": {
+          "reason": "The bootstrapper addresses repository maintainers and agent consumers; no canonical audience declaration is asserted.",
+          "references": [
+            "readme"
+          ],
+          "state": "inferred"
+        },
+        "capabilities": {
+          "references": [
+            "capabilities",
+            "instructions"
+          ],
+          "state": "known"
+        },
+        "commands": {
+          "references": [
+            "readme",
+            "workflow"
+          ],
+          "state": "known"
+        },
+        "evidence": {
+          "reason": "Historical site-suite evidence covers its recorded source, not a current whole-foundation evaluation.",
+          "references": [
+            "evidence"
+          ],
+          "state": "stale"
+        },
+        "lifecycle": {
+          "references": [
+            "materialization"
+          ],
+          "state": "known"
+        },
+        "limitations": {
+          "references": [
+            "distribution",
+            "system"
+          ],
+          "state": "known"
+        },
+        "maturity": {
+          "excerpt": {
+            "reference": "distribution",
+            "text": "This is an **unreleased 1.0.0-rc.0 candidate**, not published v1 availability or\na stable support promise."
+          },
+          "references": [
+            "distribution"
+          ],
+          "state": "known"
+        },
+        "navigation": {
+          "references": [
+            "readme",
+            "architecture",
+            "system",
+            "materialization",
+            "distribution"
+          ],
+          "state": "known"
+        },
+        "non_goals": {
+          "excerpt": {
+            "reference": "system",
+            "text": "The materialization engine does not claim that every selected capability already has a native adapter."
+          },
+          "references": [
+            "system"
+          ],
+          "state": "known"
+        },
+        "ownership": {
+          "excerpt": {
+            "reference": "system",
+            "text": "Capability ownership remains explicit: Aether is supported through a pinned release adapter, repository continuity has a bounded specialized adapter, and other capabilities use a rendered pack or a future specialized adapter owned by the corresponding Holon/sibling issue."
+          },
+          "references": [
+            "system",
+            "materialization"
+          ],
+          "state": "known"
+        },
+        "provenance": {
+          "reason": "No data or model pipeline is selected by this CLI orientation pilot.",
+          "references": [],
+          "state": "not-applicable"
+        },
+        "purpose": {
+          "excerpt": {
+            "reference": "readme",
+            "text": "An architecture-driven bootstrapper for creating coherent organizations,\nrepositories, and software ecosystems."
+          },
+          "references": [
+            "readme"
+          ],
+          "state": "known"
+        },
+        "runtime": {
+          "references": [
+            "workflow",
+            "requirements"
+          ],
+          "state": "known"
+        },
+        "security": {
+          "excerpt": {
+            "reference": "system",
+            "text": "Systems fail closed at destructive, publication, privacy, and security boundaries."
+          },
+          "references": [
+            "system",
+            "materialization"
+          ],
+          "state": "known"
+        }
+      }
+    },
+    "source_sha256": "37449fe235b42839ecb50218630b48af31e670c9832096f080b4971eb6e20337",
+    "unqualified_capabilities": [
+      "architecture-context",
+      "aether-agents",
+      "architecture-decisions",
+      "relay-ci",
+      "binary-release",
+      "community-health",
+      "egolint-quality",
+      "docs-zensical",
+      "realm-devcontainer"
+    ]
+  },
+  "repository_class": "tool",
+  "schema_version": "1.0.0",
+  "security_level": "hardened",
+  "sites": [
+    "architecture",
+    "docs",
+    "landing"
+  ]
+}

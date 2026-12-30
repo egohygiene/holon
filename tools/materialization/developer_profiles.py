@@ -15,7 +15,7 @@ from .common import (
 )
 
 ROOT = Path(__file__).resolve().parents[2]
-PROFILES = ("environment-config", "local-hooks", "structured-logging")
+PROFILES = ("environment-config", "local-hooks", "repository-checks", "structured-logging")
 
 
 def bundled_profiles() -> dict[str, Any]:

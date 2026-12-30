@@ -32,6 +32,7 @@
     "schemas",
     "blueprints/environment-config/files",
     "blueprints/local-hooks/files",
+    "blueprints/repository-checks/files",
     "blueprints/structured-logging/files",
     "blueprints/react-vite",
     "blueprints/launchkit",
