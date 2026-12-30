@@ -30,6 +30,7 @@ class LocalHooksTests(unittest.TestCase):
             "GIT_CONFIG_NOSYSTEM": "1",
             "GIT_CONFIG_GLOBAL": os.devnull,
             "GIT_TERMINAL_PROMPT": "0",
+            "GIT_ALLOW_PROTOCOL": "file",
             "GIT_AUTHOR_NAME": "Fixture",
             "GIT_COMMITTER_NAME": "Fixture",
             "GIT_AUTHOR_EMAIL": "fixture@example.invalid",
@@ -223,9 +224,25 @@ class LocalHooksTests(unittest.TestCase):
         repo = str(self.root / "local-bare")
         self.command("git", "init", "--bare", repo)
         self.assertIn("tip-whitespace", self.command("git", "push", repo, "HEAD:main"))
+        # Check the baseline alone so the redundant overlay cannot mask its failure.
+        overlay.unlink()
         (self.repo / "bad.md").write_text("bad  \n")
         self.command("git", "add", "bad.md")
+        tip = self.command("git", "rev-parse", "HEAD")
+        refused = self.command("git", "commit", "-m", "test: rejected", ok=False)
+        self.assertIn("git diff --cached --check", refused)
+        self.assertEqual(self.command("git", "rev-parse", "HEAD"), tip)
         self.command("git", "commit", "--no-verify", "-m", "test: bypass fixture")
+        self.assertIn("git diff-tree", self.command("git", "push", repo, "HEAD:main", ok=False))
+        self.manage("uninstall")
+        self.manage("install")
+        (self.repo / "bad.md").write_text("still bad  \n")
+        self.command("git", "add", "bad.md")
+        refused = self.command("git", "commit", "-m", "test: rejected after reinstall", ok=False)
+        self.assertIn("git diff --cached --check", refused)
+        self.env["LEFTHOOK"] = "0"
+        self.command("git", "commit", "-m", "test: emergency bypass fixture")
+        del self.env["LEFTHOOK"]
         self.assertIn("git diff-tree", self.command("git", "push", repo, "HEAD:main", ok=False))
         self.manage("uninstall")
 
@@ -260,6 +277,11 @@ class LocalHooksTests(unittest.TestCase):
     @unittest.skipUnless(os.environ.get("HOLON_HOOKS_POLYGLOT") == "1", "optional native toolchain suite")
     def test_native_project_overlays(self):
         self.use_real_runner()
+        # HOME is disposable, but a rustup shim needs the preinstalled toolchain.
+        self.env["RUSTUP_HOME"] = os.environ.get("RUSTUP_HOME") or str(Path.home() / ".rustup")
+        self.env["RUSTUP_AUTO_INSTALL"] = "0"
+        if os.environ.get("RUSTUP_TOOLCHAIN"):
+            self.env["RUSTUP_TOOLCHAIN"] = os.environ["RUSTUP_TOOLCHAIN"]
         cases = (
             ("js", "index.mjs", "export const demo = true;", "node --check index.mjs"),
             ("rs", "lib.rs", "pub fn demo() {}", "rustfmt --check lib.rs"),
