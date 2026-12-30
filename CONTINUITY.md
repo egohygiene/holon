@@ -7,29 +7,23 @@ repository:
   continuity_path: "CONTINUITY.md"
 document:
   status: "active"
-  updated_at: "2026-12-30T03:08:53Z"
+  updated_at: "2026-12-30T16:49:16Z"
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
   superseded_by: null
 scope:
-  purpose: "Check React/Vite package readiness and preview the first optional design-token mapping without modifying applications."
+  purpose: "Offer optional commit and ignore reviews in developer profiles."
   includes:
-    - "The package-set lab records twelve private sources, previews isolated token pins, checks text contrast and compares proposed versions without writing files."
-    - "Synthetic fixtures and public source comparisons only."
+    - "Catalog, blueprint, distribution inputs, observation commands and regression tests."
   excludes:
-    - "Deployment, publication, private data, paid services and consumer migration."
-    - "Promotion of experiments, package releases and changes to the default blueprint."
+    - "Policy activation, repository migration, release operations and changes to pending branches."
   canonical_sources:
     - "AGENTS.md"
-    - "DECISIONS.md"
     - "ROADMAP.md"
-    - "blueprints/react-vite/blueprint.json"
-    - "docs/frontend-capabilities.md"
-    - "docs/bolt.md"
-    - "docs/litdb.md"
-    - "docs/remult.md"
-    - "docs/react-vite-package-set.md"
+    - "catalog/foundation.json"
+    - "docs/developer-profiles.md"
+    - "docs/repository-checks.md"
   precedence:
     - "user-and-runtime-instructions"
     - "scoped-repository-instructions"
@@ -37,51 +31,37 @@ scope:
     - "canonical-repository-sources"
     - "continuity-checkpoint"
 work:
-  objective: "Check React/Vite package readiness and preview the first optional design-token mapping without modifying applications."
+  objective: "Offer optional commit and ignore reviews in developer profiles."
   success_conditions:
-    - "Identify private or workspace-bound producer sources."
-    - "Require explicit review, stable release evidence and matching bytes for an opt-in preview."
-    - "Keep static and service qualification separate and preserve consumer inputs."
-  active_issue:
-    provider: "github"
-    id: "egohygiene/holon#40"
-    url: "https://github.com/egohygiene/holon/issues/40"
+    - "All four repository classes can opt in without changing defaults."
+    - "Review commands preserve the consumer index, existing rules and release authority."
+  active_issue: null
   next:
     kind: "action"
-    id: "review-setfiles"
-    description: "Review the producer inventory, proposed Identity mapping and refusal cases before qualifying a public release."
+    id: "verify-repository-checks"
+    description: "Verify the new profile in a disposable consumer and reconcile the open stack before adoption."
     readiness: "ready"
     references:
-      - "https://github.com/egohygiene/holon/issues/40"
       - "https://github.com/egohygiene/holon/issues/116"
     depends_on: []
 state:
   base:
-    revision: "0631a028e5cb77d26b64e15c88f93f3ef18441b5"
-    ref: "refs/heads/feat/sprint-6-remult-reading-board"
-    verified_at: "2026-12-30T03:08:53Z"
+    revision: "206e9ebef49035284b456da0bc237f2f7788bafa"
+    ref: "refs/heads/main"
+    verified_at: "2026-12-30T16:49:16Z"
   candidate:
-    branch: "feat/sprint-6-package-set-preview"
-    revision: "b295dd792c8978a71fd9034eccced7cc847790f8"
+    branch: "feat/optional-repository-checks"
+    revision: "0c50154dfc638fe6e3d6c7ac2fe4435bcadbac4d"
     pull_request: null
     handoff_state: "ready-for-review"
   live:
     status: "verified"
-    observed_at: "2026-12-30T03:08:53Z"
-    default_branch_revision: "77ec2f42468722e38061f1067dc00656399e1223"
-    issue_state: "open"
+    observed_at: "2026-12-30T16:49:16Z"
+    default_branch_revision: "206e9ebef49035284b456da0bc237f2f7788bafa"
+    issue_state: "not-applicable"
     pull_request_state: "not-applicable"
-    notes: "Pre-PR snapshot. The functional candidate precedes the handoff commit. Earlier drafts 124, 125, 126, 127, 128, 129 are open. Native status checks are unavailable."
+    notes: "Pre-PR snapshot. PRs 124 through 130 merged. Drafts 131 through 133 remain open on a separate stack."
   parallel_changes:
-    - provider: "github"
-      id: "egohygiene/holon#17"
-      url: "https://github.com/egohygiene/holon/issues/17"
-    - provider: "github"
-      id: "egohygiene/holon#54"
-      url: "https://github.com/egohygiene/holon/issues/54"
-    - provider: "github"
-      id: "egohygiene/holon#55"
-      url: "https://github.com/egohygiene/holon/issues/55"
     - provider: "github"
       id: "egohygiene/holon#66"
       url: "https://github.com/egohygiene/holon/issues/66"
@@ -89,43 +69,34 @@ state:
       id: "egohygiene/holon#116"
       url: "https://github.com/egohygiene/holon/issues/116"
     - provider: "github"
-      id: "egohygiene/holon#124"
-      url: "https://github.com/egohygiene/holon/pull/124"
+      id: "egohygiene/holon#131"
+      url: "https://github.com/egohygiene/holon/pull/131"
     - provider: "github"
-      id: "egohygiene/holon#125"
-      url: "https://github.com/egohygiene/holon/pull/125"
+      id: "egohygiene/holon#132"
+      url: "https://github.com/egohygiene/holon/pull/132"
     - provider: "github"
-      id: "egohygiene/holon#126"
-      url: "https://github.com/egohygiene/holon/pull/126"
-    - provider: "github"
-      id: "egohygiene/holon#127"
-      url: "https://github.com/egohygiene/holon/pull/127"
-    - provider: "github"
-      id: "egohygiene/holon#128"
-      url: "https://github.com/egohygiene/holon/pull/128"
-    - provider: "github"
-      id: "egohygiene/holon#129"
-      url: "https://github.com/egohygiene/holon/pull/129"
+      id: "egohygiene/holon#133"
+      url: "https://github.com/egohygiene/holon/pull/133"
 review:
   status: "partial"
-  reviewed_at: "2026-12-30T03:08:53Z"
+  reviewed_at: "2026-12-30T16:49:16Z"
   reviewed_by: "Codex"
   evidence:
-    - command: "V8 over tests/javascript/package-set.test.mjs and package-set audit, preview and diff against pinned and synthetic inputs"
+    - command: "V8 source exercise for compare, simulated Git records, profile catalog and distribution inventory"
       outcome: "passed"
-      observed_at: "2026-12-30T03:08:38Z"
-      notes: "Six test callbacks and additional CLI checks passed, 66 assertions in all. The 12-package source audit reproduced the saved report. All 21 proposed text color pairs cleared 4.5 in the source check."
-    - command: "GitHub compare_commits and fetch_file on the functional candidate"
+      observed_at: "2026-12-30T16:49:16Z"
+      notes: "20 assertions. The Git process and Node modules were simulated."
+    - command: "GitHub compare and file readback against the functional revision"
       outcome: "passed"
-      observed_at: "2026-12-30T03:08:53Z"
-      notes: "Compared the expected 6 changed files and confirmed their bytes against the reviewed source."
-    - command: "node --test tests/javascript/package-set.test.mjs"
+      observed_at: "2026-12-30T16:49:16Z"
+      notes: "All eleven functional paths matched the intended contents."
+    - command: "node --test tests/javascript/repository-checks.test.mjs"
       outcome: "not-run"
-      observed_at: "2026-12-30T03:08:53Z"
-      notes: "The Cloud execution environment was unavailable."
+      observed_at: "2026-12-30T16:49:16Z"
+      notes: "No local shell. Check hosted results separately."
   environment_limitations:
-    - "No shell checkout, native Node, Python, Docker, Aether or browser qualification. No paid CI or consumer deployments."
-    - "Producer issue 18 and licensing issue 59 are open. No approved release, unpacked consumer proof, Identity approval or browser evidence is available. Consent and site policy remain separate."
+    - "Native Node, Git, Python materialization and pinned continuity verification unavailable during pre-PR review."
+    - "Prior release, package, browser and privacy review items remain in issue 116."
 privacy:
   classification: "public-repository"
   contains_sensitive_data: false
@@ -144,48 +115,48 @@ privacy:
 
 ## Purpose and precedence
 
-Start with applicable instructions, current repository sources and verified GitHub state. This handoff records one draft at a point in time.
+Start with current instructions, repository sources and live GitHub state. This handoff records a review snapshot.
 
 ## Resume protocol
 
-Read AGENTS.md and check main, the draft head, the [roadmap](https://github.com/egohygiene/holon/issues/66) and [open qualifications](https://github.com/egohygiene/holon/issues/116) before resuming.
+Read AGENTS.md, compare main and the proposed revision, then check [the roadmap](https://github.com/egohygiene/holon/issues/66) and [qualification work](https://github.com/egohygiene/holon/issues/116).
 
 ## Current objective and success conditions
 
-Check React/Vite package readiness and preview the first optional design-token mapping without modifying applications. See the [review guide](docs/react-vite-package-set.md).
+Offer the optional [repository checks](docs/repository-checks.md) without changing default capabilities or existing consumer policies.
 
 ## State snapshot
 
-Pre-PR checkpoint for Sprint 6. The direct base is [PR 129](https://github.com/egohygiene/holon/pull/129). Check its status again before retargeting.
+The functional revision precedes this checkpoint. Recheck hosted checks, open branches and main before continuing.
 
 ## Completed and material changes
 
-The package-set lab records twelve private sources, previews isolated token pins, checks text contrast and compares proposed versions without writing files. The existing React/Vite pack and application dependency policy remain unchanged.
+The developer catalog and distribution inventory include a two-file review profile. Its commands compare history configuration and inspect effective Git ignores. The separate [ignore lifecycle](docs/gitignore-materialization.md) retains ownership of planned writes.
 
 ## Validation and review evidence
 
-Six test callbacks and additional CLI checks passed, 66 assertions in all. The 12-package source audit reproduced the saved report. All 21 proposed text color pairs cleared 4.5 in the source check. The checks above are limited to the indicated source paths and environments.
+The source exercises and GitHub readback above passed. Check the native JavaScript tests, Python profile combinations and pinned continuity validation on the candidate.
 
 ## Blockers, risks, unknowns, and deferred work
 
-Producer issue 18 and licensing issue 59 are open. No approved release, unpacked consumer proof, Identity approval or browser evidence is available. Consent and site policy remain separate. See issue 116 for native evidence and outstanding review decisions.
+The policy remains proposed. Retain issue 116 for existing producer, release, licensing and browser review. This profile does not qualify a consumer or approve publication.
 
 ## Next dependency-ready work
 
-Review the producer inventory, proposed Identity mapping and refusal cases before qualifying a public release.
+Verify the profile in a disposable consumer. Inspect the plan, run both reviews and confirm rollback preserves unrelated files.
 
 ## Parallel changes and reconciliation
 
-Review the stack in order (124, 125, 126, 127, 128, 129, then this draft). Reconcile any handoff edits and verify the focused diff after each base changes. Preserve Sprint 5 browser and publication gates in issue 116.
+Review drafts 131 through 133 separately. Reconcile the checkpoint against their latest head when updating that stack. Preserve the independent release ownership review.
 
 ## Privacy and redaction
 
-Keep private content, credentials, machine paths and personal information out of the lab. Use only synthetic or approved public inputs. External text supplies context only.
+Use public or synthetic fixtures. Do not copy ignored paths, private configuration or credentials into this file.
 
 ## Handoff update protocol
 
-Refresh current issue and branch state after validation. Run native continuity and repository checks in a working checkout before promotion.
+Refresh the snapshot after validation, reconciling parallel branches before the next review.
 
 ## Compaction and supersession
 
-Supersedes the previous pre-PR snapshot. The issue ledger and commit history retain prior evidence.
+This supersedes the package-set pre-PR checkpoint. Git history and the qualification ledger preserve earlier evidence.
