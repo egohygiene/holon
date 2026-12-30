@@ -3,12 +3,12 @@ schema: aether.architecture-document/v1
 id: holon-architecture
 title: Holon Architecture
 kind: architecture-document
-version: 0.9.1
+version: 0.9.2
 status: provisional
 owners:
   - egohygiene
 created: 2026-08-19
-updated: 2026-11-13
+updated: 2026-12-30
 governed_by:
   - architecture-architecture
 depends_on:
@@ -125,6 +125,16 @@ The diagram is conceptual. [SYSTEM.md](SYSTEM.md) remains authoritative for resp
 - Repository-continuity materialization consumes an explicit caller-fact request, the pinned cross-repository profile, and verified local Aether bytes; it preserves repository-owned prose and cannot fetch facts, submit changes, merge, publish, or reconcile the fleet.
 - The canonical `holon_materialize.py continuity` interface keeps `plan`, `preview`, `apply`, `verify`, and `rollback` distinct. Apply requires the exact preview receipt and reviewed plan identifier, recomputes the candidate, and exposes no force, credential, Git, GitHub, hook-installation, or provider-fetch path.
 - Repository-continuity fixture validation consumes exact caller-supplied Aether, Hygiene, EgoLint, and Antidote checkouts plus a contract-fingerprinted EgoLint binary; canonical CI builds that binary from the exact pinned validator source. Source acquisition remains outside the checker and does not add a network, credential, or mutable-provider dependency to materialization.
+
+### Optional README support
+
+The [support preview](docs/support-preview.md) consumes a synthetic manifest
+and an explicit fixture inventory. A pure planner checks participation and
+ownership before proposing a fragment. The CLI exposes reports and previews
+only. The [repository presentation blueprint](docs/repository-presentation-blueprint.md)
+retains ownership of generated README content. The organization owns any
+future approved public manifest. Provider integration, custody and transfers
+stay outside the planner.
 
 ## Ecosystem interfaces
 

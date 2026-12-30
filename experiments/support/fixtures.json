@@ -1,0 +1,49 @@
+{
+  "schema": "holon.support-preview/experimental-v1",
+  "asOf": "2026-12-30",
+  "manifest": {
+    "revision": 2,
+    "verified": "2026-12-20",
+    "reviewDue": "2027-02-01",
+    "canonical": "https://support.example.invalid/optional",
+    "fallback": "https://help.example.invalid/next",
+    "provider": "unavailable",
+    "asset": "DEMO",
+    "network": "Demo Sandbox",
+    "disclosure": "Optional, with no benefits promised.",
+    "status": "current"
+  },
+  "previous": null,
+  "repositories": [
+    {
+      "id": "fixture/001",
+      "scope": "active-public",
+      "participation": "opt-in",
+      "readme": "# Example\n\nAn authored introduction.\n\n<!-- holon-support:slot -->\n\n## License\n\nSynthetic example.\n"
+    },
+    {
+      "id": "fixture/002",
+      "scope": "active-public",
+      "participation": "governance-opt-out",
+      "readme": "# Example\n"
+    },
+    {
+      "id": "fixture/003",
+      "scope": "archived",
+      "participation": "unreviewed",
+      "readme": null
+    },
+    {
+      "id": "fixture/004",
+      "scope": "private",
+      "participation": "unreviewed",
+      "readme": null
+    },
+    {
+      "id": "fixture/005",
+      "scope": "active-public",
+      "participation": "opt-in",
+      "readme": null
+    }
+  ]
+}
