@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:17.7-alpine
+    ports:
+      - "127.0.0.1:55439:5432"
+    tmpfs:
+      - /var/lib/postgresql/data
+    environment:
+      POSTGRES_USER: remult_lab
+      POSTGRES_DB: remult_lab
+      POSTGRES_PASSWORD: ${HOLON_LAB_PASSWORD:?Set a disposable local password}
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "remult_lab", "-d", "remult_lab"]
+      interval: 2s
+      timeout: 2s
+      retries: 20

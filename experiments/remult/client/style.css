@@ -1,0 +1,9 @@
+html { color-scheme: light dark; font: 1.125rem/1.6 system-ui, sans-serif; }
+main { max-width: 38rem; margin: 2rem auto; padding: 1rem; }
+input, button { font: inherit; padding: .4rem; margin: .25rem; max-width: 90%; }
+button:enabled { cursor: pointer; }
+:focus-visible { outline: .2rem solid currentColor; outline-offset: .1rem; }
+form, li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+label { overflow-wrap: anywhere; }
+ul { padding: 0; }
+li { padding: .5rem 0; border-bottom: 1px solid; }
