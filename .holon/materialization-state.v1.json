@@ -4,30 +4,30 @@
     "aether": null,
     "render_overlays": [],
     "render_source": {
-      "tree_sha256": "c76a11576d784faafff1e32b2b932e5313898919200b5925dab608f1a6c630e3"
+      "tree_sha256": "42b07038590627b8202d9b1b4f08757861919be3b81d9d7f72ebbc4b85b91bc5"
     }
   },
   "managed_files": [
     {
       "owner": "egohygiene/holon",
       "path": ".holon/resolved-manifest.v1.json",
-      "sha256": "88cb4e9ebe257c192c25a48acfdc0d09f37e32d1030ffe9da6ce5fdda0609bcd",
+      "sha256": "7ac70725a54f9ab6d8ed46dc73b2e4cb761a9236826b66029b5a3f6f2122d251",
       "source": "holon:resolved-manifest"
     },
     {
       "owner": "egohygiene/holon",
       "path": "ORIENTATION.md",
-      "sha256": "1f4bb1effd0b2e9e606d057a96ae7149cace508f7960e539909041b28c3502b6",
+      "sha256": "a5b7e053640046b9ef64d66e188d0abf1c0633c5e0a6fa44d7fd5a6eb5088ac6",
       "source": "render-source:ORIENTATION.md"
     },
     {
       "owner": "egohygiene/holon",
       "path": "repository-card.v1.json",
-      "sha256": "6ad353dc3686549d602a464b9b6bef8417c034009fc29459ff18ac0c0ffdb7eb",
+      "sha256": "0d44582aaac91d7fbfcc837d2446066ac8728f931411f6a1c9d603759adc08b8",
       "source": "render-source:repository-card.v1.json"
     }
   ],
-  "plan_id": "c3d82f261a747d5914dc33f4d6e8590eb874174a46c0c9a8677d40590b0f4e7c",
+  "plan_id": "e15005958f8fe24c091854052ffba38de8dc48e456768e7e91e1d384147e99e6",
   "repository": "egohygiene/holon",
   "resolved_manifest": {
     "capabilities": [],
@@ -171,7 +171,7 @@
             "id": "readme",
             "kind": "canonical",
             "path": "README.md",
-            "sha256": "e468e4acc0aed6c6b43972060dad8384c05cca06addd2d9577f2cf7396118e44",
+            "sha256": "a1e3afb7d33a668d1d6887a47c7b7f58e43dc24d53a2d348cd2fccd391fb4050",
             "visibility": "public"
           },
           {
@@ -213,7 +213,7 @@
             "id": "capabilities",
             "kind": "capability",
             "path": "catalog/foundation.json",
-            "sha256": "704322290cf9180129994c90eabc6a386724d638fde2e6cd70f3871c1e39a71e",
+            "sha256": "7b0751f38fc609cc76c999cdd6e8289460c2123ff4e61a65699a145ffa507f0f",
             "visibility": "public"
           },
           {
@@ -242,7 +242,7 @@
           "id": "egohygiene/holon",
           "kind": "cli",
           "publication": "public",
-          "represented_revision": "0b822e6f6f3da46b1ce29ded26c8b214c02505e1",
+          "represented_revision": "0c50154dfc638fe6e3d6c7ac2fe4435bcadbac4d",
           "visibility": "public"
         },
         "schema_version": "holon.repository-card-source/v1",
@@ -370,7 +370,7 @@
           }
         }
       },
-      "source_sha256": "37449fe235b42839ecb50218630b48af31e670c9832096f080b4971eb6e20337",
+      "source_sha256": "047577fba83dab0e9b7e1603253895d9e2f7e16744301fb9211c54aa8a060f95",
       "unqualified_capabilities": [
         "architecture-context",
         "aether-agents",
@@ -392,7 +392,7 @@
       "landing"
     ]
   },
-  "resolved_manifest_sha256": "9b7bab0147e848e25d494aa8ddd46c7097ea9815553e07dad7d032c2502dcf3a",
-  "rollback_manifest": ".holon/backups/c3d82f261a747d5914dc33f4d6e8590eb874174a46c0c9a8677d40590b0f4e7c/attempt-001/rollback.v1.json",
+  "resolved_manifest_sha256": "9c39ed1bc483add99264346c2acf6b4cfb02c63abd936a657b87a17fb24e3f0b",
+  "rollback_manifest": ".holon/backups/e15005958f8fe24c091854052ffba38de8dc48e456768e7e91e1d384147e99e6/attempt-001/rollback.v1.json",
   "schema_version": "holon.materialization-state/v1"
 }

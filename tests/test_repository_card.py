@@ -24,8 +24,8 @@ from materialization.repository_card import (
 )
 from repository_card import digest, load_json, render_bundle, validate_source, verify_bundle, write_pack
 
-NOW = "2026-12-27T22:29:00Z"
-BASE = "0b822e6f6f3da46b1ce29ded26c8b214c02505e1"
+NOW = "2026-12-30T16:53:00Z"
+BASE = "0c50154dfc638fe6e3d6c7ac2fe4435bcadbac4d"
 
 
 class RepositoryCardTests(unittest.TestCase):
