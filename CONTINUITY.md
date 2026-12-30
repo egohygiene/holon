@@ -7,7 +7,7 @@ repository:
   continuity_path: "CONTINUITY.md"
 document:
   status: "active"
-  updated_at: "2026-12-30T14:07:30Z"
+  updated_at: "2026-12-30T20:57:28Z"
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
@@ -54,21 +54,24 @@ work:
     depends_on: []
 state:
   base:
-    revision: "4ea94f488f2c19b8ef8c82452ffbda46bfe5816c"
+    revision: "6f4d19c8987ef007f444c7886a585878e6e3b21f"
     ref: "refs/heads/feat/sprint-7-organization-compatibility"
-    verified_at: "2026-12-30T14:07:30Z"
+    verified_at: "2026-12-30T20:57:28Z"
   candidate:
     branch: "feat/sprint-7-search-profiles"
-    revision: "18b1b51b81e0506ecf12386f36bcbe2cf797b69a"
-    pull_request: null
-    handoff_state: "ready-for-review"
+    revision: "6fe8571f42bde8421e05b47258dcfe033ea259b4"
+    pull_request:
+      provider: "github"
+      id: "egohygiene/holon#132"
+      url: "https://github.com/egohygiene/holon/pull/132"
+    handoff_state: "review-reference-recorded"
   live:
     status: "verified"
-    observed_at: "2026-12-30T14:07:30Z"
-    default_branch_revision: "206e9ebef49035284b456da0bc237f2f7788bafa"
+    observed_at: "2026-12-30T20:57:28Z"
+    default_branch_revision: "29d0d6cf98673222b9a237f55b42b80935561860"
     issue_state: "open"
-    pull_request_state: "not-applicable"
-    notes: "Pre-PR snapshot. The functional commit precedes the checkpoint commit. Earlier drafts #131 were open at this check. Verify the direct base and review the stack in order."
+    pull_request_state: "draft"
+    notes: "The candidate revision identifies the draft head before bringing in its updated base. PR #134 merged on main. The three Sprint 7 drafts were open at review. This reconciliation keeps the repository checks and the focused changes to this draft."
   parallel_changes:
     - provider: "github"
       id: "egohygiene/holon#66"
@@ -77,20 +80,26 @@ state:
       id: "egohygiene/holon#116"
       url: "https://github.com/egohygiene/holon/issues/116"
     - provider: "github"
+      id: "egohygiene/holon#83"
+      url: "https://github.com/egohygiene/holon/issues/83"
+    - provider: "github"
       id: "egohygiene/holon#41"
       url: "https://github.com/egohygiene/holon/issues/41"
     - provider: "github"
       id: "egohygiene/holon#61"
       url: "https://github.com/egohygiene/holon/issues/61"
     - provider: "github"
-      id: "egohygiene/holon#130"
-      url: "https://github.com/egohygiene/holon/pull/130"
-    - provider: "github"
       id: "egohygiene/holon#131"
       url: "https://github.com/egohygiene/holon/pull/131"
+    - provider: "github"
+      id: "egohygiene/holon#133"
+      url: "https://github.com/egohygiene/holon/pull/133"
+    - provider: "github"
+      id: "egohygiene/holon#134"
+      url: "https://github.com/egohygiene/holon/pull/134"
 review:
   status: "partial"
-  reviewed_at: "2026-12-30T14:07:30Z"
+  reviewed_at: "2026-12-30T20:57:28Z"
   reviewed_by: "Codex"
   evidence:
     - command: "V8 with Node API shims over tests/javascript/search.test.mjs and Ajv 8.17.1 over four declarations and all single-field removals"
@@ -105,8 +114,12 @@ review:
       outcome: "not-run"
       observed_at: "2026-12-30T14:07:30Z"
       notes: "No Cloud shell was available."
+    - command: "V8 over tests/javascript/search.test.mjs"
+      outcome: "passed"
+      observed_at: "2026-12-30T20:57:28Z"
+      notes: "Twelve search test callbacks passed 274 assertions in V8 with Node API shims."
   environment_limitations:
-    - "No local Git checkout, native Python or Node test run, official continuity check or hosted CI."
+    - "Cloud shell unavailable. Native suites, local Git status, official continuity checks and hosted CI were not run for this update."
     - "The upstream architecture decision linked in #53, reference adapters, approved inventory and native consumer, browser, accessibility and authorization evidence remain open. Synthetic observations cannot verify a provider."
 privacy:
   classification: "public-repository"
@@ -138,7 +151,7 @@ Check experimental search declarations and synthetic evidence against explicit p
 
 ## State snapshot
 
-Pre-PR snapshot for [issue 53](https://github.com/egohygiene/holon/issues/53). The direct base is [PR 131](https://github.com/egohygiene/holon/pull/131). PRs 124 through 130 were verified merged. Recheck the actual head after the handoff commit.
+The GitHub snapshot covers [draft 132](https://github.com/egohygiene/holon/pull/132) just before integrating its base. PR #134 merged on main. The three Sprint 7 drafts were open at review. This reconciliation keeps the repository checks and the focused changes to this draft.
 
 ## Completed and material changes
 
@@ -146,7 +159,7 @@ The offline search tool exports a candidate declaration schema and reports the a
 
 ## Validation and review evidence
 
-Twelve test callbacks passed 274 assertions and the schema passed 88 cases. The example audit produced three conforming rows and one opt-out on 2026-12-30. All four were stale on 2027-06-01. GitHub readback matched. Native checks and official continuity validation remain pending.
+Twelve search test callbacks passed 274 assertions in V8 with Node API shims. Prior source evidence remains in the front matter. Run native checks before relying on this candidate.
 
 ## Blockers, risks, unknowns, and deferred work
 
@@ -158,7 +171,7 @@ Run the offline examples and review the visibility and stale-evidence rules agai
 
 ## Parallel changes and reconciliation
 
-Earlier drafts #131 were open at this check. Verify the direct base and review the stack in order. Reconcile any concurrent handoff edits and recheck diffs after each base changes. Keep the separate qualification work in #116.
+Check the base after each of #131, #132 and #133 lands. Retain #134’s optional developer profile and verify its history and ignore commands in a disposable consumer. Keep qualification and owner decisions in #116. The #83 service evaluation is separate.
 
 ## Privacy and redaction
 

@@ -11,7 +11,8 @@ publication—without treating copied template folders as canonical source.
 ## Start small
 
 [Choose optional developer profiles](docs/developer-profiles.md) for
-configuration checks, local Git hooks or structured logging. Preview the files
+configuration checks, local Git hooks, [commit and ignore reviews](docs/repository-checks.md)
+or structured logging. Preview the files
 in a temporary directory before adopting any of them. For web projects, see the
 [React/Vite blueprint](docs/react-vite-blueprint.md) and
 [toolchain evaluation](docs/frontend-toolchain.md).

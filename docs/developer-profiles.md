@@ -1,12 +1,13 @@
 # Choose developer profiles
 
-Add just the capabilities you will use. All three are independent and optional
+Add just the capabilities you will use. All four are independent and optional
 on every repository class. Leaving them out of a new manifest costs nothing.
 
 | Capability v1.0.0 | Files owned by Holon | Consumer action |
 | --- | --- | --- |
 | [environment-config](environment-config.md) | Five files in `.config/holon/environment/` | Validate one scope at a time. Inject private values at runtime. |
 | [local-hooks](local-hooks.md) | `lefthook.json` and two files in `.config/holon/hooks/` | Review commands and explicitly install local Git launchers. |
+| [repository-checks](repository-checks.md) | Two files in `.config/holon/repository-checks/` | Compare local conventions and inspect effective Git ignores on demand. |
 | [structured-logging](structured-logging.md) | Five files in `packages/structured-logging/` | Wire the browser or server entry point only where needed. |
 
 Rendering copies reviewed files from the same pinned Holon checkout. It never
@@ -17,7 +18,7 @@ output lists. The generic plan binds each file to its profile version and hash.
 ## Preview in a new directory
 
 The [example](../examples/developer-profiles.manifest.json) illustrates all
-three together. Its placeholder pins and zero Realm digest are for source
+four together. Its placeholder pins and zero Realm digest are for source
 tests only. For an actual consumer use its repository ID and approved pins.
 For example, a tool that needs validation alone can use this selection.
 
@@ -74,7 +75,7 @@ python3 -m unittest discover -s tests -p test_developer_profiles.py
 python3 tools/check_react_vite_fixture.py --developer-profiles
 ```
 
-The first command exercises all eight combinations offline. The second needs
+The first command exercises all sixteen combinations offline. The second needs
 the [pinned frontend tools](frontend-toolchain.md) and registry access. It checks
 a combined consumer through production build, preview and repeat build.
 Each profile guide covers its own runtime tests.
