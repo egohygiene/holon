@@ -1,0 +1,135 @@
+{
+  "revision": "b9c3fdeccbdf1240025d774545191f63f3a2e238",
+  "observed": "2026-12-30",
+  "review": {
+    "schema": "holon.package-sources/v1",
+    "producer": "egohygiene/egohygiene.io",
+    "toolchain": {
+      "react": "19.2.8",
+      "react-dom": "19.2.8",
+      "vite": "8.4.6",
+      "typescript": "7.0.2",
+      "node": ">=24.15.0"
+    },
+    "packages": [
+      {
+        "name": "@egohygiene/api-client",
+        "version": "0.1.0",
+        "private": true,
+        "workspaceDependencies": [],
+        "sourceOnlyEntry": true
+      },
+      {
+        "name": "@egohygiene/config",
+        "version": "0.1.0",
+        "private": true,
+        "workspaceDependencies": [],
+        "sourceOnlyEntry": true
+      },
+      {
+        "name": "@egohygiene/content",
+        "version": "0.1.0",
+        "private": true,
+        "workspaceDependencies": [
+          "@egohygiene/schemas",
+          "@egohygiene/utilities"
+        ],
+        "sourceOnlyEntry": true
+      },
+      {
+        "name": "@egohygiene/design-tokens",
+        "version": "0.1.0",
+        "private": true,
+        "workspaceDependencies": [],
+        "sourceOnlyEntry": true
+      },
+      {
+        "name": "@egohygiene/i18n",
+        "version": "0.1.0",
+        "private": true,
+        "workspaceDependencies": [],
+        "sourceOnlyEntry": true
+      },
+      {
+        "name": "@egohygiene/icons",
+        "version": "0.1.0",
+        "private": true,
+        "workspaceDependencies": [],
+        "sourceOnlyEntry": true
+      },
+      {
+        "name": "@egohygiene/knowledge",
+        "version": "0.1.0",
+        "private": true,
+        "workspaceDependencies": [
+          "@egohygiene/schemas"
+        ],
+        "sourceOnlyEntry": true
+      },
+      {
+        "name": "@egohygiene/schemas",
+        "version": "0.1.0",
+        "private": true,
+        "workspaceDependencies": [],
+        "sourceOnlyEntry": true
+      },
+      {
+        "name": "@egohygiene/themes",
+        "version": "0.1.0",
+        "private": true,
+        "workspaceDependencies": [
+          "@egohygiene/design-tokens",
+          "@egohygiene/utilities"
+        ],
+        "sourceOnlyEntry": true
+      },
+      {
+        "name": "@egohygiene/ui",
+        "version": "0.1.0",
+        "private": true,
+        "workspaceDependencies": [
+          "@egohygiene/icons",
+          "@egohygiene/themes",
+          "@egohygiene/utilities"
+        ],
+        "sourceOnlyEntry": true
+      },
+      {
+        "name": "@egohygiene/utilities",
+        "version": "0.1.0",
+        "private": true,
+        "workspaceDependencies": [],
+        "sourceOnlyEntry": true
+      },
+      {
+        "name": "@egohygiene/visualizations",
+        "version": "0.1.0",
+        "private": true,
+        "workspaceDependencies": [
+          "@egohygiene/themes"
+        ],
+        "sourceOnlyEntry": true
+      }
+    ],
+    "tokenSheet": {
+      "sha256": "188534e054d7cfaf97872b97a04e39ad1a342d6e3eef26a9348b569b3e1d987b",
+      "properties": 49,
+      "textContrast": {
+        "light": {
+          "pairs": 7,
+          "minimum": 5.022
+        },
+        "dark": {
+          "pairs": 7,
+          "minimum": 7.38
+        },
+        "contrast": {
+          "pairs": 7,
+          "minimum": 13.578
+        }
+      }
+    },
+    "status": "blocked",
+    "reason": "requires-independent-release-evidence"
+  }
+}
