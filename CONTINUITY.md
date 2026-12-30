@@ -7,7 +7,7 @@ repository:
   continuity_path: "CONTINUITY.md"
 document:
   status: "active"
-  updated_at: "2026-12-30T16:49:16Z"
+  updated_at: "2026-12-30T16:53:52Z"
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
@@ -52,15 +52,18 @@ state:
   candidate:
     branch: "feat/optional-repository-checks"
     revision: "0c50154dfc638fe6e3d6c7ac2fe4435bcadbac4d"
-    pull_request: null
-    handoff_state: "ready-for-review"
+    pull_request:
+      provider: "github"
+      id: "egohygiene/holon#134"
+      url: "https://github.com/egohygiene/holon/pull/134"
+    handoff_state: "review-reference-recorded"
   live:
     status: "verified"
     observed_at: "2026-12-30T16:49:16Z"
     default_branch_revision: "206e9ebef49035284b456da0bc237f2f7788bafa"
     issue_state: "not-applicable"
-    pull_request_state: "not-applicable"
-    notes: "Pre-PR snapshot. PRs 124 through 130 merged. Drafts 131 through 133 remain open on a separate stack."
+    pull_request_state: "open"
+    notes: "PR 134 updates the developer profiles. PRs 124 through 130 merged. Drafts 131 through 133 remain open on a separate stack."
   parallel_changes:
     - provider: "github"
       id: "egohygiene/holon#66"
@@ -79,7 +82,7 @@ state:
       url: "https://github.com/egohygiene/holon/pull/133"
 review:
   status: "partial"
-  reviewed_at: "2026-12-30T16:49:16Z"
+  reviewed_at: "2026-12-30T16:53:52Z"
   reviewed_by: "Codex"
   evidence:
     - command: "V8 source exercise for compare, simulated Git records, profile catalog and distribution inventory"
@@ -94,8 +97,12 @@ review:
       outcome: "not-run"
       observed_at: "2026-12-30T16:49:16Z"
       notes: "No local shell. Check hosted results separately."
+    - command: "GitHub Actions 52795664625 on initial candidate"
+      outcome: "failed"
+      observed_at: "2026-12-30T16:53:52Z"
+      notes: "Profile tests passed. The full job failed on two stale reference hashes. The V8 replay reproduced the previous plan ID, state and backups byte for byte before refreshing the card. Verify the revised candidate in CI."
   environment_limitations:
-    - "Native Node, Git, Python materialization and pinned continuity verification unavailable during pre-PR review."
+    - "Local shell unavailable. Hosted evidence is specific to each revision."
     - "Prior release, package, browser and privacy review items remain in issue 116."
 privacy:
   classification: "public-repository"
@@ -135,7 +142,7 @@ The developer catalog and distribution inventory include a two-file review profi
 
 ## Validation and review evidence
 
-The source exercises and GitHub readback above passed. Check the native JavaScript tests, Python profile combinations and pinned continuity validation on the candidate.
+The source exercises and GitHub readback above passed. The initial suite stopped at the repository card. Its updated references now select the functional revision and retain the prior evidence date. Check the native JavaScript tests, Python profile combinations and pinned continuity validation on the candidate.
 
 ## Blockers, risks, unknowns, and deferred work
 

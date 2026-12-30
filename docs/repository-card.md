@@ -49,8 +49,8 @@ Run from a source checkout with independently reviewed revision and clock:
 ```sh
 python3 tools/repository_card.py verify \
   --source examples/holon-repository-card.v1.json --repository . \
-  --expected-revision 0b822e6f6f3da46b1ce29ded26c8b214c02505e1 \
-  --now 2026-12-27T22:29:00Z --check-generated
+  --expected-revision 0c50154dfc638fe6e3d6c7ac2fe4435bcadbac4d \
+  --now 2026-12-30T16:53:00Z --check-generated
 python3 tools/repository_card.py verify-owned --target .
 ```
 
@@ -84,8 +84,8 @@ First emit a **new external** ordinary rendered pack and inspect both files:
 ```sh
 python3 tools/repository_card.py pack \
   --source examples/holon-repository-card.v1.json --repository . \
-  --expected-revision 0b822e6f6f3da46b1ce29ded26c8b214c02505e1 \
-  --now 2026-12-27T22:29:00Z --output /tmp/holon-card-reviewed-pack
+  --expected-revision 0c50154dfc638fe6e3d6c7ac2fe4435bcadbac4d \
+  --now 2026-12-30T16:53:00Z --output /tmp/holon-card-reviewed-pack
 ```
 
 For a full aggregate foundation, compose this pack with the other selected
@@ -101,8 +101,8 @@ engine, following the existing site-only projection pattern:
 python3 tools/repository_card.py plan \
   --source examples/holon-repository-card.v1.json \
   --manifest examples/holon-repository-card.manifest.json --target . \
-  --expected-revision 0b822e6f6f3da46b1ce29ded26c8b214c02505e1 \
-  --now 2026-12-27T22:29:00Z --output /tmp/holon-card-reviewed-plan.json
+  --expected-revision 0c50154dfc638fe6e3d6c7ac2fe4435bcadbac4d \
+  --now 2026-12-30T16:53:00Z --output /tmp/holon-card-reviewed-plan.json
 ```
 
 Review the plan operations/digests and the external pack. For upgrades compare
@@ -128,8 +128,8 @@ Apply only after reviewing the exact plan ID returned by `plan`:
 python3 tools/repository_card.py apply \
   --source examples/holon-repository-card.v1.json \
   --manifest examples/holon-repository-card.manifest.json --target . \
-  --expected-revision 0b822e6f6f3da46b1ce29ded26c8b214c02505e1 \
-  --now 2026-12-27T22:29:00Z --plan /tmp/holon-card-reviewed-plan.json \
+  --expected-revision 0c50154dfc638fe6e3d6c7ac2fe4435bcadbac4d \
+  --now 2026-12-30T16:53:00Z --plan /tmp/holon-card-reviewed-plan.json \
   --reviewed-plan-id REVIEWED_FULL_PLAN_SHA256
 ```
 

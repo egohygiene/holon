@@ -3,7 +3,7 @@
 
 Profile: `cli` · Visibility: `public` · Destination: `public`
 
-Represented revision: `0b822e6f6f3da46b1ce29ded26c8b214c02505e1`.
+Represented revision: `0c50154dfc638fe6e3d6c7ac2fe4435bcadbac4d`.
 
 This is a navigation card. Canonical references own the facts; unknown, stale, inferred and blocked remain explicit.
 
