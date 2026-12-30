@@ -194,8 +194,10 @@ application. There is no organization transaction or fleet convergence loop.
 
 ## Privacy and qualification
 
-Public output rejects private/internal profiles and intent classifications
-before reading runtime sources. Classification is declared, not secret
+Every plan, including a local one, requires the exact profile visibility on
+its intents. Mismatches fail with `ORG-INTENT-VISIBILITY` before binding
+repository roots or opening runtime artifacts. Public output separately
+rejects private/internal profiles and intent classifications. Classification is declared, not secret
 detection; operators must still review their own manifests and source facts.
 Private plans stay consumer-local, with restrictive permissions. No private
 namespace inventory or raw log is collected, and no publication is performed.
@@ -232,6 +234,41 @@ python3 -B tools/check_organization_plan_fixtures.py \
   --hygiene-source /path/to/exact/hygiene --as-of 2026-12-06T17:00:00Z \
   --output /path/to/new-external-review/qualification.json
 ```
+
+## Reproduce the Pace compatibility gap
+
+Use the [synthetic external example](https://github.com/egohygiene/pace/tree/fe3cc92808090d9151f2d248f0c170c3c27cc362/examples/organization-convergence/external)
+from Pace at `fe3cc92808090d9151f2d248f0c170c3c27cc362` and the exact Hygiene source
+above. Run from the Holon root with the source dependencies installed.
+
+```sh
+python3 -B -m unittest discover -s tests -p 'test_*organization*.py'
+python3 -B tools/check_pace_organization_fixture.py \
+  --pace-source /path/to/pace --hygiene-source /path/to/hygiene
+```
+
+The second command is a regression check for this one public synthetic fixture.
+It pins the bytes of Pace's input descriptor and uses its hashes for the fleet
+manifest and native manifests. It checks canonical profile, distribution and
+state bindings, the shared assessment clock, private classification, all 24
+capability bindings and repository dependencies. The owner validator still
+decides portable compatibility. No Pace source code runs and no path, inventory
+or raw error is printed. Only the referenced subset is checked. The revision
+identifies the example source, without attesting a complete checkout.
+
+Exit 0 with `expected-blockers` means the same blockers were reproduced.
+All three tool manifests have the two base pins but lack `aether`, `adr_policy`
+and `realm`. They fail native resolution. The distribution also remains a
+source preview with unavailable inputs. Exit 2 means a mismatch or invalid
+input. Review the changed source and owner requirements before updating the
+pin or expected outcome, even when a manifest has become valid.
+
+Leave each Pace `holon_plan` empty. Pace can take a repository-level
+`holon.materialization-plan/v1` there. A `holon.organization-plan/v1alpha1`
+cannot fill that slot. To progress, obtain the missing producer pins and
+qualified inputs, review independent native candidates in dependency order,
+then verify those exact per-repository plans through Pace's own planner.
+This check does not evaluate the Pace locks, health or convergence policy.
 
 ## Remaining parent #41 acceptance
 

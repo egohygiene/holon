@@ -253,6 +253,7 @@ def build_organization_plan(profile, distribution, state, intents, runtime, *, c
     require(intents["profile"] == binding(profile) and intents["distribution"] == binding(distribution),
             "ORG-INTENT-BINDING")
     require(not public_output or intents["visibility"] == "public", "ORG-PRIVATE-PROJECTION")
+    require(intents["visibility"] == profile["privacy"]["visibility"], "ORG-INTENT-VISIBILITY")
     expected = {item["repository"]["name"].casefold(): item for item in state["repositories"]}
     names = _order(intents["repositories"])
     require(set(names) == set(expected), "ORG-INTENT-REPOSITORIES")

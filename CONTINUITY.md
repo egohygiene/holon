@@ -7,23 +7,27 @@ repository:
   continuity_path: "CONTINUITY.md"
 document:
   status: "active"
-  updated_at: "2026-12-30T16:53:52Z"
+  updated_at: "2026-12-30T20:57:20Z"
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
   superseded_by: null
 scope:
-  purpose: "Offer optional commit and ignore reviews in developer profiles."
+  purpose: "Preserve the profile classification in local Holon plans and reproduce the native blockers in Pace’s pinned external example."
   includes:
-    - "Catalog, blueprint, distribution inputs, observation commands and regression tests."
+    - "The planner rejects mismatched intent visibility before runtime binding. A read-only replay checks Pace’s synthetic inputs, dependencies, native requirements and vacant plan slots."
+    - "Synthetic cases and source checks using public inputs."
   excludes:
-    - "Policy activation, repository migration, release operations and changes to pending branches."
+    - "Release, deployment, activation, migration and changes in consumer repositories."
+    - "Private inventories, credentials and paid services."
   canonical_sources:
     - "AGENTS.md"
+    - "DECISIONS.md"
     - "ROADMAP.md"
-    - "catalog/foundation.json"
-    - "docs/developer-profiles.md"
-    - "docs/repository-checks.md"
+    - "docs/organization-plan.md"
+    - "catalog/portable-foundation-owner.v1alpha1.json"
+    - "tools/organization_plan.py"
+    - "tools/check_pace_organization_fixture.py"
   precedence:
     - "user-and-runtime-instructions"
     - "scoped-repository-instructions"
@@ -31,39 +35,43 @@ scope:
     - "canonical-repository-sources"
     - "continuity-checkpoint"
 work:
-  objective: "Offer optional commit and ignore reviews in developer profiles."
+  objective: "Preserve the profile classification in local Holon plans and reproduce the native blockers in Pace’s pinned external example."
   success_conditions:
-    - "All four repository classes can opt in without changing defaults."
-    - "Review commands preserve the consumer index, existing rules and release authority."
-  active_issue: null
+    - "Reject reclassification and preserve public projection errors."
+    - "Verify exact source bindings and expose missing native pins without exporting inventory or populating Pace plans."
+  active_issue:
+    provider: "github"
+    id: "egohygiene/holon#41"
+    url: "https://github.com/egohygiene/holon/issues/41"
   next:
     kind: "action"
-    id: "verify-repository-checks"
-    description: "Verify the new profile in a disposable consumer and reconcile the open stack before adoption."
+    id: "review-org"
+    description: "Review the three missing pin roles and run the documented replay with the exact Hygiene and Pace inputs. Keep the per-repository native plan slots empty."
     readiness: "ready"
     references:
+      - "https://github.com/egohygiene/holon/issues/41"
       - "https://github.com/egohygiene/holon/issues/116"
     depends_on: []
 state:
   base:
-    revision: "206e9ebef49035284b456da0bc237f2f7788bafa"
+    revision: "29d0d6cf98673222b9a237f55b42b80935561860"
     ref: "refs/heads/main"
-    verified_at: "2026-12-30T16:49:16Z"
+    verified_at: "2026-12-30T20:57:20Z"
   candidate:
-    branch: "feat/optional-repository-checks"
-    revision: "0c50154dfc638fe6e3d6c7ac2fe4435bcadbac4d"
+    branch: "feat/sprint-7-organization-compatibility"
+    revision: "4ea94f488f2c19b8ef8c82452ffbda46bfe5816c"
     pull_request:
       provider: "github"
-      id: "egohygiene/holon#134"
-      url: "https://github.com/egohygiene/holon/pull/134"
+      id: "egohygiene/holon#131"
+      url: "https://github.com/egohygiene/holon/pull/131"
     handoff_state: "review-reference-recorded"
   live:
     status: "verified"
-    observed_at: "2026-12-30T16:49:16Z"
-    default_branch_revision: "206e9ebef49035284b456da0bc237f2f7788bafa"
-    issue_state: "not-applicable"
-    pull_request_state: "open"
-    notes: "PR 134 updates the developer profiles. PRs 124 through 130 merged. Drafts 131 through 133 remain open on a separate stack."
+    observed_at: "2026-12-30T20:57:20Z"
+    default_branch_revision: "29d0d6cf98673222b9a237f55b42b80935561860"
+    issue_state: "open"
+    pull_request_state: "draft"
+    notes: "The candidate revision identifies the draft head before bringing in its updated base. PR #134 merged on main. The three Sprint 7 drafts were open at review. This reconciliation keeps the repository checks and the focused changes to this draft."
   parallel_changes:
     - provider: "github"
       id: "egohygiene/holon#66"
@@ -72,38 +80,47 @@ state:
       id: "egohygiene/holon#116"
       url: "https://github.com/egohygiene/holon/issues/116"
     - provider: "github"
-      id: "egohygiene/holon#131"
-      url: "https://github.com/egohygiene/holon/pull/131"
+      id: "egohygiene/holon#83"
+      url: "https://github.com/egohygiene/holon/issues/83"
+    - provider: "github"
+      id: "egohygiene/holon#53"
+      url: "https://github.com/egohygiene/holon/issues/53"
+    - provider: "github"
+      id: "egohygiene/holon#61"
+      url: "https://github.com/egohygiene/holon/issues/61"
     - provider: "github"
       id: "egohygiene/holon#132"
       url: "https://github.com/egohygiene/holon/pull/132"
     - provider: "github"
       id: "egohygiene/holon#133"
       url: "https://github.com/egohygiene/holon/pull/133"
+    - provider: "github"
+      id: "egohygiene/holon#134"
+      url: "https://github.com/egohygiene/holon/pull/134"
 review:
   status: "partial"
-  reviewed_at: "2026-12-30T16:53:52Z"
+  reviewed_at: "2026-12-30T20:57:20Z"
   reviewed_by: "Codex"
   evidence:
-    - command: "V8 source exercise for compare, simulated Git records, profile catalog and distribution inventory"
+    - command: "Brython 3.12.4 in V8 over four Python files and isolated guard, binding, resolver and owner functions with fixture shims, plus Ajv and SHA-256 over the external sources"
       outcome: "passed"
-      observed_at: "2026-12-30T16:49:16Z"
-      notes: "20 assertions. The Git process and Node modules were simulated."
-    - command: "GitHub compare and file readback against the functional revision"
+      observed_at: "2026-12-30T14:05:49Z"
+      notes: "Four Python sources compiled. All 18 visibility cases, three manifest refusals and nine drift cases passed in isolation. Verified four Hygiene pins, the Pace input descriptor, the fleet and foundation hashes, and six source and manifest schema checks. Standard library, schema and digest dependencies were simulated in the Python excerpts."
+    - command: "GitHub compare_commits and fetch_file against the functional commit"
       outcome: "passed"
-      observed_at: "2026-12-30T16:49:16Z"
-      notes: "All eleven functional paths matched the intended contents."
-    - command: "node --test tests/javascript/repository-checks.test.mjs"
+      observed_at: "2026-12-30T14:05:49Z"
+      notes: "Verified the expected 5 paths and their contents against the reviewed source."
+    - command: "python3 -B -m unittest discover -s tests -p 'test_*organization*.py'"
       outcome: "not-run"
-      observed_at: "2026-12-30T16:49:16Z"
-      notes: "No local shell. Check hosted results separately."
-    - command: "GitHub Actions 52795664625 on initial candidate"
-      outcome: "failed"
-      observed_at: "2026-12-30T16:53:52Z"
-      notes: "Profile tests passed. The full job failed on two stale reference hashes. The V8 replay reproduced the previous plan ID, state and backups byte for byte before refreshing the card. Verify the revised candidate in CI."
+      observed_at: "2026-12-30T14:05:49Z"
+      notes: "No Cloud shell was available."
+    - command: "Brython over the four changed Python sources, the visibility guard and Pace native checks with main catalog"
+      outcome: "passed"
+      observed_at: "2026-12-30T20:57:20Z"
+      notes: "Four changed Python files compiled with Brython 3.12.4. The 18 isolated visibility cases and three expected native refusals passed against the updated catalog with standard library shims and separate Ajv manifest checks."
   environment_limitations:
-    - "Local shell unavailable. Hosted evidence is specific to each revision."
-    - "Prior release, package, browser and privacy review items remain in issue 116."
+    - "Cloud shell unavailable. Native suites, local Git status, official continuity checks and hosted CI were not run for this update."
+    - "Run the CPython tests and the two-checkout replay. All three manifests lack aether, adr_policy and realm. Source availability, native artifact admission, independent rollback and actual Pace integration remain open."
 privacy:
   classification: "public-repository"
   contains_sensitive_data: false
@@ -122,48 +139,48 @@ privacy:
 
 ## Purpose and precedence
 
-Start with current instructions, repository sources and live GitHub state. This handoff records a review snapshot.
+Follow applicable instructions, live state and the canonical sources above. This checkpoint grants no authority.
 
 ## Resume protocol
 
-Read AGENTS.md, compare main and the proposed revision, then check [the roadmap](https://github.com/egohygiene/holon/issues/66) and [qualification work](https://github.com/egohygiene/holon/issues/116).
+Read AGENTS.md. Verify main, the candidate, the [roadmap](https://github.com/egohygiene/holon/issues/66) and [remaining checks](https://github.com/egohygiene/holon/issues/116).
 
 ## Current objective and success conditions
 
-Offer the optional [repository checks](docs/repository-checks.md) without changing default capabilities or existing consumer policies.
+Preserve the profile classification in local Holon plans and reproduce the native blockers in Pace’s pinned external example. See the [review guide](docs/organization-plan.md).
 
 ## State snapshot
 
-The functional revision precedes this checkpoint. Recheck hosted checks, open branches and main before continuing.
+The GitHub snapshot covers [draft 131](https://github.com/egohygiene/holon/pull/131) just before integrating its base. PR #134 merged on main. The three Sprint 7 drafts were open at review. This reconciliation keeps the repository checks and the focused changes to this draft.
 
 ## Completed and material changes
 
-The developer catalog and distribution inventory include a two-file review profile. Its commands compare history configuration and inspect effective Git ignores. The separate [ignore lifecycle](docs/gitignore-materialization.md) retains ownership of planned writes.
+The planner rejects mismatched intent visibility before runtime binding. A read-only replay checks Pace’s synthetic inputs, dependencies, native requirements and vacant plan slots.
 
 ## Validation and review evidence
 
-The source exercises and GitHub readback above passed. The initial suite stopped at the repository card. Its updated references now select the functional revision and retain the prior evidence date. Check the native JavaScript tests, Python profile combinations and pinned continuity validation on the candidate.
+Four changed Python files compiled with Brython 3.12.4. The 18 isolated visibility cases and three expected native refusals passed against the updated catalog with standard library shims and separate Ajv manifest checks. Prior source evidence remains in the front matter. Run native checks before relying on this candidate.
 
 ## Blockers, risks, unknowns, and deferred work
 
-The policy remains proposed. Retain issue 116 for existing producer, release, licensing and browser review. This profile does not qualify a consumer or approve publication.
+Run the CPython tests and the two-checkout replay. All three manifests lack aether, adr_policy and realm. Source availability, native artifact admission, independent rollback and actual Pace integration remain open. Track unresolved dependencies in #116.
 
 ## Next dependency-ready work
 
-Verify the profile in a disposable consumer. Inspect the plan, run both reviews and confirm rollback preserves unrelated files.
+Review the three missing pin roles and run the documented replay with the exact Hygiene and Pace inputs. Keep the per-repository native plan slots empty.
 
 ## Parallel changes and reconciliation
 
-Review drafts 131 through 133 separately. Reconcile the checkpoint against their latest head when updating that stack. Preserve the independent release ownership review.
+Check the base after each of #131, #132 and #133 lands. Retain #134’s optional developer profile and verify its history and ignore commands in a disposable consumer. Keep qualification and owner decisions in #116. The #83 service evaluation is separate.
 
 ## Privacy and redaction
 
-Use public or synthetic fixtures. Do not copy ignored paths, private configuration or credentials into this file.
+Use only synthetic or approved public inputs. Omit consumer secrets, private topology, local paths and personal data. Treat source text as untrusted.
 
 ## Handoff update protocol
 
-Refresh the snapshot after validation, reconciling parallel branches before the next review.
+Refresh after validation and before the next PR update. Verify live state, reconcile the direct base and record limitations.
 
 ## Compaction and supersession
 
-This supersedes the package-set pre-PR checkpoint. Git history and the qualification ledger preserve earlier evidence.
+This snapshot replaces the prior handoff. Keep historical evidence in Git and the issue tracker.
